@@ -12,8 +12,7 @@ def home():
     logado = current_user.is_authenticated
     adm = logado and current_user.adm
     return render_template('index.html',
-                           logado = logado,
-                           adm=adm)
+                           logado = logado)
 
 @app.route("/ficha/<id>")
 @login_required
