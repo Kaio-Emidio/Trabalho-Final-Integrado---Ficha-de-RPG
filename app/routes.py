@@ -10,6 +10,10 @@ from app.forms.admin_usuario_form import AdminUsuarioForm
 from app.forms.raca_form import RacaForm
 from app.forms.classe_form import ClasseForm
 from app.forms.defeito_form import DefeitoForm
+from app.forms.hab_classe_form import HabClasseForm
+from app.forms.hab_raca_form import HabRacaForm
+from app.forms.talento_form import TalentoForm
+from app.forms.hab_divina_form import HabDeusForm
 from app.services.UsuarioService import UsuarioService
 from app.services.AuthenticationService import AuthenticationService
 #models
@@ -17,6 +21,10 @@ from app.models.usuario import Usuario
 from app.models.raca import Raca
 from app.models.classe import Classe
 from app.models.defeito import Defeito
+from app.models.hab_classe import HabClasse
+from app.models.hab_raca import HabRaca
+from app.models.talento import Talento
+from app.models.hab_deus import HabDeus
 from sqlalchemy.exc import SQLAlchemyError
 
 @app.route("/")
@@ -445,6 +453,198 @@ def admin_excluir_defeito(defeito_id):
     else:
         flash("Defeito excluído com sucesso.", "success")
     return redirect(url_for('defeitos'))
+
+@app.route("/talentos")
+@login_required
+def talentos():
+    logado = current_user.is_authenticated
+    adm = logado and current_user.role == Usuario.ROLES['ADM']
+
+    talentos = Talento.query.order_by(Talento.nome).all()
+
+    return render_template('talento.html',
+                           logado=logado,
+                           adm=adm,
+                           talentos=talentos)
+
+@app.route("/admin/talentos/novo", methods=["GET", "POST"])
+def admin_novo_talento():
+    formulario = TalentoForm()
+    if formulario.validate_on_submit():
+        talento = Talento(
+            nome=formulario.nome.data.strip(),
+            descricao=formulario.descricao.data,
+            id_personagem=formulario.personagens.data
+        )
+        db.session.add(talento)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar talento")
+            flash("Não foi possível cadastrar o talento.", "error")
+        else:
+            flash("Talento cadastrado com sucesso.", "success")
+            return redirect(url_for('talentos'))
+
+    return render_template("wiki/talento_form.html",
+                           title="Adicionar talento",
+                           formulario=formulario,
+                           acao="Adicionar talento")
+
+
+@app.route("/admin/talentos/<int:talento_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_talento(talento_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    talento = db.session.get(Talento, talento_id)
+    if talento is None:
+        abort(404)
+
+    formulario = TalentoForm(talento_id=talento.id, obj=talento)
+    if formulario.validate_on_submit():
+        talento.nome = formulario.nome.data.strip()
+        talento.descricao = formulario.descricao.data
+        talento.id_personagem = formulario.personagens.data
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar talento %s", talento.id)
+            flash("Não foi possível atualizar o talento.", "error")
+        else:
+            flash("Talento atualizado com sucesso.", "success")
+            return redirect(url_for('talentos'))
+
+    return render_template("wiki/talento_form.html",
+                           title="Editar talento",
+                           formulario=formulario,
+                           acao="Salvar alterações",
+                           talento=talento)
+
+
+@app.route("/admin/talentos/<int:talento_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_talento(talento_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    talento = db.session.get(Talento, talento_id)
+    if talento is None:
+        abort(404)
+    if talento.personagens:
+        flash("Não é possível excluir um talento vinculado a personagens.",
+              "error")
+        return redirect(url_for('talentos'))
+
+    try:
+        db.session.delete(talento)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir talento %s", talento.id)
+        flash("Não foi possível excluir o talento.", "error")
+    else:
+        flash("Talento excluído com sucesso.", "success")
+    return redirect(url_for('talentos'))
+
+@app.route("/habilidades-deus")
+@login_required
+def habilidades_deus():
+    logado = current_user.is_authenticated
+    adm = logado and current_user.role == Usuario.ROLES['ADM']
+
+    habilidades_deus = HabDeus.query.order_by(HabDeus.nome).all()
+
+    return render_template('wiki/habilidades_deus.html',
+                           logado=logado,
+                           adm=adm,
+                           habilidades_deus=habilidades_deus)
+
+@app.route("/admin/habilidades-deus/novo", methods=["GET", "POST"])
+def admin_novo_hab_deus():
+    formulario = HabDeusForm()
+    if formulario.validate_on_submit():
+        hab_deus = HabDeus(
+            nome=formulario.nome.data.strip(),
+            descricao=formulario.descricao.data,
+            id_personagem=formulario.personagens.data
+        )
+        db.session.add(hab_deus)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar habilidade de deus")
+            flash("Não foi possível cadastrar a habilidade de deus.", "error")
+        else:
+            flash("Habilidade de deus cadastrada com sucesso.", "success")
+            return redirect(url_for('habilidades_deus'))
+
+    return render_template("wiki/hab_deus_form.html",
+                           title="Adicionar habilidade de deus",
+                           formulario=formulario,
+                           acao="Adicionar habilidade de deus")
+
+
+@app.route("/admin/habilidades-deus/<int:hab_deus_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_hab_deus(hab_deus_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    hab_deus = db.session.get(HabDeus, hab_deus_id)
+    if hab_deus is None:
+        abort(404)
+
+    formulario = HabDeusForm(obj=hab_deus)
+    if formulario.validate_on_submit():
+        hab_deus.nome = formulario.nome.data.strip()
+        hab_deus.descricao = formulario.descricao.data
+        hab_deus.id_personagem = formulario.personagens.data
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar habilidade de deus %s", hab_deus.id)
+            flash("Não foi possível atualizar a habilidade de deus.", "error")
+        else:
+            flash("Habilidade de deus atualizada com sucesso.", "success")
+            return redirect(url_for('habilidades_deus'))
+
+    return render_template("wiki/hab_deus_form.html",
+                           title="Editar habilidade de deus",
+                           formulario=formulario,
+                           acao="Salvar alterações",
+                           hab_deus=hab_deus)
+
+
+@app.route("/admin/habilidades-deus/<int:hab_deus_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_hab_deus(hab_deus_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    hab_deus = db.session.get(HabDeus, hab_deus_id)
+    if hab_deus is None:
+        abort(404)
+    if hab_deus.personagens:
+        flash("Não é possível excluir uma habilidade de deus vinculada a personagens.",
+              "error")
+        return redirect(url_for('habilidades_deus'))
+
+    try:
+        db.session.delete(hab_deus)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir habilidade de deus %s", hab_deus.id)
+        flash("Não foi possível excluir a habilidade de deus.", "error")
+    else:
+        flash("Habilidade de deus excluída com sucesso.", "success")
+    return redirect(url_for('habilidades_deus'))
 
 
 @app.route("/ficha/<id>")
