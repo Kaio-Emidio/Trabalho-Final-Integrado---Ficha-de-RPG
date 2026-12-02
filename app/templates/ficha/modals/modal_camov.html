@@ -1,0 +1,45 @@
+<div class="modal fade" id="configCaMov">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title">Configurações de CA e Movimento</h5>
+                <i class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal"></i>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" novalidate>
+                    <h5><em>Classe de Armadura</em></h5>
+                    <div class="row">
+                        <div class="col">
+                            {{ modal_camov.ca_base.label(class_="form-label") }}
+                            {{ modal_camov.ca_base(class_="form-control") }}
+                            {% for error in modal_camov.ca_base.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="col">
+                            {{ modal_camov.ca_bonus.label(class_="form-label") }}
+                            {{ modal_camov.ca_bonus(class_="form-control") }}
+                            {% for error in modal_camov.ca_bonus.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <h5 class="mt-3"><em>Movimento</em></h5>
+                    <div class="row">
+                        <div class="col">
+                            {{ modal_camov.mov_bonus.label(class_="form-label") }}
+                            {{ modal_camov.mov_bonus(class_="form-control") }}
+                            {% for error in modal_camov.mov_bonus.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-custom-inv" data-bs-dismiss="modal">Cancelar</button>
+                {{ modal_camov.submit(class_="btn-custom") }}
+            </div>
+        </div>    
+    </div>
+</div>
