@@ -38,7 +38,10 @@ html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockq
   outline: 0;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+}
 
 /* --- Ajuste na barra lateral --- */
 ::-webkit-scrollbar {
@@ -103,6 +106,14 @@ h4, h5, h6 {
   font-weight: 600 !important;
   margin-top: 0;
   margin-bottom: 0;
+}
+
+.text-primary {
+  color: var(--color-dourado) !important;
+}
+
+.text-secondary {
+  color: var(--color-branco) !important;
 }
 
 p {
@@ -594,34 +605,7 @@ ul li {
 }
 
 /* ===================================================
-   8. COMPONENTES EXTRAS DO CYBORG
-   =================================================== */
-.live-stream span i,
-.top-streamers ul li h6 i {
-  color: var(--color-verde);
-  background-color: var(--color-dourado);
-}
-
-.live-stream span { color: var(--color-dourado); }
-
-.top-downloaded ul li .download i,
-.feature-banner .thumb a,
-.clips .item .thumb a {
-  color: var(--color-dourado);
-  background-color: var(--color-grafite);
-}
-
-.top-downloaded .text-button a { color: var(--color-dourado); }
-
-.main-profile {
-  background-color: var(--color-verde);
-  border-radius: 23px;
-  padding: 30px;
-}
-.main-profile ul { background-color: var(--color-grafite); }
-
-/* ===================================================
-   9. RODAPÉ
+   8. RODAPÉ
    =================================================== */
 footer {
   background-color: var(--color-verde);
@@ -646,7 +630,7 @@ footer p a, footer a {
 footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 
 /* ===================================================
-   10. FICHA (Atributos & Perícias)
+   9. FICHA (Atributos & Perícias)
    =================================================== */
 .atributo .valor {
   border: 2px solid var(--color-dourado);
@@ -675,8 +659,21 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-right: 1px solid var(--color-dourado);
 }
 
+.separador3 {
+  border-right: 1px solid var(--color-dourado);
+}
+
+.separador2 {
+  border-right: 1px solid var(--color-dourado);
+}
+
+.barra_vida_mana {
+  border: 2px solid var(--color-dourado);
+  border-radius: 5px;
+}
+
 /* ===================================================
-   11. RESPONSIVIDADE (Mobile & Tablets)
+   10. RESPONSIVIDADE (Mobile & Tablets)
    =================================================== */
 @media (max-width: 992px) {
   .header-area {
@@ -722,6 +719,10 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   .rounded-circle {margin-top: 50px;}
   .site-title {display: none;}
   .me-2 {margin: 0;}
+
+  .separador3 {
+    border: none !important;
+  }
 }
 
 @media (max-width: 767px) {
@@ -734,4 +735,10 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
     text-align: center !important;
   }
   .gaming-library .item ul li { margin-top: 30px; }
+  .separador3 {
+    border-right: 1px solid var(--color-dourado) !important;
+  }
+  .separador2 {
+  border-right: none;
+}
 }
