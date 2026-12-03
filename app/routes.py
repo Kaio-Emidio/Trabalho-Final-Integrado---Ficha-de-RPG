@@ -10,6 +10,7 @@ from app.forms.admin_usuario_form import AdminUsuarioForm
 from app.forms.raca_form import RacaForm
 from app.forms.classe_form import ClasseForm
 from app.forms.defeito_form import DefeitoForm
+from app.forms.oficio_form import OficioForm
 from app.services.UsuarioService import UsuarioService
 from app.services.AuthenticationService import AuthenticationService
 #models
@@ -17,6 +18,7 @@ from app.models.usuario import Usuario
 from app.models.raca import Raca
 from app.models.classe import Classe
 from app.models.defeito import Defeito
+from app.models.oficio import Oficio
 from sqlalchemy.exc import SQLAlchemyError
 
 @app.route("/")
@@ -445,6 +447,105 @@ def admin_excluir_defeito(defeito_id):
     else:
         flash("Defeito excluído com sucesso.", "success")
     return redirect(url_for('defeitos'))
+
+@app.route("/oficios")
+def oficios():
+    logado = current_user.is_authenticated
+    adm = logado and current_user.role == Usuario.ROLES['ADM']
+
+    oficios = Oficio.query.order_by(Oficio.nome).all()
+
+    return render_template('oficio.html',
+                           logado=logado,
+                           adm=adm,
+                           oficios=oficios)
+
+
+@app.route("/oficios/novo", methods=["GET", "POST"])
+def admin_novo_oficio():
+    formulario = OficioForm()
+    if formulario.validate_on_submit():
+        oficio = Oficio(
+            nome=formulario.nome.data.strip(),
+            ferramenatas=formulario.ferramentas.data,
+            descricao=formulario.descricao.data(),
+            id_personagem=formulario.personagens.data
+        )
+        db.session.add(oficio)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar ofício")
+            flash("Não foi possível cadastrar o ofício.", "error")
+        else:
+            flash("Ofício cadastrado com sucesso.", "success")
+            return redirect(url_for('oficios'))
+
+    return render_template("wiki/oficio_form.html",
+                           title="Adicionar ofício",
+                           formulario=formulario,
+                           acao="Adicionar ofício")
+
+
+@app.route("/admin/oficios/<int:oficio_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_oficio(oficio_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    oficio = db.session.get(Oficio, oficio_id)
+    if oficio is None:
+        abort(404)
+
+    formulario = OficioForm(oficio_id=oficio.id, obj=oficio)
+    if formulario.validate_on_submit():
+        oficio.nome = formulario.nome.data.strip()
+        oficio.ferramentas = formulario.ferramentas.data
+        oficio.descricao = formulario.descricao.data
+        oficio.id_personagem = formulario.personagens.data
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar ofício %s", oficio.id)
+            flash("Não foi possível atualizar o ofício.", "error")
+        else:
+            flash("Ofício atualizado com sucesso.", "success")
+            return redirect(url_for('oficios'))
+
+    return render_template("wiki/oficio_form.html",
+                           title="Editar ofício",
+                           formulario=formulario,
+                           acao="Salvar alterações",
+                           oficio=oficio)
+
+
+@app.route("/admin/oficios/<int:oficio_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_oficio(oficio_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    oficio = db.session.get(Oficio, oficio_id)
+    if oficio is None:
+        abort(404)
+    if oficio.personagens:
+        flash("Não é possível excluir um ofício vinculado a personagens.",
+              "error")
+        return redirect(url_for('oficios'))
+
+    try:
+        db.session.delete(oficio)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir ofício %s", oficio.id)
+        flash("Não foi possível excluir o ofício.", "error")
+    else:
+        flash("Ofício excluído com sucesso.", "success")
+    return redirect(url_for('oficios'))
+
 
 
 @app.route("/ficha/<id>")
