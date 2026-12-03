@@ -828,9 +828,6 @@ def cadastrar():
 @app.route("/wiki")
 @login_required
 def wiki():
-    if not current_user.is_authenticated or current_user.role != Usuario.ROLES['ADM']:
-        abort(403)
-    else:
         usuarios = UsuarioService.listar().all()
         racas = Raca.query.order_by(Raca.nome).all()
         return render_template("wiki.html",
