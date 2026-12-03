@@ -828,12 +828,14 @@ def cadastrar():
 @app.route("/wiki")
 @login_required
 def wiki():
-        usuarios = UsuarioService.listar().all()
-        racas = Raca.query.order_by(Raca.nome).all()
-        return render_template("wiki.html",
-                               title="Administração",
-                               usuarios=usuarios,
-                               racas=racas)
+    adm = current_user.role == Usuario.ROLES['ADM']
+    usuarios = UsuarioService.listar().all() if adm else []
+    racas = Raca.query.order_by(Raca.nome).all()
+    return render_template("wiki.html",
+                           title="Administração",
+                           adm=adm,
+                           usuarios=usuarios,
+                           racas=racas)
 
 
 @app.route("/admin/usuarios/<int:usuario_id>/editar", methods=["GET", "POST"])
