@@ -538,6 +538,10 @@ ul li {
 }
 
 .admin-management > h2 {
+  height: 3.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
