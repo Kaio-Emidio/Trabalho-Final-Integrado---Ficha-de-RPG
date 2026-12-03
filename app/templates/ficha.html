@@ -1,33 +1,59 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Ficha - {{ nome }}{% endblock %}
 
 {% block content %}
-    <div class="row gap-2 mb-2">
-        <div class="col-md content-section">
-            {% include 'ficha/perfil.html' %}
-        </div>
-        <div class="col-md content-section">
-            {% include 'ficha/vida_mana.html' %}
+
+    <!-- Perfil e Vida/Mana -->
+    <div class="row g-2 mb-2">
+        <div class="col-12 col-md-6">
+            <div class="content-section h-100">
+                {% include 'ficha/perfil.html' %}
             </div>
-    </div>
-    <div class="row gap-2 mb-2">
-        <div class="col-md content-section">
-            {% include 'ficha/atributos.html' %}
         </div>
-        <div class="col-md-2 content-section">
-            {% include 'ficha/ca_mov.html' %}
-        </div>
-    </div>
-    <div class="row gap-2">
-        <div class="content-section col-md">
-            pericias
-        </div>
-        <div class="content-section col-md">
-            mta coisa mta
-        </div>
-        <div class="content-section col-md">
-            mais coisa ainda
+
+        <div class="col-12 col-md-6">
+            <div class="content-section h-100">
+                {% include 'ficha/vida_mana.html' %}
+            </div>
         </div>
     </div>
+
+    <!-- Atributos e CA/Mov -->
+    <div class="row g-2 mb-2">
+        <div class="col-12 col-md-8">
+            <div class="content-section h-100">
+                {% include 'ficha/atributos.html' %}
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="content-section h-100">
+                {% include 'ficha/ca_mov.html' %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Perícias e demais informações -->
+    <div class="row g-2">
+        <div class="col-12 col-md-4">
+            <div class="content-section h-100">
+                {% include 'ficha/pericias.html' %}
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="content-section h-100">
+                <p>mta coisa mta</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="content-section h-100">
+                <p>mais coisa ainda</p>
+            </div>
+        </div>
+    </div>
+
 {% endblock %}

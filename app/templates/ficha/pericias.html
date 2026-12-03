@@ -1,0 +1,26 @@
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">
+        <em>Perícias</em>
+    </h4>
+    <a href="#configPericia" data-bs-toggle="modal">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+</div>
+<div class="row">
+    <div class="row">
+        <div class="col-8"><small><em>Nome</em></small></div>
+        <div class="col-2 text-center"><small><em>Atb</em></small></div>
+        <div class="col-2 text-center"><small><em>Mod</em></small></div>
+    </div>
+    {% for i in range(10) %}
+        <div class="row">
+            <div class="col-8 w-50"><p>Prestidigitação</p></div>
+            <div class="col-2 text-center modificador w-25">
+                <p>30</p>
+            </div>
+            <div class="col-2 text-center salvaguarda-t w-25">
+
+            </div>
+        </div>
+    {% endfor %}
+</div>

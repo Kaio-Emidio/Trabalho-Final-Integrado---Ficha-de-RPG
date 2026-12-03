@@ -637,19 +637,19 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-radius: 5px;
 }
 
-.atributo .modificador {
+.modificador {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-grafite);
 }
 
-.atributo .salvaguarda-f {
+.salvaguarda-f {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-grafite);
 }
 
-.atributo .salvaguarda-t {
+.salvaguarda-t {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-vermelho);
@@ -670,6 +670,21 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 .barra_vida_mana {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
+}
+
+.camov-linha {
+    gap: 8px;
+}
+
+.camov-linha h6 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.camov-linha input {
+    flex-shrink: 0;
+    max-width: 56px;
 }
 
 /* ===================================================
