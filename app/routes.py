@@ -1,16 +1,24 @@
 from app import app, db
 from flask import render_template, redirect, flash, request, url_for, abort
 from flask_login import current_user, login_required
+#forms
 from app.forms.login_form import LoginForm
 from app.forms.cadastro_form import CadastroForm
 from app.forms.modals_ficha.modal_perfil_form import ModalPerfilForm
 from app.forms.modals_ficha.modal_atributos_form import ModalAtributosForm
 from app.forms.admin_usuario_form import AdminUsuarioForm
 from app.forms.raca_form import RacaForm
+from app.forms.classe_form import ClasseForm
+from app.forms.defeito_form import DefeitoForm
+from app.forms.oficio_form import OficioForm
 from app.services.UsuarioService import UsuarioService
 from app.services.AuthenticationService import AuthenticationService
+#models
 from app.models.usuario import Usuario
 from app.models.raca import Raca
+from app.models.classe import Classe
+from app.models.defeito import Defeito
+from app.models.oficio import Oficio
 from sqlalchemy.exc import SQLAlchemyError
 
 @app.route("/")
@@ -30,6 +38,230 @@ def racas():
                            logado = logado,
                            adm=adm,
                            racas=racas)
+
+
+@app.route("/classes")
+def classes():
+    logado = current_user.is_authenticated
+    adm = logado and current_user.role == Usuario.ROLES['ADM']
+
+    classes = Classe.query.order_by(Classe.nome).all()
+
+    return render_template('classe.html',
+                           logado=logado,
+                           adm=adm,
+                           classes=classes)
+
+
+@app.route("/classes/nova", methods=["GET", "POST"])
+def admin_nova_classe():
+    formulario = ClasseForm()
+    if formulario.validate_on_submit():
+        classe = Classe(
+            nome=formulario.nome.data.strip(),
+            vida_inicial=formulario.vida_inicial.data,
+            vida_por_nivel=formulario.vida_por_nivel.data,
+            dado_de_vida=formulario.dado_de_vida.data.strip()
+        )
+        db.session.add(classe)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar classe")
+            flash("Não foi possível cadastrar a classe.", "error")
+        else:
+            flash("Classe cadastrada com sucesso.", "success")
+            return redirect(url_for('classes'))
+
+    return render_template("wiki/classe_form.html",
+                           title="Adicionar classe",
+                           formulario=formulario,
+                           acao="Adicionar classe")
+
+
+@app.route("/admin/classes/<int:classe_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_classe(classe_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    classe = db.session.get(Classe, classe_id)
+    if classe is None:
+        abort(404)
+
+    formulario = ClasseForm(classe_id=classe.id, obj=classe)
+    if formulario.validate_on_submit():
+        classe.nome = formulario.nome.data.strip()
+        classe.vida_inicial = formulario.vida_inicial.data
+        classe.vida_por_nivel = formulario.vida_por_nivel.data
+        classe.dado_de_vida = formulario.dado_de_vida.data.strip()
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar classe %s", classe.id)
+            flash("Não foi possível atualizar a classe.", "error")
+        else:
+            flash("Classe atualizada com sucesso.", "success")
+            return redirect(url_for('classes'))
+
+    return render_template("wiki/classe_form.html",
+                           title="Editar classe",
+                           formulario=formulario,
+                           acao="Salvar alterações",
+                           classe=classe)
+
+
+@app.route("/admin/classes/<int:classe_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_classe(classe_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    classe = db.session.get(Classe, classe_id)
+    if classe is None:
+        abort(404)
+    if classe.personagens or classe.habilidades:
+        flash("Não é possível excluir uma classe vinculada a personagens ou habilidades.",
+              "error")
+        return redirect(url_for('classes'))
+
+    try:
+        db.session.delete(classe)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir classe %s", classe.id)
+        flash("Não foi possível excluir a classe.", "error")
+    else:
+        flash("Classe excluída com sucesso.", "success")
+    return redirect(url_for('classes'))
+
+@app.route("/wiki/habilidades-classe")
+@login_required
+def hab_classe():
+    adm = current_user.role == Usuario.ROLES['ADM']
+    if not adm:
+        abort(403)
+
+    habilidades = (
+        HabClasse.query
+        .join(Classe)
+        .order_by(Classe.nome, HabClasse.nivel, HabClasse.nome)
+        .all()
+    )
+
+    return render_template(
+        "hab_classe.html",
+        title="Habilidades de Classe",
+        habilidades=habilidades,
+        adm=adm
+    )
+
+
+@app.route("/admin/habilidades-classe/nova", methods=["GET", "POST"])
+@login_required
+def admin_nova_hab_classe():
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    formulario = HabClasseForm()
+    formulario.id_classe.choices = [
+        (classe.id, classe.nome)
+        for classe in Classe.query.order_by(Classe.nome).all()
+    ]
+
+    if formulario.validate_on_submit():
+        habilidade = HabClasse(
+            id_classe=formulario.id_classe.data,
+            nome=formulario.nome.data.strip(),
+            nivel=formulario.nivel.data,
+            descricao=formulario.descricao.data.strip()
+        )
+        db.session.add(habilidade)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar habilidade de classe")
+            flash("Não foi possível cadastrar a habilidade.", "error")
+        else:
+            flash("Habilidade cadastrada com sucesso.", "success")
+            return redirect(url_for('hab_classe'))
+
+    return render_template(
+        "wiki/hab_classe_form.html",
+        title="Adicionar habilidade de classe",
+        formulario=formulario,
+        acao="Adicionar habilidade"
+    )
+
+
+@app.route("/admin/habilidades-classe/<int:habilidade_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_hab_classe(habilidade_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    habilidade = db.session.get(HabClasse, habilidade_id)
+    if habilidade is None:
+        abort(404)
+
+    formulario = HabClasseForm(obj=habilidade)
+    formulario.id_classe.choices = [
+        (classe.id, classe.nome)
+        for classe in Classe.query.order_by(Classe.nome).all()
+    ]
+
+    if request.method == "GET":
+        formulario.id_classe.data = habilidade.id_classe
+
+    if formulario.validate_on_submit():
+        habilidade.id_classe = formulario.id_classe.data
+        habilidade.nome = formulario.nome.data.strip()
+        habilidade.nivel = formulario.nivel.data
+        habilidade.descricao = formulario.descricao.data.strip()
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar habilidade de classe %s", habilidade.id)
+            flash("Não foi possível atualizar a habilidade.", "error")
+        else:
+            flash("Habilidade atualizada com sucesso.", "success")
+            return redirect(url_for('hab_classe'))
+
+    return render_template(
+        "wiki/hab_classe_form.html",
+        title="Editar habilidade de classe",
+        formulario=formulario,
+        acao="Salvar alterações",
+        habilidade=habilidade
+    )
+
+
+@app.route("/admin/habilidades-classe/<int:habilidade_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_hab_classe(habilidade_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    habilidade = db.session.get(HabClasse, habilidade_id)
+    if habilidade is None:
+        abort(404)
+
+    try:
+        db.session.delete(habilidade)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir habilidade de classe %s", habilidade.id)
+        flash("Não foi possível excluir a habilidade.", "error")
+    else:
+        flash("Habilidade excluída com sucesso.", "success")
+
+    return redirect(url_for('hab_classe'))
 
 
 @app.route("/admin/racas/nova", methods=["GET", "POST"])
@@ -119,6 +351,203 @@ def admin_excluir_raca(raca_id):
         flash("Raça excluída com sucesso.", "success")
     return redirect(url_for('racas'))
 
+
+@app.route("/defeitos")
+def defeitos():
+    logado = current_user.is_authenticated
+    adm = logado and current_user.role == Usuario.ROLES['ADM']
+
+    defeitos = Defeito.query.order_by(Defeito.nome).all()
+
+    return render_template('defeito.html',
+                           logado=logado,
+                           adm=adm,
+                           defeitos=defeitos)
+
+
+@app.route("/defeitos/novo", methods=["GET", "POST"])
+def admin_novo_defeito():
+    formulario = DefeitoForm()
+    if formulario.validate_on_submit():
+        defeito = Defeito(
+            nome=formulario.nome.data.strip(),
+            descricao=formulario.descricao.data,
+            id_personagem=formulario.personagens.data
+        )
+        db.session.add(defeito)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar defeito")
+            flash("Não foi possível cadastrar o defeito.", "error")
+        else:
+            flash("Defeito cadastrado com sucesso.", "success")
+            return redirect(url_for('defeitos'))
+
+    return render_template("wiki/defeito_form.html",
+                           title="Adicionar defeito",
+                           formulario=formulario,
+                           acao="Adicionar defeito")
+
+
+@app.route("/admin/defeitos/<int:defeito_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_defeito(defeito_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    defeito = db.session.get(Defeito, defeito_id)
+    if defeito is None:
+        abort(404)
+
+    formulario = DefeitoForm(defeito_id=defeito.id, obj=defeito)
+    if formulario.validate_on_submit():
+        defeito.nome = formulario.nome.data.strip()
+        defeito.descricao = formulario.descricao.data
+        defeito.id_personagem = formulario.personagens.data
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar defeito %s", defeito.id)
+            flash("Não foi possível atualizar a defeito.", "error")
+        else:
+            flash("Defeito atualizado com sucesso.", "success")
+            return redirect(url_for('defeitos'))
+
+    return render_template("wiki/defeito_form.html",
+                           title="Editar defeito",
+                           formulario=formulario,
+                           acao="Salvar alterações",
+                           defeito=defeito)
+
+
+@app.route("/admin/defeitos/<int:defeito_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_defeito(defeito_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    defeito = db.session.get(Defeito, defeito_id)
+    if defeito is None:
+        abort(404)
+    if defeito.personagens:
+        flash("Não é possível excluir um defeito vinculado a personagens.",
+              "error")
+        return redirect(url_for('defeitos'))
+
+    try:
+        db.session.delete(defeito)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir defeito %s", defeito.id)
+        flash("Não foi possível excluir o defeito.", "error")
+    else:
+        flash("Defeito excluído com sucesso.", "success")
+    return redirect(url_for('defeitos'))
+
+@app.route("/oficios")
+def oficios():
+    logado = current_user.is_authenticated
+    adm = logado and current_user.role == Usuario.ROLES['ADM']
+
+    oficios = Oficio.query.order_by(Oficio.nome).all()
+
+    return render_template('oficio.html',
+                           logado=logado,
+                           adm=adm,
+                           oficios=oficios)
+
+
+@app.route("/oficios/novo", methods=["GET", "POST"])
+def admin_novo_oficio():
+    formulario = OficioForm()
+    if formulario.validate_on_submit():
+        oficio = Oficio(
+            nome=formulario.nome.data.strip(),
+            ferramenatas=formulario.ferramentas.data,
+            descricao=formulario.descricao.data(),
+            id_personagem=formulario.personagens.data
+        )
+        db.session.add(oficio)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar ofício")
+            flash("Não foi possível cadastrar o ofício.", "error")
+        else:
+            flash("Ofício cadastrado com sucesso.", "success")
+            return redirect(url_for('oficios'))
+
+    return render_template("wiki/oficio_form.html",
+                           title="Adicionar ofício",
+                           formulario=formulario,
+                           acao="Adicionar ofício")
+
+
+@app.route("/admin/oficios/<int:oficio_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_oficio(oficio_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    oficio = db.session.get(Oficio, oficio_id)
+    if oficio is None:
+        abort(404)
+
+    formulario = OficioForm(oficio_id=oficio.id, obj=oficio)
+    if formulario.validate_on_submit():
+        oficio.nome = formulario.nome.data.strip()
+        oficio.ferramentas = formulario.ferramentas.data
+        oficio.descricao = formulario.descricao.data
+        oficio.id_personagem = formulario.personagens.data
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar ofício %s", oficio.id)
+            flash("Não foi possível atualizar o ofício.", "error")
+        else:
+            flash("Ofício atualizado com sucesso.", "success")
+            return redirect(url_for('oficios'))
+
+    return render_template("wiki/oficio_form.html",
+                           title="Editar ofício",
+                           formulario=formulario,
+                           acao="Salvar alterações",
+                           oficio=oficio)
+
+
+@app.route("/admin/oficios/<int:oficio_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_oficio(oficio_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    oficio = db.session.get(Oficio, oficio_id)
+    if oficio is None:
+        abort(404)
+    if oficio.personagens:
+        flash("Não é possível excluir um ofício vinculado a personagens.",
+              "error")
+        return redirect(url_for('oficios'))
+
+    try:
+        db.session.delete(oficio)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir ofício %s", oficio.id)
+        flash("Não foi possível excluir o ofício.", "error")
+    else:
+        flash("Ofício excluído com sucesso.", "success")
+    return redirect(url_for('oficios'))
+
+
+
 @app.route("/ficha/<id>")
 @login_required
 def ficha_personagem(id):
@@ -130,6 +559,8 @@ def ficha_personagem(id):
                            nome = 'Rogerinho',
                            modal_perfil = modal_perfil,
                            modal_atb = modal_atb)
+
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -146,6 +577,130 @@ def login():
         flash("Não foi possível efetuar o login. Verifique os dados informados.", "error")
     return render_template('login.html', title='Login', form=formulario)
 
+@app.route("/wiki/habilidades-raca")
+@login_required
+def hab_raca():
+    adm = current_user.role == Usuario.ROLES['ADM']
+    if not adm:
+        abort(403)
+
+    habilidades = (
+        HabRaca.query
+        .join(Raca)
+        .order_by(Raca.nome, HabRaca.raca, HabRaca.nome, HabRaca.descricao)
+        .all()
+    )
+
+    return render_template(
+        "hab_raca.html",
+        title="Habilidades de Raça",
+        habilidades=habilidades,
+        adm=adm
+    )
+
+
+@app.route("/admin/habilidades-raca/nova", methods=["GET", "POST"])
+@login_required
+def admin_nova_hab_raca():
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    formulario = HabRacaForm()
+    formulario.id_raca.choices = [
+        (raca.id, raca.nome)
+        for raca in Raca.query.order_by(Raca.nome).all()
+    ]
+
+    if formulario.validate_on_submit():
+        habilidade = HabRaca(
+            id_raca=formulario.id_raca.data,
+            nome=formulario.nome.data.strip(),
+            raca=formulario.raca.data,
+            descricao=formulario.descricao.data.strip()
+        )
+        db.session.add(habilidade)
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao cadastrar habilidade de raça")
+            flash("Não foi possível cadastrar a habilidade.", "error")
+        else:
+            flash("Habilidade cadastrada com sucesso.", "success")
+            return redirect(url_for('hab_raca'))
+
+    return render_template(
+        "wiki/hab_raca_form.html",
+        title="Adicionar habilidade de raça",
+        formulario=formulario,
+        acao="Adicionar habilidade"
+    )
+
+
+@app.route("/admin/habilidades-raca/<int:habilidade_id>/editar", methods=["GET", "POST"])
+@login_required
+def admin_editar_hab_raca(habilidade_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    habilidade = db.session.get(HabRaca, habilidade_id)
+    if habilidade is None:
+        abort(404)
+
+    formulario = HabRacaForm(obj=habilidade)
+    formulario.id_raca.choices = [
+        (raca.id, raca.nome)
+        for raca in Raca.query.order_by(Raca.nome).all()
+    ]
+
+    if request.method == "GET":
+        formulario.id_raca.data = habilidade.id_raca
+
+    if formulario.validate_on_submit():
+        habilidade.id_raca = formulario.id_raca.data
+        habilidade.nome = formulario.nome.data.strip()
+        habilidade.raca = formulario.raca.data
+        habilidade.descricao = formulario.descricao.data.strip()
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Erro ao atualizar habilidade de raça %s", habilidade.id)
+            flash("Não foi possível atualizar a habilidade.", "error")
+        else:
+            flash("Habilidade atualizada com sucesso.", "success")
+            return redirect(url_for('hab_raca'))
+
+    return render_template(
+        "wiki/hab_raca_form.html",
+        title="Editar habilidade de raça",
+        formulario=formulario,
+        acao="Salvar alterações",
+        habilidade=habilidade
+    )
+
+
+@app.route("/admin/habilidades-raca/<int:habilidade_id>/excluir", methods=["POST"])
+@login_required
+def admin_excluir_hab_raca(habilidade_id):
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
+    habilidade = db.session.get(HabRaca, habilidade_id)
+    if habilidade is None:
+        abort(404)
+
+    try:
+        db.session.delete(habilidade)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Erro ao excluir habilidade de raça %s", habilidade.id)
+        flash("Não foi possível excluir a habilidade.", "error")
+    else:
+        flash("Habilidade excluída com sucesso.", "success")
+
+    return redirect(url_for('hab_raca'))
 
 @app.route('/logout')
 @login_required
@@ -171,15 +726,15 @@ def cadastrar():
     return render_template("cadastro.html", form=formulario, title="Cadastro de Usuário")
 
 
-@app.route("/admin")
+@app.route("/wiki")
 @login_required
-def admin():
+def wiki():
     if not current_user.is_authenticated or current_user.role != Usuario.ROLES['ADM']:
         abort(403)
     else:
         usuarios = UsuarioService.listar().all()
         racas = Raca.query.order_by(Raca.nome).all()
-        return render_template("admin.html",
+        return render_template("wiki.html",
                                title="Administração",
                                usuarios=usuarios,
                                racas=racas)
@@ -207,7 +762,7 @@ def admin_editar_usuario(usuario_id):
             flash("Não foi possível atualizar o usuário.", "error")
         else:
             flash("Usuário atualizado com sucesso.", "success")
-            return redirect(url_for('admin'))
+            return redirect(url_for('wiki'))
 
     return render_template("admin_editar_usuario.html",
                            title="Editar usuário",
@@ -226,11 +781,11 @@ def admin_excluir_usuario(usuario_id):
         abort(404)
     if usuario.id == current_user.id:
         flash("Você não pode excluir a própria conta de administrador.", "error")
-        return redirect(url_for('admin'))
+        return redirect(url_for('wiki'))
     if usuario.personagens:
         flash("Não é possível excluir este usuário enquanto ele tiver personagens vinculados.",
               "error")
-        return redirect(url_for('admin'))
+        return redirect(url_for('wiki'))
 
     try:
         sucesso = UsuarioService.remover(usuario)
@@ -243,7 +798,7 @@ def admin_excluir_usuario(usuario_id):
             flash("Usuário excluído com sucesso.", "success")
         else:
             flash("Não foi possível excluir o usuário.", "error")
-    return redirect(url_for('admin'))
+    return redirect(url_for('wiki'))
 
 
 @app.route("/admin/usuarios/<int:usuario_id>/promover", methods=["POST"])
@@ -257,7 +812,7 @@ def admin_promover_usuario(usuario_id):
         abort(404)
     if usuario.role != Usuario.ROLES['USER']:
         flash("Este usuário não possui perfil padrão.", "error")
-        return redirect(url_for('admin'))
+        return redirect(url_for('wiki'))
 
     usuario.role = Usuario.ROLES['ADM']
     try:
@@ -268,7 +823,7 @@ def admin_promover_usuario(usuario_id):
         flash("Não foi possível promover o usuário.", "error")
     else:
         flash("Usuário promovido a administrador com sucesso.", "success")
-    return redirect(url_for('admin'))
+    return redirect(url_for('wiki'))
 
 
 @app.route("/admin/usuarios/<int:usuario_id>/rebaixar", methods=["POST"])
@@ -282,13 +837,13 @@ def admin_rebaixar_usuario(usuario_id):
         abort(404)
     if usuario.id == current_user.id:
         flash("Você não pode remover a própria autorização de administrador.", "error")
-        return redirect(url_for('admin'))
+        return redirect(url_for('wiki'))
     if usuario.role != Usuario.ROLES['ADM']:
         flash("Este usuário não possui perfil de administrador.", "error")
-        return redirect(url_for('admin'))
+        return redirect(url_for('wiki'))
     if Usuario.query.filter_by(role=Usuario.ROLES['ADM']).count() <= 1:
         flash("Não é possível rebaixar o último administrador.", "error")
-        return redirect(url_for('admin'))
+        return redirect(url_for('wiki'))
 
     usuario.role = Usuario.ROLES['USER']
     try:
@@ -299,7 +854,7 @@ def admin_rebaixar_usuario(usuario_id):
         flash("Não foi possível remover a autorização de administrador.", "error")
     else:
         flash("Administrador rebaixado a usuário padrão com sucesso.", "success")
-    return redirect(url_for('admin'))
+    return redirect(url_for('wiki'))
 
 @app.errorhandler(403)
 def erro_403(e):

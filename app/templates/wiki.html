@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Administração{% endblock %}
@@ -22,13 +21,32 @@
                 <div class="row g-4">
 
                     <div class="col-12 col-md-6">
-                        {% include 'admin/gerenciar_user.html' %}
+                        {% include 'wiki/gerenciar_user.html' %}
                     </div>
 
                     <div class="col-12 col-md-6">
-                        {% include 'admin/enciclo_raca.html' %}
+                        {% include 'wiki/enciclo_raca.html' %}
                     </div>
 
+                    <div class="col-12 col-md-6">
+<<<<<<< Updated upstream
+                        {% include 'wiki/enciclo_classe.html' %}
+=======
+                        {% include 'wiki/enciclo_defeito.html' %}
+>>>>>>> Stashed changes
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        {% include 'wiki/enciclo_hab_classe.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        {% include 'wiki/enciclo_hab_raca.html' %}
+                    </div>
+
+                     <div class="col-12 col-md-6">
+                        {% include 'wiki/enciclo_oficio.html' %}
+                    </div>
                 </div>
 
             </div>
