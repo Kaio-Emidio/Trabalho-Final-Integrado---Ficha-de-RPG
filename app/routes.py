@@ -559,7 +559,7 @@ def habilidades_deus():
 
     habilidades_deus = HabDeus.query.order_by(HabDeus.nome).all()
 
-    return render_template('wiki/habilidades_deus.html',
+    return render_template('hab_deus.html',
                            logado=logado,
                            adm=adm,
                            habilidades_deus=habilidades_deus)
