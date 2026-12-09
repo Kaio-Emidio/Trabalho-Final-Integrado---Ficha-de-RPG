@@ -1,0 +1,47 @@
+<!-- Cabeçalho do Bloco -->
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="mb-0">
+        <em>CA/Mov</em>
+    </h5>
+    <a href="#configCaMov" data-bs-toggle="modal">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+</div>
+
+<!-- Linha: Classe de Armadura -->
+<div class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary">
+    <h6 class="mb-0 text-uppercase small fw-semibold">Classe de Armadura</h6>
+    <input id="classe_armadura" type="text"
+           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+           class="border-0 bg-transparent text-white text-center fs-5 fw-bold lh-1 p-0"
+           style="
+               width: 56px;
+               height: 48px;
+               outline: none;
+               background-image: url('{{ url_for('static', filename='img/shield.svg') }}');
+               background-repeat: no-repeat;
+               background-position: center;
+               background-size: contain;
+           ">
+</div>
+
+<!-- Linha: Movimento -->
+<div class="d-flex justify-content-between align-items-center py-2">
+    <h6 class="mb-0 text-uppercase small fw-semibold">Movimento</h6>
+    <input id="movimento" type="text"
+       onfocus="this.value = this.value.replace(/[^0-9]/g, '')"
+       oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+       onblur="if(this.value !== '') this.value += ' m'"
+       class="border-0 bg-transparent text-white text-center fs-5 fw-bold lh-1 p-0"
+       style="
+           width: 56px;
+           height: 48px;
+           outline: none;
+           background-image: url('{{ url_for('static', filename='img/movement.svg') }}');
+           background-repeat: no-repeat;
+           background-position: center;
+           background-size: contain;
+       ">
+</div>
+
+{% include 'ficha/modals/modal_camov.html' %}

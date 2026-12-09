@@ -18,30 +18,40 @@
                     </p>
                 </header>
 
-                <div class="row g-4">
+                <div class="row g-2">
 
-                    <div class="col-12 col-md-6">
-                        {% include 'wiki/gerenciar_user.html' %}
-                    </div>
+                    {% if adm %}
+                        <div class="col-12 col-md-6 col-xl-3">
+                            {% include 'wiki/gerenciar_user.html' %}
+                        </div>
+                    {% endif %}
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6 col-xl-3">
                         {% include 'wiki/enciclo_raca.html' %}
                     </div>
 
-                    <div class="col-12 col-md-6">
-<<<<<<< Updated upstream
-                        {% include 'wiki/enciclo_classe.html' %}
-=======
-                        {% include 'wiki/enciclo_defeito.html' %}
->>>>>>> Stashed changes
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclo_hab_raca.html' %}
                     </div>
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclo_classe.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
                         {% include 'wiki/enciclo_hab_classe.html' %}
                     </div>
+                    
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclo_defeito.html' %}
+                    </div>
 
-                    <div class="col-12 col-md-6">
-                        {% include 'wiki/enciclo_hab_raca.html' %}
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclo_talento.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclo_hab_deus.html' %}
                     </div>
 
                      <div class="col-12 col-md-6">

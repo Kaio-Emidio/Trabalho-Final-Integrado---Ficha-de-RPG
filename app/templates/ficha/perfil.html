@@ -1,45 +1,50 @@
-<div class="row">
-    <div class="col-sm-3">
-        <img class="img-thumbnail mb-2" src="{{ url_for('static', filename='img/anonymous-user.png') }}" alt="Foto Personagem">
+<div class="row g-3 align-items-center">
+    <!-- Foto do Personagem -->
+    <div class="col-12 col-sm-4 col-md-3 text-center">
+        <img class="img-fluid rounded border border-secondary"
+             src="{{ url_for('static', filename='img/anonymous-user.png') }}"
+             alt="Foto Personagem"
+             style="max-height: 180px; object-fit: cover;">
     </div>
-    <div class="col-sm">
-        <div class="row">
-            <div class="col-sm">
-                <h3>Nome</h3> 
-                <h6>Alcunha</h6>
+
+    <!-- Informações do Personagem -->
+    <div class="col-12 col-sm-8 col-md-9">
+        <!-- Cabeçalho: Nome, Alcunha e Configuração -->
+        <div class="d-flex justify-content-between align-items-start border-bottom border-secondary pb-2 mb-3">
+            <div>
+                <h3 class="mb-0">Nome</h3>
+                <h6 class="text-secondary mb-0"><em>Alcunha</em></h6>
             </div>
-            <div class="col-sm-1 text-end">
-                <a href="#configPerfil" data-bs-toggle="modal">
-                    <i class="fa-solid fa-gear"></i>
-                </a>
-            </div>
+            <a href="#configPerfil" data-bs-toggle="modal">
+                <i class="fa-solid fa-gear"></i>
+            </a>
         </div>
-        <div class="row mt-2">
-            <div class="col-sm">
-                <ul>
-                    <li>
-                        Classe <em>Nível</em>
-                    </li>
-                    <li>
-                        Deus
-                    </li>
-                    <li>
-                        Raça
-                    </li>
-                </ul>
+
+        <!-- Grid de Detalhes -->
+        <div class="row row-cols-2 row-cols-md-3 g-2">
+            <div class="col">
+                <small class="d-block text-uppercase text-secondary" style="font-size: 0.7rem;"><em>Classe & Nível</em></small>
+                <p><span>Classe</span> <span>Nv. 1</span></p>
             </div>
-            <div class="col-sm">
-                <ul>
-                    <li>
-                        Jogador
-                    </li>
-                    <li>
-                        Ofício
-                    </li>
-                    <li>
-                        Alinhamento
-                    </li>
-                </ul>
+            <div class="col">
+                <small class="d-block text-uppercase text-secondary" style="font-size: 0.7rem;"><em>Raça</em></small>
+                <p><span>Raça</span></p>
+            </div>
+            <div class="col">
+                <small class="d-block text-uppercase text-secondary" style="font-size: 0.7rem;"><em>Deus</em></small>
+                <p><span>Deus</span></p>
+            </div>
+            <div class="col">
+                <small class="d-block text-uppercase text-secondary" style="font-size: 0.7rem;"><em>Ofício</em></small>
+                <p><span>Ofício</span></p>
+            </div>
+            <div class="col">
+                <small class="d-block text-uppercase text-secondary" style="font-size: 0.7rem;"><em>Alinhamento</em></small>
+                <p><span>Alinhamento</span></p>
+            </div>
+            <div class="col">
+                <small class="d-block text-uppercase text-secondary" style="font-size: 0.7rem;"><em>Jogador</em></small>
+                <p><span>Jogador</span></p>
             </div>
         </div>
     </div>
