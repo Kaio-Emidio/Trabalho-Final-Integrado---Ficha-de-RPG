@@ -19,6 +19,7 @@ from app.services.UsuarioService import UsuarioService
 from app.services.AuthenticationService import AuthenticationService
 #models
 from app.models.usuario import Usuario
+from app.models.personagem import Personagem
 from app.models.raca import Raca
 from app.models.classe import Classe
 from app.models.defeito import Defeito
@@ -32,9 +33,16 @@ from sqlalchemy.exc import SQLAlchemyError
 def home():
     logado = current_user.is_authenticated
     adm = logado and current_user.role == Usuario.ROLES['ADM']
+    personagens = []
+    if logado:
+        personagens = (Personagem.query
+                       .filter_by(id_usuario=current_user.id)
+                       .order_by(Personagem.id.desc())
+                       .all())
     return render_template('index.html',
                            logado = logado,
-                           adm=adm)
+                           adm=adm,
+                           personagens=personagens)
 
 @app.route("/racas")
 def racas():
