@@ -501,6 +501,13 @@ button.navbar-toggler {
 
 .card-item ul li i { color: var(--color-dourado); }
 
+.more-characters > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.more-characters > summary::-webkit-details-marker { display: none; }
+
 ul li {
   color: var(--color-branco);
 }
