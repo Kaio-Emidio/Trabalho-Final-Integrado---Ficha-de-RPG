@@ -43,6 +43,7 @@
                                         <span>{{ personagem.alcunha or 'Sem alcunha' }}</span>
                                         <ul>
                                             <li><i class="fa-solid fa-star"></i> Nível {{ personagem.nivel or 1 }}</li>
+                                            <li>Deus: {{ personagem.deus.nome if personagem.deus else 'Sem deus' }}</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -63,6 +64,7 @@
                                                         <span>{{ personagem.alcunha or 'Sem alcunha' }}</span>
                                                         <ul>
                                                             <li><i class="fa-solid fa-star"></i> Nível {{ personagem.nivel or 1 }}</li>
+                                                            <li>Deus: {{ personagem.deus.nome if personagem.deus else 'Sem deus' }}</li>
                                                         </ul>
                                                     </div>
                                                 </div>
