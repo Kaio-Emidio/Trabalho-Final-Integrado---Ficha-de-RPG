@@ -13,9 +13,25 @@
                     {{ formulario.hidden_tag() }}
 
                     <div class="mb-3">
+                        {{ formulario.deus.label(class_="form-label") }}
+                        {{ formulario.deus(class_="form-control") }}
+                        {% for erro in formulario.deus.errors %}
+                            <div class="text-danger">{{ erro }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
                         {{ formulario.nome.label(class_="form-label") }}
                         {{ formulario.nome(class_="form-control") }}
                         {% for erro in formulario.nome.errors %}
+                            <div class="text-danger">{{ erro }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ formulario.nivel.label(class_="form-label") }}
+                        {{ formulario.nivel(class_="form-control") }}
+                        {% for erro in formulario.nivel.errors %}
                             <div class="text-danger">{{ erro }}</div>
                         {% endfor %}
                     </div>
@@ -28,17 +44,9 @@
                         {% endfor %}
                     </div>
 
-                    <div class="mb-3">
-                        {{ formulario.deus.label(class_="form-label") }}
-                        {{ formulario.deus(class_="form-control") }}
-                        {% for erro in formulario.deus.errors %}
-                            <div class="text-danger">{{ erro }}</div>
-                        {% endfor %}
-                    </div>
-
                     <div class="d-flex gap-2">
                         {{ formulario.submit(class_="btn-custom", value=acao) }}
-                        <a class="btn-custom-inv" href="{{ url_for('racas') }}">
+                        <a class="btn-custom-inv" href="{{ url_for('habilidades_deus') }}">
                             Cancelar
                         </a>
                     </div>

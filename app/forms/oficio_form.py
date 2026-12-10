@@ -1,9 +1,8 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, TextAreaField, SelectField, SubmitField
+from wtforms import StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Length, ValidationError
 
 from app.models.oficio import Oficio
-from app.models.personagem import Personagem
 
 
 class OficioForm(FlaskForm):
@@ -26,20 +25,11 @@ class OficioForm(FlaskForm):
     )
 
 
-    personagens = SelectField(
-        'Personagem',
-        coerce=int,
-        validators=[DataRequired(message='Selecione o personagem.')]
-    )
     submit = SubmitField('Salvar')
 
     def __init__(self, oficio_id=None, *args, **kwargs):
         self.oficio_id = oficio_id
         super().__init__(*args, **kwargs)
-        self.personagens.choices = [
-            (personagem.id, personagem.nome)
-            for personagem in Personagem.query.order_by(Personagem.nome).all()
-        ]
 
     def validate_nome(self, nome):
         existente = Oficio.query.filter(

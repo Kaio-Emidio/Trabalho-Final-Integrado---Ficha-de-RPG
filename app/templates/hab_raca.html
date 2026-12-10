@@ -42,10 +42,8 @@
                                 <td>{{ habilidade.descricao }}</td>
                                 {% if adm %}
                                     <td class="text-center">
-                                        <a href="{{ url_for('admin_editar_hab_raca', habilidade_id=habilidade.id) }}"
-                                           class="btn-custom-inv btn-sm"
-                                           title="Editar habilidade">
-                                            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('admin_editar_hab_raca', habilidade_id=habilidade.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"

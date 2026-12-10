@@ -28,15 +28,6 @@
                         {% endfor %}
                     </div>
 
-                    <div class="mb-3">
-                        {{ formulario.personagens.label(class_="form-label") }}
-                        {{ formulario.personagens(class_="form-control") }}
-                        {% for erro in formulario.personagens.errors %}
-                            <div class="text-danger">{{ erro }}</div>
-                        {% endfor %}
-                    </div>
-
-
                     <div class="d-flex gap-2">
                         {{ formulario.submit(class_="btn-custom", value=acao) }}
                         <a class="btn-custom-inv" href="{{ url_for('defeitos') }}">

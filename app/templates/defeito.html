@@ -36,7 +36,7 @@
                             <tr>
                                 <th scope="row">{{ defeito.nome }}</th>
                                 <td>{{ defeito.descricao }}</td>
-                                <td>{{ defeito.personagens }}</td>
+                                <td>{{ defeito.personagens.nome if defeito.personagens else "—" }}</td>
                                 
 
                                 {% if adm %}

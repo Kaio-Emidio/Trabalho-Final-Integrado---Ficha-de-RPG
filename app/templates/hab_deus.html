@@ -8,42 +8,43 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1 class="h2 fw-bold mb-1">Enciclopédia de Habilitações Divinas</h1>
-                <p class="mb-0">Habilitações cadastradas no sistema: {{ talentos|length }}</p>
+                <p class="mb-0">Habilitações cadastradas no sistema: {{ habilidades_deus|length }}</p>
             </div>
             {% if adm %}
-                <a class="btn-custom" href="{{ url_for('admin_novo_talento') }}">
-                    <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar talento
+                <a class="btn-custom" href="{{ url_for('admin_novo_hab_deus') }}">
+                    <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar habilidade divina
                 </a>
             {% endif %}
         </div>
 
-        {% if talentos %}
+        {% if habilidades_deus %}
             <div class="table-responsive">
                 <table class="table table-striped align-middle">
                     <thead>
                         <tr>
-                            <th scope="col">Habilidade divina</th>
+                            <th scope="col">Deus</th>
                             <th scope="col">Nome</th>
+                            <th scope="col">Nível</th>
                             <th scope="col">Descrição</th>
-                            <th scope="col">deus</th>
                             {% if adm %}<th scope="col">Ações</th>{% endif %}
                         </tr>
                     </thead>
                     <tbody>
-                        {% for habdeus in habdeuses %}
+                        {% for habdeus in habilidades_deus %}
                             <tr>
-                                <th scope="row">{{ habdeus.nome }}</th>
-                                <td>{{ habdeus.descricao }}</td>
                                 <td>{{ habdeus.deus.nome }}</td>
+                                <th scope="row">{{ habdeus.nome }}</th>
+                                <td>{{ habdeus.nivel }}</td>
+                                <td>{{ habdeus.descricao }}</td>
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_hab_deus', habdeus_id=habdeus.id) }}">
+                                           href="{{ url_for('admin_editar_hab_deus', hab_deus_id=habdeus.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_hab_deus', habdeus_id=habdeus.id) }}"
+                                              action="{{ url_for('admin_excluir_hab_deus', hab_deus_id=habdeus.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir esta habilidade divina?');">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button class="btn btn-sm btn-outline-danger" type="submit">

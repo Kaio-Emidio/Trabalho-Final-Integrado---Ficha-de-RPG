@@ -20,12 +20,4 @@ class HabRacaForm(FlaskForm):
         'Descrição',
         validators=[DataRequired(message='Informe a descrição da habilidade.')]
     )
-    raca = StringField(
-        'Raça',
-        validators=[
-            DataRequired(message='Informe a raça da habilidade.'),
-            Length(max=65, message='A raça deve ter no máximo 65 caracteres.')
-        ]
-    )
-    
     submit = SubmitField('Salvar')

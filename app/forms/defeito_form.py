@@ -1,9 +1,8 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, TextAreaField, SelectField, SubmitField
+from wtforms import StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Length, ValidationError
 
 from app.models.defeito import Defeito
-from app.models.personagem import Personagem
 
 
 class DefeitoForm(FlaskForm):
@@ -18,20 +17,11 @@ class DefeitoForm(FlaskForm):
         'Descrição',
         validators=[DataRequired(message='Informe a descrição do defeito.')]
     )
-    personagens = SelectField(
-        'Personagem',
-        coerce=int,
-        validators=[DataRequired(message='Selecione o personagem.')]
-    )
     submit = SubmitField('Salvar')
 
     def __init__(self, defeito_id=None, *args, **kwargs):
         self.defeito_id = defeito_id
         super().__init__(*args, **kwargs)
-        self.personagens.choices = [
-            (personagem.id, personagem.nome)
-            for personagem in Personagem.query.order_by(Personagem.nome).all()
-        ]
 
     def validate_nome(self, nome):
         existente = Defeito.query.filter(

@@ -28,6 +28,7 @@ from app.models.hab_raca import HabRaca
 from app.models.talento import Talento
 from app.models.hab_deus import HabDeus
 from app.models.oficio import Oficio
+from app.models.deus import Deus
 from sqlalchemy.exc import SQLAlchemyError
 
 @app.route("/")
@@ -297,7 +298,7 @@ def admin_nova_raca():
             flash("Raça cadastrada com sucesso.", "success")
             return redirect(url_for('racas'))
 
-    return render_template("admin/raca_form.html",
+    return render_template("wiki/raca_form.html",
                            title="Adicionar raça",
                            formulario=formulario,
                            acao="Adicionar raça")
@@ -328,7 +329,7 @@ def admin_editar_raca(raca_id):
             flash("Raça atualizada com sucesso.", "success")
             return redirect(url_for('racas'))
 
-    return render_template("admin/raca_form.html",
+    return render_template("wiki/raca_form.html",
                            title="Editar raça",
                            formulario=formulario,
                            acao="Salvar alterações",
@@ -380,8 +381,7 @@ def admin_novo_defeito():
     if formulario.validate_on_submit():
         defeito = Defeito(
             nome=formulario.nome.data.strip(),
-            descricao=formulario.descricao.data,
-            id_personagem=formulario.personagens.data
+            descricao=formulario.descricao.data
         )
         db.session.add(defeito)
         try:
@@ -411,10 +411,10 @@ def admin_editar_defeito(defeito_id):
         abort(404)
 
     formulario = DefeitoForm(defeito_id=defeito.id, obj=defeito)
+
     if formulario.validate_on_submit():
         defeito.nome = formulario.nome.data.strip()
         defeito.descricao = formulario.descricao.data
-        defeito.id_personagem = formulario.personagens.data
         try:
             db.session.commit()
         except SQLAlchemyError:
@@ -471,13 +471,16 @@ def talentos():
                            talentos=talentos)
 
 @app.route("/admin/talentos/novo", methods=["GET", "POST"])
+@login_required
 def admin_novo_talento():
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
     formulario = TalentoForm()
     if formulario.validate_on_submit():
         talento = Talento(
             nome=formulario.nome.data.strip(),
-            descricao=formulario.descricao.data,
-            id_personagem=formulario.personagens.data
+            descricao=formulario.descricao.data
         )
         db.session.add(talento)
         try:
@@ -510,7 +513,6 @@ def admin_editar_talento(talento_id):
     if formulario.validate_on_submit():
         talento.nome = formulario.nome.data.strip()
         talento.descricao = formulario.descricao.data
-        talento.id_personagem = formulario.personagens.data
         try:
             db.session.commit()
         except SQLAlchemyError:
@@ -567,13 +569,25 @@ def habilidades_deus():
                            habilidades_deus=habilidades_deus)
 
 @app.route("/admin/habilidades-deus/novo", methods=["GET", "POST"])
+@login_required
 def admin_novo_hab_deus():
+    if current_user.role != Usuario.ROLES['ADM']:
+        abort(403)
+
     formulario = HabDeusForm()
+
     if formulario.validate_on_submit():
+        deus_nome = formulario.deus.data.strip()
+        deus = Deus.query.filter_by(nome=deus_nome).first()
+        if deus is None:
+            deus = Deus(nome=deus_nome)
+            db.session.add(deus)
+
         hab_deus = HabDeus(
             nome=formulario.nome.data.strip(),
             descricao=formulario.descricao.data,
-            id_personagem=formulario.personagens.data
+            nivel=formulario.nivel.data,
+            deus=deus,
         )
         db.session.add(hab_deus)
         try:
@@ -584,13 +598,14 @@ def admin_novo_hab_deus():
             flash("Não foi possível cadastrar a habilidade de deus.", "error")
         else:
             flash("Habilidade de deus cadastrada com sucesso.", "success")
-            return redirect(url_for('habilidades_deus'))
+            return redirect(url_for("habilidades_deus"))
 
-    return render_template("wiki/hab_deus_form.html",
-                           title="Adicionar habilidade de deus",
-                           formulario=formulario,
-                           acao="Adicionar habilidade de deus")
-
+    return render_template(
+        "wiki/hab_deus_form.html",
+        title="Adicionar habilidade de deus",
+        formulario=formulario,
+        acao="Adicionar habilidade de deus",
+    )
 
 @app.route("/admin/habilidades-deus/<int:hab_deus_id>/editar", methods=["GET", "POST"])
 @login_required
@@ -603,10 +618,19 @@ def admin_editar_hab_deus(hab_deus_id):
         abort(404)
 
     formulario = HabDeusForm(obj=hab_deus)
+    if request.method == "GET":
+        formulario.deus.data = hab_deus.deus.nome
+
     if formulario.validate_on_submit():
+        deus_nome = formulario.deus.data.strip()
+        deus = Deus.query.filter_by(nome=deus_nome).first()
+        if deus is None:
+            deus = Deus(nome=deus_nome)
+            db.session.add(deus)
+        hab_deus.deus = deus
         hab_deus.nome = formulario.nome.data.strip()
+        hab_deus.nivel = formulario.nivel.data
         hab_deus.descricao = formulario.descricao.data
-        hab_deus.id_personagem = formulario.personagens.data
         try:
             db.session.commit()
         except SQLAlchemyError:
@@ -668,9 +692,8 @@ def admin_novo_oficio():
     if formulario.validate_on_submit():
         oficio = Oficio(
             nome=formulario.nome.data.strip(),
-            ferramenatas=formulario.ferramentas.data,
-            descricao=formulario.descricao.data(),
-            id_personagem=formulario.personagens.data
+            ferramentas=formulario.ferramentas.data,
+            descricao=formulario.descricao.data
         )
         db.session.add(oficio)
         try:
@@ -704,7 +727,6 @@ def admin_editar_oficio(oficio_id):
         oficio.nome = formulario.nome.data.strip()
         oficio.ferramentas = formulario.ferramentas.data
         oficio.descricao = formulario.descricao.data
-        oficio.id_personagem = formulario.personagens.data
         try:
             db.session.commit()
         except SQLAlchemyError:
@@ -818,7 +840,6 @@ def admin_nova_hab_raca():
         habilidade = HabRaca(
             id_raca=formulario.id_raca.data,
             nome=formulario.nome.data.strip(),
-            raca=formulario.raca.data,
             descricao=formulario.descricao.data.strip()
         )
         db.session.add(habilidade)
@@ -862,7 +883,6 @@ def admin_editar_hab_raca(habilidade_id):
     if formulario.validate_on_submit():
         habilidade.id_raca = formulario.id_raca.data
         habilidade.nome = formulario.nome.data.strip()
-        habilidade.raca = formulario.raca.data
         habilidade.descricao = formulario.descricao.data.strip()
         try:
             db.session.commit()

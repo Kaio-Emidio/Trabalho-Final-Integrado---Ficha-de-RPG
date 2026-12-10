@@ -5,7 +5,7 @@ class Talento(db.Model):
                    primary_key=True)
     id_personagem = db.Column(db.Integer,
                               db.ForeignKey('personagem.id'),
-                              nullable=False)
+                              nullable=True)
     nome = db.Column(db.String(65),
                      nullable=False)
     descricao = db.Column(db.Text,
