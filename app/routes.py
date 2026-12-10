@@ -152,9 +152,6 @@ def admin_excluir_classe(classe_id):
 @login_required
 def hab_classe():
     adm = current_user.role == Usuario.ROLES['ADM']
-    if not adm:
-        abort(403)
-
     habilidades = (
         HabClasse.query
         .join(Classe)
@@ -806,9 +803,6 @@ def login():
 @login_required
 def hab_raca():
     adm = current_user.role == Usuario.ROLES['ADM']
-    if not adm:
-        abort(403)
-
     habilidades = (
         HabRaca.query
         .join(Raca)
