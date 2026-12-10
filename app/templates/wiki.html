@@ -8,13 +8,17 @@
         <div class="col-12">
             <div class="login-box">
 
-                <header class="text-center mb-5">
+                <header class="text-center">
                     <h1 class="h2 fw-bold">
                         Painel administrativo
                     </h1>
 
                     <p>
-                        Gerencie os usuários e as configurações do sistema.
+                        Olá, {{ nome }}! Aqui você pode visualizar as informações que fazem parte da história
+                        de Ogígia. <br>
+                        {% if adm %}
+                            Você ainda pode dar mais vida as histórias em Ogígia.
+                        {% endif %}
                     </p>
                 </header>
 

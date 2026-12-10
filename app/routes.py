@@ -947,11 +947,13 @@ def cadastrar():
 @login_required
 def wiki():
     adm = current_user.role == Usuario.ROLES['ADM']
+    nome = current_user.username
     usuarios = UsuarioService.listar().all() if adm else []
     racas = Raca.query.order_by(Raca.nome).all()
     return render_template("wiki.html",
                            title="Administração",
                            adm=adm,
+                           nome=nome,
                            usuarios=usuarios,
                            racas=racas)
 
