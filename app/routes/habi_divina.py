@@ -1,8 +1,10 @@
-from flask import render_template, redirect, url_for, flash, abort
+from flask import Blueprint, render_template, redirect, url_for, flash, abort, request
 from flask_login import current_user, login_required
+from sqlalchemy.exc import SQLAlchemyError
 
 from app import app, db
 from app.forms.hab_divina_form import HabDeusForm
+from app.models.deus import Deus
 from app.models.hab_deus import HabDeus
 from app.models.usuario import Usuario
 
@@ -52,10 +54,10 @@ def admin_novo_hab_deus():
             flash("Não foi possível cadastrar a habilidade de deus.", "error")
         else:
             flash("Habilidade de deus cadastrada com sucesso.", "success")
-            return redirect(url_for("habilidades_deus"))
+            return redirect(url_for("hab_deus.habilidades_deus"))
 
     return render_template(
-        "wiki/hab_deus_form.html",
+        "wiki/forms/hab_deus_form.html",
         title="Adicionar habilidade de deus",
         formulario=formulario,
         acao="Adicionar habilidade de deus",
@@ -94,9 +96,9 @@ def admin_editar_hab_deus(hab_deus_id):
             flash("Não foi possível atualizar a habilidade de deus.", "error")
         else:
             flash("Habilidade de deus atualizada com sucesso.", "success")
-            return redirect(url_for('habilidades_deus'))
+            return redirect(url_for('hab_deus.habilidades_deus'))
 
-    return render_template("wiki/hab_deus_form.html",
+    return render_template("wiki/forms/hab_deus_form.html",
                            title="Editar habilidade de deus",
                            formulario=formulario,
                            acao="Salvar alterações",
@@ -115,7 +117,7 @@ def admin_excluir_hab_deus(hab_deus_id):
     if hab_deus.personagens:
         flash("Não é possível excluir uma habilidade de deus vinculada a personagens.",
               "error")
-        return redirect(url_for('habilidades_deus'))
+        return redirect(url_for('hab_deus.habilidades_deus'))
 
     try:
         db.session.delete(hab_deus)
@@ -126,4 +128,4 @@ def admin_excluir_hab_deus(hab_deus_id):
         flash("Não foi possível excluir a habilidade de deus.", "error")
     else:
         flash("Habilidade de deus excluída com sucesso.", "success")
-    return redirect(url_for('habilidades_deus'))
+    return redirect(url_for('hab_deus.habilidades_deus'))

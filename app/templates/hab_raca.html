@@ -12,7 +12,7 @@
             </div>
 
             {% if adm %}
-                <a class="btn-custom" href="{{ url_for('admin_nova_hab_raca') }}">
+                <a class="btn-custom" href="{{ url_for('hab_raca.admin_nova_hab_raca') }}">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar habilidade
                 </a>
             {% endif %}
@@ -43,12 +43,12 @@
                                 {% if adm %}
                                     <td class="text-center">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_hab_raca', habilidade_id=habilidade.id) }}">
+                                           href="{{ url_for('hab_raca.admin_editar_hab_raca', habilidade_id=habilidade.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_hab_raca', habilidade_id=habilidade.id) }}"
+                                              action="{{ url_for('hab_raca.admin_excluir_hab_raca', habilidade_id=habilidade.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir esta habilidade?');">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button type="submit" class="btn btn-sm btn-outline-danger" title="Excluir habilidade">

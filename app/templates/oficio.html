@@ -12,7 +12,7 @@
                 <p class="mb-0">Ofícios cadastrados no sistema: {{ oficios|length }}</p>
             </div>
                 {% if adm %}
-                    <a class="btn-custom" href="{{ url_for('admin_novo_oficio') }}">
+                    <a class="btn-custom" href="{{ url_for('oficio.admin_novo_oficio') }}">
                         <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar ofício
                     </a>
                 {% endif %}
@@ -42,13 +42,13 @@
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_oficio', oficio_id=oficio.id) }}">
+                                           href="{{ url_for('oficio.admin_editar_oficio', oficio_id=oficio.id) }}">
                                             Editar
                                         </a>
 
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_oficio', oficio_id=oficio.id) }}"
+                                              action="{{ url_for('oficio.admin_excluir_oficio', oficio_id=oficio.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir este ofício?');">
 
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

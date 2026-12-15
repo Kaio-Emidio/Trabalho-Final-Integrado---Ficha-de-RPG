@@ -58,12 +58,12 @@
                                                         </td>
                                                         <td class="text-nowrap">
                                                             <a class="btn btn-sm btn-outline-primary"
-                                                               href="{{ url_for('admin_editar_usuario', usuario_id=usuario.id) }}">
+                                                               href="{{ url_for('admin_user.admin_editar_usuario', usuario_id=usuario.id) }}">
                                                                 Editar
                                                             </a>
                                                             {% if usuario.role == "user" %}
                                                                 <form class="d-inline"
-                                                                      action="{{ url_for('admin_promover_usuario', usuario_id=usuario.id) }}"
+                                                                      action="{{ url_for('admin_user.admin_promover_usuario', usuario_id=usuario.id) }}"
                                                                       method="post"
                                                                       onsubmit="return confirm('Deseja tornar este usuário administrador?');">
                                                                     <input type="hidden"
@@ -76,7 +76,7 @@
                                                                 </form>
                                                             {% elif usuario.id != current_user.id %}
                                                                 <form class="d-inline"
-                                                                      action="{{ url_for('admin_rebaixar_usuario', usuario_id=usuario.id) }}"
+                                                                      action="{{ url_for('admin_user.admin_rebaixar_usuario', usuario_id=usuario.id) }}"
                                                                       method="post"
                                                                       onsubmit="return confirm('Deseja remover a autorização de administrador deste usuário?');">
                                                                     <input type="hidden"
@@ -90,7 +90,7 @@
                                                             {% endif %}
                                                             {% if usuario.id != current_user.id %}
                                                                 <form class="d-inline"
-                                                                      action="{{ url_for('admin_excluir_usuario', usuario_id=usuario.id) }}"
+                                                                      action="{{ url_for('admin_user.admin_excluir_usuario', usuario_id=usuario.id) }}"
                                                                       method="post"
                                                                       onsubmit="return confirm('Tem certeza que deseja excluir este usuário?');">
                                                                     <input type="hidden"

@@ -12,7 +12,7 @@
                 <p class="mb-0">Classes cadastradas no sistema: {{ classes|length }}</p>
             </div>
                 {% if adm %}
-                    <a class="btn-custom" href="{{ url_for('admin_nova_classe') }}">
+                    <a class="btn-custom" href="{{ url_for('classe.admin_nova_classe') }}">
                         <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar classe
                     </a>
                 {% endif %}           
@@ -42,13 +42,13 @@
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_classe', classe_id=classe.id) }}">
+                                           href="{{ url_for('classe.admin_editar_classe', classe_id=classe.id) }}">
                                             Editar
                                         </a>
 
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_classe', classe_id=classe.id) }}"
+                                              action="{{ url_for('classe.admin_excluir_classe', classe_id=classe.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir esta classe?');">
 
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

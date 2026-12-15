@@ -1,4 +1,9 @@
 from flask import Blueprint, render_template
+from flask_login import current_user, login_required
+
+from app.forms.modals_ficha.modal_atributos_form import ModalAtributosForm
+from app.forms.modals_ficha.modal_camov_form import ModalCaMovForm
+from app.forms.modals_ficha.modal_perfil_form import ModalPerfilForm
 
 ficha_bp = Blueprint("ficha", __name__)
 
