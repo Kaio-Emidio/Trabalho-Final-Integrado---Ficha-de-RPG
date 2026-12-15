@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Enciclopédia de Ta{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="login-box">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Enciclopédia de Talento</h1>
+                <p class="mb-0">Talentos cadastrados no sistema: {{ talentos|length }}</p>
+            </div>
+            {% if adm %}
+                <a class="btn-custom" href="{{ url_for('admin_novo_talento') }}">
+                    <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar talento
+                </a>
+            {% endif %}
+        </div>
+
+        {% if talentos %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Talento</th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Descrição</th>
+                            {% if adm %}<th scope="col">Ações</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for talento in talentos %}
+                            <tr>
+                                <th scope="row">{{ talento.nome }}</th>
+                                <td>{{ talento.descricao }}</td>
+                                {% if adm %}
+                                    <td class="text-nowrap">
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('admin_editar_talento', talento_id=talento.id) }}">
+                                            Editar
+                                        </a>
+                                        <form class="d-inline"
+                                              method="post"
+                                              action="{{ url_for('admin_excluir_talento', talento_id=talento.id) }}"
+                                              onsubmit="return confirm('Tem certeza que deseja excluir este talento?');">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                Excluir
+                                            </button>
+                                        </form>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-center py-4 mb-0">Nenhum talento cadastrado.</p>
+        {% endif %}
+
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') if adm else url_for('home') }}">
+            Voltar
+        </a>
+    </div>
+</div>
+{% endblock %}

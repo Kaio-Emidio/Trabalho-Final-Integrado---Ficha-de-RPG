@@ -1,167 +1,52 @@
-<div class="d-flex justify-content-between align-items-center mb-2">
-    <h4 class="mb-0">
-        <em>Atributos</em>
-    </h4>
-    <a href="#configAtributo" data-bs-toggle="modal">
-        <i class="fa-solid fa-gear"></i>
-    </a>
-</div>
-<div class="row">
-    <div class="atributo col-6 col-md-4 col-lg-2 text-center separador-coluna">
-        <div class="row gx-2">
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="nome py-2">
-                    For
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="valor py-2">
-                    <span id="valor">val</span>
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="modificador py-2">
-                    <span id="modificador">mod</span>
-                </h6>
-                <p>Mod</p>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="salvaguarda-t py-2">
-                    <span id="salvaguarda">salv</span>
-                </h6>
-                <p>Salv</p>
-            </div>
-        </div>
+{% set atributos = [
+    {'slug': 'for', 'nome': 'For', 'valor': 'val', 'mod': 'mod', 'salv': 'salv', 'prof_salv': true},
+    {'slug': 'des', 'nome': 'Des', 'valor': 'val', 'mod': 'mod', 'salv': 'salv', 'prof_salv': false},
+    {'slug': 'con', 'nome': 'Con', 'valor': 'val', 'mod': 'mod', 'salv': 'salv', 'prof_salv': false},
+    {'slug': 'int', 'nome': 'Int', 'valor': 'val', 'mod': 'mod', 'salv': 'salv', 'prof_salv': false},
+    {'slug': 'sab', 'nome': 'Sab', 'valor': 'val', 'mod': 'mod', 'salv': 'salv', 'prof_salv': false},
+    {'slug': 'car', 'nome': 'Car', 'valor': 'val', 'mod': 'mod', 'salv': 'salv', 'prof_salv': false}
+] %}
+
+<div class="atributos-panel">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+        <h4 class="mb-0">
+            <em>Atributos</em>
+        </h4>
+        <a href="#configAtributo" data-bs-toggle="modal" title="Configurar Atributos">
+            <i class="fa-solid fa-gear"></i>
+        </a>
     </div>
-    <div class="atributo col-6 col-md-4 col-lg-2 text-center separador2">
-        <div class="row gx-2">
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="nome py-2">
-                    Des
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="valor py-2">
-                    <span id="valor">val</span>
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="modificador py-2">
-                    <span id="modificador">mod</span>
-                </h6>
-                <p>Mod</p>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="salvaguarda-t py-2">
-                    <span id="salvaguarda">salv</span>
-                </h6>
-                <p>Salv</p>
-            </div>
-        </div>
-    </div>
-    <div class="atributo col-6 col-md-4 col-lg-2 text-center separador3">
-        <div class="row gx-2">
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="nome py-2">
-                    Con
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="valor py-2">
-                    <span id="valor">val</span>
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="modificador py-2">
-                    <span id="modificador">mod</span>
-                </h6>
-                <p>Mod</p>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="salvaguarda-t py-2">
-                    <span id="salvaguarda">salv</span>
-                </h6>
-                <p>Salv</p>
+
+    <div class="row g-2 atributos-grid">
+        {% for atb in atributos %}
+        <div class="col-6 col-md-4 col-lg-2 atributo-col {{ 'has-divisor' if not loop.last else '' }}">
+            <div class="atributo-card">
+                <!-- Topo: Nome e Valor do Atributo -->
+                <div class="atributo-topo">
+                    <span class="atributo-nome">{{ atb.nome }}</span>
+                    <span class="atributo-valor" id="{{ atb.slug }}-valor">{{ atb.valor }}</span>
+                </div>
+
+                <!-- Base: Modificador e Salvaguarda -->
+                <div class="atributo-subblocos">
+                    <div class="atributo-subbloco">
+                        <div class="atributo-box" id="{{ atb.slug }}-modificador">
+                            {{ atb.mod }}
+                        </div>
+                        <span class="atributo-legenda">Mod</span>
+                    </div>
+
+                    <div class="atributo-subbloco">
+                        <div class="atributo-box {{ 'atributo-box--proficiente' if atb.prof_salv else '' }}"
+                             id="{{ atb.slug }}-salvaguarda">
+                            {{ atb.salv }}
+                        </div>
+                        <span class="atributo-legenda">Salv</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="atributo col-6 col-md-4 col-lg-2 text-center separador2">
-        <div class="row gx-2">
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="nome py-2">
-                    Int
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="valor py-2">
-                    <span id="valor">val</span>
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="modificador py-2">
-                    <span id="modificador">mod</span>
-                </h6>
-                <p>Mod</p>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="salvaguarda-t py-2">
-                    <span id="salvaguarda">salv</span>
-                </h6>
-                <p>Salv</p>
-            </div>
-        </div>
-    </div>
-    <div class="atributo col-6 col-md-4 col-lg-2 text-center separador-coluna">
-        <div class="row gx-2">
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="nome py-2">
-                    Sab
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="valor py-2">
-                    <span id="valor">val</span>
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="modificador py-2">
-                    <span id="modificador">mod</span>
-                </h6>
-                <p>Mod</p>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="salvaguarda-t py-2">
-                    <span id="salvaguarda">salv</span>
-                </h6>
-                <p>Salv</p>
-            </div>
-        </div>
-    </div>
-    <div class="atributo col-6 col-md-4 col-lg-2 text-center">
-        <div class="row gx-2">
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="nome py-2">
-                    Car
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="valor py-2">
-                    <span id="valor">val</span>
-                </h6>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="modificador py-2">
-                    <span id="modificador">mod</span>
-                </h6>
-                <p>Mod</p>
-            </div>
-            <div class="col-6 gx-1 gy-1">
-                <h6 class="salvaguarda-t py-2">
-                    <span id="salvaguarda">salv</span>
-                </h6>
-                <p>Salv</p>
-            </div>
-        </div>
+        {% endfor %}
     </div>
 </div>
 
