@@ -29,6 +29,7 @@ from app.models import (
     Raca,
 )
 from app.services.FichaService import FichaService
+from app.services.ImagemService import ImagemService
 
 ficha_bp = Blueprint("ficha", __name__)
 
@@ -41,6 +42,10 @@ NOMES_ATRIBUTOS_CHAVE = {
     "CAR": "Carisma",
 }
 
+@ficha_bp.app_template_global()
+def foto_personagem(id_ficha):
+    """Usada nos templates: {{ foto_personagem(ficha.id) }}"""
+    return ImagemService.url_foto(id_ficha)
 ALINHAMENTOS_PADRAO = (
     "Leal e Bom",
     "Neutro e Bom",
@@ -294,6 +299,7 @@ def procurar_ficha(ficha_id):
     if not modal_perfil.is_submitted():
         modal_perfil.nome.data = ficha.nome or ""
         modal_perfil.alcunha.data = ficha.alcunha or ""
+        modal_perfil.nivel.data = ficha.nivel or 1
         modal_perfil.classe.data = ficha.id_classe or 0
         modal_perfil.raca.data = ficha.id_raca or 0
         modal_perfil.deus.data = ficha.id_deus or 0
@@ -308,16 +314,20 @@ def procurar_ficha(ficha_id):
             try:
                 ficha.nome = modal_perfil.nome.data.strip()
                 ficha.alcunha = (modal_perfil.alcunha.data or "").strip() or None
+                ficha.nivel = modal_perfil.nivel.data
                 ficha.id_classe = _id_opcional(modal_perfil.classe.data)
                 ficha.id_raca = _id_opcional(modal_perfil.raca.data)
                 ficha.id_deus = _id_opcional(modal_perfil.deus.data)
                 ficha.id_oficio = _id_opcional(modal_perfil.oficio.data)
                 ficha.id_alinhamento = modal_perfil.alinhamento.data
-
                 db.session.commit()
+
+                if modal_perfil.foto.data:
+                    ImagemService.salvar_foto(ficha.id, modal_perfil.foto.data)
+
                 flash("Perfil atualizado com sucesso!", "success")
                 return redirect(url_for("ficha.procurar_ficha", ficha_id=ficha.id))
-            except SQLAlchemyError:
+            except (SQLAlchemyError, OSError):
                 db.session.rollback()
                 flash("Não foi possível atualizar o perfil.", "error")
         else:
@@ -326,7 +336,7 @@ def procurar_ficha(ficha_id):
     atributos_atuais = _atributos_da_ficha(ficha)
     modal_atb = ModalAtributosForm()
 
-    if not modal_atb.is_submitted():
+    if request.form.get("form_origem") != "atributos":
         for codigo, _nome, *_ in ATRIBUTOS:
             dados = atributos_atuais[codigo]
             getattr(modal_atb, f"valor_{codigo}").data = dados["valor_base"]
@@ -453,44 +463,30 @@ def procurar_ficha(ficha_id):
     }
 
     return render_template(
-    "ficha.html",
-    logado=logado,
-    ficha=ficha,
-    atributos_ficha=atributos_ficha,
-    nome=ficha.nome or "",
-
-    # Modais
-    modal_perfil=modal_perfil,
-    modal_atb=modal_atb,
-    modal_camov=modal_camov,
-    modal_pericias=modal_pericias,
-
-    # Perícias
-    pericias_personagem=relacoes_pericias,
-
-    # Formulários
-    form_item=form_item,
-    form_dinheiro=form_dinheiro,
-    form_conj=form_conj,
-    form_hab_outra=form_hab_outra,
-    form_sobre=form_sobre,
-
-    # Habilidades
-    habilidades_por_categoria=habilidades_por_categoria,
-
-    # Vida
-    vida_maxima=vida_maxima,
-    vida_atual=ficha.vida_atual or 0,
-    vida_temporaria=ficha.vida_temporaria or 0,
-
-    # Mana
-    mana_maxima=mana_maxima,
-    mana_atual=ficha.mana_atual or 0,
-    maior_nivel_magia=maior_nivel_magia,
-
-    # Conjuração
-    conj_info=conj_info,
-)
+        "ficha.html",
+        logado=logado,
+        ficha=ficha,
+        atributos_ficha=atributos_ficha,
+        nome=ficha.nome or "",
+        modal_perfil=modal_perfil,
+        modal_atb=modal_atb,
+        modal_camov=modal_camov,
+        modal_pericias=modal_pericias,
+        pericias_personagem=relacoes_pericias,
+        form_item=form_item,
+        form_dinheiro=form_dinheiro,
+        form_conj=form_conj,
+        form_hab_outra=form_hab_outra,
+        form_sobre=form_sobre,
+        habilidades_por_categoria=habilidades_por_categoria,
+        vida_maxima=vida_maxima,
+        vida_atual=ficha.vida_atual or 0,
+        vida_temporaria=ficha.vida_temporaria or 0,
+        mana_maxima=mana_maxima,
+        mana_atual=ficha.mana_atual or 0,
+        maior_nivel_magia=maior_nivel_magia,
+        conj_info=conj_info,
+    )
 
 
 # -----------------------------------------------------------------------------
@@ -537,6 +533,11 @@ def criar_ficha():
             if not FichaService.salvar(ficha):
                 flash("Não foi possível criar a ficha.", "error")
             else:
+                if form.foto.data:
+                    try:
+                        ImagemService.salvar_foto(ficha.id, form.foto.data)
+                    except OSError:
+                        flash("Ficha criada, mas não foi possível salvar a foto.", "error")
                 flash("Ficha criada com sucesso.", "success")
                 return redirect(
                     url_for(
@@ -587,6 +588,7 @@ def excluir_ficha(ficha_id):
         db.session.flush()
         db.session.delete(personagem)
         db.session.commit()
+        ImagemService.remover_foto(ficha_id)
         flash("Personagem excluído com sucesso!", "success")
     except SQLAlchemyError as e:
         db.session.rollback()

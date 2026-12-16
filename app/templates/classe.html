@@ -27,6 +27,7 @@
                             <th scope="col">Vida Inicial</th>
                             <th scope="col">Vida por Nível</th>
                             <th scope="col">Dado de Vida</th>
+                            <th scope="col">Conjurador</th>
                             {% if adm %}<th scope="col">Ações</th>{% endif %}
                         </tr>
                     </thead>
@@ -38,6 +39,7 @@
                                 <td>{{ classe.vida_inicial }}</td>
                                 <td>{{ classe.vida_por_nivel }}</td>
                                 <td>{{ classe.dado_de_vida }}</td>
+                                <td>{{ "Sim" if classe.conjurador else "Não" }}</td>
 
                                 {% if adm %}
                                     <td class="text-nowrap">

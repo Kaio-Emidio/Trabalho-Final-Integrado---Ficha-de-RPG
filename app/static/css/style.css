@@ -551,6 +551,12 @@ ul li {
   display: block;
 }
 
+.alert-campos-obrigatorios {
+  color: #fff;
+  background-color: #941b1b;
+  border-color: #651010;
+}
+
 /* ===================================================
    8. RODAPÉ
    =================================================== */
