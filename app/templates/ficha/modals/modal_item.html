@@ -1,0 +1,47 @@
+<div class="modal fade" id="modalItem" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalItemTitulo">Item do Inventário</h5>
+                <a href="#" class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal" role="button" aria-label="Fechar"></a>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" id="formItemInventario" novalidate>
+                    {% if form_item is defined %}
+                        {{ form_item.hidden_tag() }}
+                        {{ form_item.id_item(id="item-modal-id") }}
+                        <div class="mb-3">
+                            {{ form_item.nome.label(class_="form-label") }}
+                            {{ form_item.nome(class_="form-control", id="item-modal-nome") }}
+                            {% for error in form_item.nome.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="mb-2">
+                            {{ form_item.quantidade.label(class_="form-label") }}
+                            {{ form_item.quantidade(class_="form-control", id="item-modal-qtd", type="number", min="0") }}
+                            {% for error in form_item.quantidade.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                {% if form_item is defined %}
+                    <a href="#"
+                       class="btn-icone-acao"
+                       role="button"
+                       onclick="event.preventDefault(); const f = document.getElementById('formItemInventario'); if (f) { const inp = document.createElement('input'); inp.type='hidden'; inp.name='acao'; inp.value='excluir'; f.appendChild(inp); f.submit(); }"
+                       title="Excluir item">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </a>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn-custom-inv" data-bs-dismiss="modal" role="button">Cancelar</a>
+                        {{ form_item.submit_salvar(class_="btn-custom", form="formItemInventario") }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

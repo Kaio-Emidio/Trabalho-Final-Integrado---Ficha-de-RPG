@@ -1,0 +1,74 @@
+<div class="tab-pane fade show active" id="aba-inventario" role="tabpanel"
+     aria-labelledby="aba-inventario-tab">
+    <!-- Topo: Dinheiro + Editar dinheiro + Botão "+" maior para adicionar item -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-2 mb-3 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+            <div class="dinheiro-box">
+                <span class="dinheiro-label">Dinheiro:</span>
+                <strong class="dinheiro-valor" id="dinheiro-personagem">
+                    {{ p.dinheiro if p and p.dinheiro is not none else 120 }}
+                </strong>
+            </div>
+            <a href="#modalDinheiro"
+               class="btn-icone-acao"
+               data-bs-toggle="modal"
+               role="button"
+               title="Editar dinheiro">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </a>
+        </div>
+
+        <a href="#modalItem"
+           class="btn-add-item btn-novo-item"
+           data-bs-toggle="modal"
+           role="button"
+           data-item-id=""
+           data-item-nome=""
+           data-item-qtd="1"
+           title="Adicionar item">
+            <i class="fa-solid fa-plus"></i>
+        </a>
+    </div>
+
+    {% set itens_lista = (p.itens if p and p.itens else []) %}
+    {% if not itens_lista %}
+        {% set itens_lista = [
+            {'id': 'exemplo-1', 'nome': 'Poção de Cura', 'quantidade': 2}
+        ] %}
+    {% endif %}
+
+    <!-- Tabela de itens com pequeno cabeçalho -->
+    <div class="table-responsive">
+        <table class="table inventario-tabela align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col" class="text-center col-qtd">Qtd.</th>
+                    <th scope="col" class="text-end col-acao">Editar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in itens_lista %}
+                <tr>
+                    <td class="ficha-item-nome">{{ item.nome }}</td>
+                    <td class="text-center">
+                        <span class="ficha-item-qtd" title="Quantidade">{{ item.quantidade }}</span>
+                    </td>
+                    <td class="text-end">
+                        <a href="#modalItem"
+                           class="btn-icone-acao btn-editar-item"
+                           data-bs-toggle="modal"
+                           role="button"
+                           data-item-id="{{ item.id }}"
+                           data-item-nome="{{ item.nome }}"
+                           data-item-qtd="{{ item.quantidade }}"
+                           title="Editar item">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
