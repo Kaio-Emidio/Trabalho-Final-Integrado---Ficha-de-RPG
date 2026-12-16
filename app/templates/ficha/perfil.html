@@ -15,7 +15,7 @@
     <!-- Foto do Personagem -->
     <div class="col-12 col-sm-4 col-md-3 text-center">
         <img class="img-fluid rounded border border-secondary"
-             src="{{ url_for('static', filename='img/anonymous-user.png') }}"
+             src="{{ url_for('static', filename='img/anonymous-user.png') if criando else foto_personagem(ficha.id) }}"
              alt="Foto Personagem"
              style="max-height: 180px; object-fit: cover;">
     </div>
@@ -52,7 +52,16 @@
                     </div>
                     {{ erros(form.classe) }}
                 {% else %}
-                    <p><span>{{ ficha.classe.nome if ficha.classe else '—' }}</span> <span>Nv. {{ ficha.nivel or 1 }}</span></p>
+                    <p>
+                        <span>{{ ficha.classe.nome if ficha.classe else '—' }}</span>
+                        <button type="button"
+                                class="btn btn-link p-0 align-baseline text-decoration-none"
+                                data-bs-toggle="modal"
+                                data-bs-target="#configPerfil"
+                                title="Editar nível">
+                            Nv. {{ ficha.nivel or 1 }}
+                        </button>
+                    </p>
                 {% endif %}
             {% endcall %}
 

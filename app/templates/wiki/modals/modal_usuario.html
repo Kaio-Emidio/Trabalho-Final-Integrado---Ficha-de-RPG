@@ -1,135 +1,180 @@
-<div
-                    class="modal fade"
-                    id="modalUsuarios"
-                    tabindex="-1"
-                    aria-labelledby="tituloUsuarios"
-                    aria-hidden="true">
+<div class="modal fade"
+     id="modalUsuarios"
+     tabindex="-1"
+     aria-labelledby="tituloUsuarios"
+     aria-hidden="true">
 
-                    <div class="modal-dialog modal-lg modal-dialog-centered
-                                modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
 
-                        <div class="modal-content">
-
-                            <div class="modal-header">
-                                <div>
-                                    <h2 class="modal-title fs-5 fw-bold"
-                                        id="tituloUsuarios">
-                                        Gerenciar usuários
-                                    </h2>
-
-                                    <p class="text-body-secondary small mb-0">
-                                        Consulte e gerencie os usuários
-                                        cadastrados.
-                                    </p>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="btn-close"
-                                    data-bs-dismiss="modal"
-                                    aria-label="Fechar">
-                                </button>
-                            </div>
-
-                            <div class="modal-body p-4">
-                                <p class="text-body-secondary">
-                                    Total de usuários: {{ usuarios|length }}
-                                </p>
-
-                                {% if usuarios %}
-                                    <div class="table-responsive">
-                                        <table class="table table-striped
-                                                      align-middle">
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">Usuário</th>
-                                                    <th scope="col">Email</th>
-                                                    <th scope="col">Perfil</th>
-                                                    <th scope="col">Ações</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {% for usuario in usuarios %}
-                                                    <tr>
-                                                        <td>{{ usuario.username }}</td>
-                                                        <td>{{ usuario.email }}</td>
-                                                        <td>
-                                                            {{ "Administrador" if usuario.role == "adm" else "Usuário" }}
-                                                        </td>
-                                                        <td class="text-nowrap">
-                                                            <a class="btn btn-sm btn-outline-primary"
-                                                               href="{{ url_for('admin_user.admin_editar_usuario', usuario_id=usuario.id) }}">
-                                                                Editar
-                                                            </a>
-                                                            {% if usuario.role == "user" %}
-                                                                <form class="d-inline"
-                                                                      action="{{ url_for('admin_user.admin_promover_usuario', usuario_id=usuario.id) }}"
-                                                                      method="post"
-                                                                      onsubmit="return confirm('Deseja tornar este usuário administrador?');">
-                                                                    <input type="hidden"
-                                                                           name="csrf_token"
-                                                                           value="{{ csrf_token() }}">
-                                                                    <button class="btn btn-sm btn-outline-success"
-                                                                            type="submit">
-                                                                        Tornar admin
-                                                                    </button>
-                                                                </form>
-                                                            {% elif usuario.id != current_user.id %}
-                                                                <form class="d-inline"
-                                                                      action="{{ url_for('admin_user.admin_rebaixar_usuario', usuario_id=usuario.id) }}"
-                                                                      method="post"
-                                                                      onsubmit="return confirm('Deseja remover a autorização de administrador deste usuário?');">
-                                                                    <input type="hidden"
-                                                                           name="csrf_token"
-                                                                           value="{{ csrf_token() }}">
-                                                                    <button class="btn btn-sm btn-outline-warning"
-                                                                            type="submit">
-                                                                        Tornar usuário
-                                                                    </button>
-                                                                </form> 
-                                                            {% endif %}
-                                                            {% if usuario.id != current_user.id %}
-                                                                <form class="d-inline"
-                                                                      action="{{ url_for('admin_user.admin_excluir_usuario', usuario_id=usuario.id) }}"
-                                                                      method="post"
-                                                                      onsubmit="return confirm('Tem certeza que deseja excluir este usuário?');">
-                                                                    <input type="hidden"
-                                                                           name="csrf_token"
-                                                                           value="{{ csrf_token() }}">
-                                                                    <button class="btn btn-sm btn-outline-danger"
-                                                                            type="submit">
-                                                                        Excluir
-                                                                    </button>
-                                                                </form>
-                                                            {% endif %}
-                                                        </td>
-                                                    </tr>
-                                                {% endfor %}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                {% else %}
-                                    <div class="text-center py-4">
-                                        <i class="fa-solid fa-users fs-1
-                                                  text-body-secondary"
-                                           aria-hidden="true"></i>
-                                        <p class="mt-3 mb-0">
-                                            Ainda não há usuários cadastrados.
-                                        </p>
-                                    </div>
-                                {% endif %}
-                            </div>
-
-                            <div class="modal-footer">
-                                <button
-                                    type="button"
-                                    class="btn btn-outline-secondary"
-                                    data-bs-dismiss="modal">
-                                    Fechar
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title fs-5 fw-bold" id="tituloUsuarios">
+                        Gerenciar usuários
+                    </h2>
+                    <p class="small mb-0 opacity-75">
+                        Consulte e gerencie os usuários cadastrados.
+                    </p>
                 </div>
-                
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Fechar">
+                </button>
+            </div>
+
+            <div class="modal-body p-4">
+                <!-- Caixa de Confirmação Padronizada (substitui o confirm() do navegador) -->
+                <div id="boxConfirmacaoUsuario" class="ficha-item-card p-3 mb-3 d-none">
+                    <form id="formConfirmacaoUsuario" method="POST" action="">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div>
+                                <div class="fw-bold mb-1" style="color: #c5a059;">
+                                    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                                    <span id="tituloConfirmacaoUsuario">Confirmar ação</span>
+                                </div>
+                                <p class="small mb-0" id="textoConfirmacaoUsuario"></p>
+                            </div>
+                            <div class="d-flex gap-2 flex-shrink-0">
+                                <button type="button"
+                                        class="btn btn-sm btn-secondary"
+                                        onclick="fecharConfirmacaoUsuario()">
+                                    Cancelar
+                                </button>
+                                <button type="submit"
+                                        id="btnSubmitConfirmacaoUsuario"
+                                        class="btn btn-sm btn-danger-custom">
+                                    Confirmar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <p class="small mb-3">
+                    Total de usuários: <strong>{{ usuarios|length }}</strong>
+                </p>
+
+                {% if usuarios %}
+                    <div class="table-responsive">
+                        <table class="table ficha-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Usuário</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Perfil</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for usuario in usuarios %}
+                                    <tr>
+                                        <td class="fw-semibold">{{ usuario.username }}</td>
+                                        <td>{{ usuario.email }}</td>
+                                        <td>
+                                            {{ "Administrador" if usuario.role == "adm" else "Usuário" }}
+                                        </td>
+                                        <td class="text-nowrap">
+                                            <a class="btn btn-sm btn-outline-light"
+                                               href="{{ url_for('admin_user.admin_editar_usuario', usuario_id=usuario.id) }}">
+                                                Editar
+                                            </a>
+
+                                            {% if usuario.role == "user" %}
+                                                <button type="button"
+                                                        class="btn btn-sm btn-outline-success"
+                                                        onclick="abrirConfirmacaoUsuario(this)"
+                                                        data-url="{{ url_for('admin_user.admin_promover_usuario', usuario_id=usuario.id) }}"
+                                                        data-titulo="Promover a Administrador"
+                                                        data-texto="Deseja tornar {{ usuario.username }} administrador?"
+                                                        data-btn="Tornar admin"
+                                                        data-estilo="btn-primary">
+                                                    Tornar admin
+                                                </button>
+                                            {% elif usuario.id != current_user.id %}
+                                                <button type="button"
+                                                        class="btn btn-sm btn-outline-warning"
+                                                        onclick="abrirConfirmacaoUsuario(this)"
+                                                        data-url="{{ url_for('admin_user.admin_rebaixar_usuario', usuario_id=usuario.id) }}"
+                                                        data-titulo="Remover Administrador"
+                                                        data-texto="Deseja remover a autorização de administrador de {{ usuario.username }}?"
+                                                        data-btn="Tornar usuário"
+                                                        data-estilo="btn-primary">
+                                                    Tornar usuário
+                                                </button>
+                                            {% endif %}
+
+                                            {% if usuario.id != current_user.id %}
+                                                <button type="button"
+                                                        class="btn btn-sm btn-danger-custom"
+                                                        onclick="abrirConfirmacaoUsuario(this)"
+                                                        data-url="{{ url_for('admin_user.admin_excluir_usuario', usuario_id=usuario.id) }}"
+                                                        data-titulo="Excluir Usuário"
+                                                        data-texto="Tem certeza que deseja excluir permanentemente {{ usuario.username }} e todos os personagens vinculados a esta conta? Essa ação não poderá ser desfeita."
+                                                        data-btn="Excluir"
+                                                        data-estilo="btn-danger-custom">
+                                                    Excluir
+                                                </button>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fa-solid fa-users fs-1 opacity-75" aria-hidden="true"></i>
+                        <p class="mt-3 mb-0">
+                            Ainda não há usuários cadastrados.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Fechar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function abrirConfirmacaoUsuario(botao) {
+    const box = document.getElementById('boxConfirmacaoUsuario');
+    const form = document.getElementById('formConfirmacaoUsuario');
+    const titulo = document.getElementById('tituloConfirmacaoUsuario');
+    const texto = document.getElementById('textoConfirmacaoUsuario');
+    const btnSubmit = document.getElementById('btnSubmitConfirmacaoUsuario');
+
+    form.setAttribute('action', botao.getAttribute('data-url'));
+    titulo.textContent = botao.getAttribute('data-titulo');
+    texto.textContent = botao.getAttribute('data-texto');
+    btnSubmit.textContent = botao.getAttribute('data-btn');
+
+    btnSubmit.className = 'btn btn-sm ' + botao.getAttribute('data-estilo');
+    box.classList.remove('d-none');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function fecharConfirmacaoUsuario() {
+    const box = document.getElementById('boxConfirmacaoUsuario');
+    if (box) {
+        box.classList.add('d-none');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const modalUsuarios = document.getElementById('modalUsuarios');
+    if (modalUsuarios) {
+        modalUsuarios.addEventListener('hidden.bs.modal', fecharConfirmacaoUsuario);
+    }
+});
+</script>

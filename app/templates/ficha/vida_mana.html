@@ -11,7 +11,7 @@
         </h4>
     </div>
 </div>
-<div class="row text-center g-3">
+<div class="row text-center g-3" id='bloco_vida_mana' data-url="{{ url_for('ficha.atualizar_recursos', ficha_id=ficha.id) }}">
     <!-- BLOCO DE VIDA -->
     <div class="col-lg-6 col-md-12">
         <h6 class="mb-1 text-uppercase small text-secondary">Barra de Vida</h6>
@@ -26,7 +26,7 @@
                                    class="border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                                    style="flex: 1; min-width: 0; outline: none;">
                             <span class="fs-4 lh-1 text-secondary">/</span>
-                            <span id="vida_max" class="fs-4 lh-1 text-secondary text-center" style="flex: 1;">135</span>
+                            <span id="vida_max" class="fs-4 lh-1 text-secondary text-center" style="flex: 1;">{{ vida_maxima }}</span>
                         </div>
                     </div>
                     <div class="progress" style="height: 5px;">
@@ -68,7 +68,7 @@
                                    class="border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                                    style="flex: 1; min-width: 0; outline: none;">
                             <span class="fs-4 lh-1 text-secondary">/</span>
-                            <span id="mana_max" class="fs-4 lh-1 text-secondary text-center" style="flex: 1;">135</span>
+                            <span id="mana_max" class="fs-4 lh-1 text-secondary text-center" style="flex: 1;">{{ mana_maxima }}</span>
                         </div>
                     </div>
                     <div class="progress" style="height: 5px;">
@@ -95,66 +95,111 @@
                        class="border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                        style="width: 40px; outline: none;">
                 <span class="fs-4 lh-1 text-secondary">/</span>
-                <span id="dados_vida_max" class="fs-4 lh-1 text-secondary">20</span>
+                <span id="dados_vida_max" class="fs-4 lh-1 text-secondary text-center" style="flex: 1;">{{ ficha.nivel }}</span>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-    // Seleciona os elementos da tela pelos IDs
+    const blocoRecursos = document.getElementById('bloco_vida_mana');
+    const urlAtualizacao = blocoRecursos.dataset.url;
+
+    // Campos editáveis
     const vidaAtual = document.getElementById('vida_atual');
-    const spanVidaMaxima = document.getElementById('vida_max');
-    const barra_vida = document.getElementById('barra_vida');
-
-    // Cria um "escutador" que roda toda vez que algo for digitado no vida
-    vidaAtual.addEventListener('blur', () => {
-        // 1. Pega os textos, converte para número (Number) 
-        let atual = Number(vidaAtual.value);
-        let maximo = Number(spanVidaMaxima.innerText);
-
-        // 2. Calcula a porcentagem (Regra de 3 básica)
-        let porcentagem = (atual / maximo) * 100;
-
-        // 3. Trava o limite (Impede que a barra passe da caixa se o jogador ganhar vida temporária além do máximo, ou fique negativa)
-        if (porcentagem > 100) porcentagem = 100;
-        if (porcentagem < 0) porcentagem = 0;
-
-        // 4. Aplica o resultado no estilo CSS da barra
-        barra_vida.style.width = porcentagem + '%';
-    });
-
+    const vidaTemp = document.getElementById('vida_temp');
     const manaAtual = document.getElementById('mana_atual');
+    const dadosVida = document.getElementById('dados_vida_atual');
+
+    // Elementos das barras
+    const spanVidaMaxima = document.getElementById('vida_max');
     const spanManaMaxima = document.getElementById('mana_max');
-    const barra_mana = document.getElementById('barra_mana');
 
+    const barraVida = document.getElementById('barra_vida');
+    const barraMana = document.getElementById('barra_mana');
+
+    // Atualiza visualmente uma barra de progresso
+    function atualizarBarra(campo, maximo, barra) {
+        const atual = Number(campo.value) || 0;
+        maximo = Number(maximo.innerText) || 0;
+
+        let porcentagem = maximo > 0
+            ? (atual / maximo) * 100
+            : 0;
+
+        porcentagem = Math.max(0, Math.min(100, porcentagem));
+
+        barra.style.width = porcentagem + '%';
+    }
+
+    // Salva somente o campo que foi alterado
+    async function salvarRecurso(campo, nomeBanco) {
+        const valor = campo.value === ''
+            ? null
+            : Number(campo.value);
+
+        try {
+            const resposta = await fetch(urlAtualizacao, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    [nomeBanco]: valor
+                })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.sucesso) {
+                throw new Error(
+                    resultado.mensagem || 'Não foi possível salvar.'
+                );
+            }
+
+            console.log(`${nomeBanco} salvo com sucesso!`);
+
+        } catch (erro) {
+            console.error('Erro ao salvar recurso:', erro);
+        }
+    }
+
+    // Vida atual
+    vidaAtual.addEventListener('blur', () => {
+        atualizarBarra(vidaAtual, spanVidaMaxima, barraVida);
+        salvarRecurso(vidaAtual, 'vida_atual');
+    });
+
+    // Vida temporária
+    vidaTemp.addEventListener('blur', () => {
+        salvarRecurso(vidaTemp, 'vida_temporaria');
+    });
+
+    // Mana atual
     manaAtual.addEventListener('blur', () => {
-        let atual = Number(manaAtual.value);
-        let maximo = Number(spanManaMaxima.innerText);
-
-        let porcentagem = (atual / maximo) * 100;
-
-        if (porcentagem > 100) porcentagem = 100;
-        if (porcentagem < 0) porcentagem = 0;
-
-        barra_mana.style.width = porcentagem + '%';
+        atualizarBarra(manaAtual, spanManaMaxima, barraMana);
+        salvarRecurso(manaAtual, 'mana_atual');
     });
 
-    // Atualiza as barras com os valores iniciais
-    vidaAtual.dispatchEvent(new Event('blur'));
-    manaAtual.dispatchEvent(new Event('blur'));
-
-    vidaAtual.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-        event.preventDefault(); // Evita enviar formulários ou quebrar linha
-        vidaAtual.blur(); // Desseleciona o campo
-    }
+    // Dados de vida
+    dadosVida.addEventListener('blur', () => {
+        salvarRecurso(dadosVida, 'dados_vida');
     });
-    
-    manaAtual.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-        event.preventDefault(); // Evita enviar formulários ou quebrar linha
-        manaAtual.blur(); // Desseleciona o campo
-    }
+
+    // Atualiza as barras ao carregar a página,
+    // sem enviar requisições ao servidor.
+    atualizarBarra(vidaAtual, spanVidaMaxima, barraVida);
+    atualizarBarra(manaAtual, spanManaMaxima, barraMana);
+
+    // Pressionar Enter tira o foco do campo,
+    // disparando o evento blur e salvando o valor.
+    [vidaAtual, vidaTemp, manaAtual, dadosVida].forEach(campo => {
+        campo.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                campo.blur();
+            }
+        });
     });
 </script>

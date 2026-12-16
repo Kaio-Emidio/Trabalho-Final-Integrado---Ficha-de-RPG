@@ -12,6 +12,9 @@ class Classe(db.Model):
                                nullable=False)
     dado_de_vida = db.Column(db.String(3),
                              nullable=False)
+    conjurador = db.Column(db.Boolean,
+                           nullable=False,
+                           default=False)
 
     personagens = db.relationship('Personagem',
                                   back_populates='classe')

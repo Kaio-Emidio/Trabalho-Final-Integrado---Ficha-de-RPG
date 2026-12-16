@@ -33,7 +33,8 @@ def admin_nova_classe():
             nome=formulario.nome.data.strip(),
             vida_inicial=formulario.vida_inicial.data,
             vida_por_nivel=formulario.vida_por_nivel.data,
-            dado_de_vida=formulario.dado_de_vida.data.strip()
+            dado_de_vida=formulario.dado_de_vida.data.strip(),
+            conjurador=formulario.conjurador.data,
         )
         db.session.add(classe)
         try:
@@ -68,6 +69,7 @@ def admin_editar_classe(classe_id):
         classe.vida_inicial = formulario.vida_inicial.data
         classe.vida_por_nivel = formulario.vida_por_nivel.data
         classe.dado_de_vida = formulario.dado_de_vida.data.strip()
+        classe.conjurador = formulario.conjurador.data
         try:
             db.session.commit()
         except SQLAlchemyError:

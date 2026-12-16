@@ -8,6 +8,7 @@ from .ferramentas_e_habilidades import Ferramentas_e_Habilidades
 from .hab_classe import HabClasse
 from .hab_deus import HabDeus
 from .hab_raca import HabRaca
+from .idioma import Idioma
 from .idiomas_e_outros import Idiomas_e_Outros
 from .item import Item
 from .magia import Magia
