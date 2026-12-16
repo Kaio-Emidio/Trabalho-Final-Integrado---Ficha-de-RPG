@@ -1,6 +1,13 @@
 from flask_wtf.file import FileAllowed, FileField, FileRequired
 from wtforms import BooleanField, IntegerField, SelectField, StringField
-from wtforms.validators import DataRequired, Length, NumberRange, Optional, ValidationError
+from wtforms.validators import (
+    DataRequired,
+    InputRequired,
+    Length,
+    NumberRange,
+    Optional,
+    ValidationError,
+)
 
 from app.forms.modals_ficha.modal_perfil_form import ModalPerfilForm
 
@@ -20,7 +27,7 @@ def _contador(label):
     return IntegerField(
         label,
         validators=[
-            DataRequired(message="Informe este valor."),
+            InputRequired(message="Informe este valor."),
             NumberRange(min=0, message="Use um valor maior ou igual a 0."),
         ],
     )

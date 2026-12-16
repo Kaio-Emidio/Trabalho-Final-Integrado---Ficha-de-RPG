@@ -533,12 +533,24 @@ def criar_ficha():
             if not FichaService.salvar(ficha):
                 flash("Não foi possível criar a ficha.", "error")
             else:
+                foto_salva = True
                 if form.foto.data:
                     try:
-                        ImagemService.salvar_foto(ficha.id, form.foto.data)
+                        foto_salva = ImagemService.salvar_foto(
+                            ficha.id,
+                            form.foto.data,
+                        )
                     except OSError:
-                        flash("Ficha criada, mas não foi possível salvar a foto.", "error")
-                flash("Ficha criada com sucesso.", "success")
+                        foto_salva = False
+
+                if foto_salva:
+                    flash("Ficha criada com sucesso.", "success")
+                else:
+                    flash(
+                        "Ficha criada, mas não foi possível salvar a foto. "
+                        "Tente enviá-la novamente pelo perfil.",
+                        "error",
+                    )
                 return redirect(
                     url_for(
                         "ficha.procurar_ficha",

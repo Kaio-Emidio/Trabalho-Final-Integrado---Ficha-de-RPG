@@ -8,7 +8,7 @@
 
     {% if form.errors %}
         <div class="alert alert-danger alert-campos-obrigatorios" role="alert" aria-live="polite">
-            <strong>Não foi possível criar a ficha. Verifique estes campos:</strong>
+            <strong>Não foi possível criar a ficha. Preencha os campos obrigatórios ou corrija os valores abaixo:</strong>
             <ul class="mb-0 mt-2">
                 {% for nome_campo, erros in form.errors.items() %}
                     {% for erro in erros %}
