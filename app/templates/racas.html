@@ -11,7 +11,7 @@
                 <p class="mb-0">Raças cadastradas no sistema: {{ racas|length }}</p>
             </div>
             {% if adm %}
-                <a class="btn-custom" href="{{ url_for('admin_nova_raca') }}">
+                <a class="btn-custom" href="{{ url_for('raca.admin_nova_raca') }}">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar raça
                 </a>
             {% endif %}
@@ -37,12 +37,12 @@
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_raca', raca_id=raca.id) }}">
+                                           href="{{ url_for('raca.admin_editar_raca', raca_id=raca.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_raca', raca_id=raca.id) }}"
+                                              action="{{ url_for('raca.admin_excluir_raca', raca_id=raca.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir esta raça?');">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button class="btn btn-sm btn-outline-danger" type="submit">
@@ -60,7 +60,7 @@
             <p class="text-center py-4 mb-0">Nenhuma raça cadastrada.</p>
         {% endif %}
 
-        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') if adm else url_for('home') }}">
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
             Voltar
         </a>
     </div>

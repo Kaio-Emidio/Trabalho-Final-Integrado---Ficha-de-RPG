@@ -13,25 +13,9 @@
                     {{ formulario.hidden_tag() }}
 
                     <div class="mb-3">
-                        {{ formulario.id_classe.label(class_="form-label") }}
-                        {{ formulario.id_classe(class_="form-select") }}
-                        {% for erro in formulario.id_classe.errors %}
-                            <div class="text-danger">{{ erro }}</div>
-                        {% endfor %}
-                    </div>
-
-                    <div class="mb-3">
                         {{ formulario.nome.label(class_="form-label") }}
                         {{ formulario.nome(class_="form-control") }}
                         {% for erro in formulario.nome.errors %}
-                            <div class="text-danger">{{ erro }}</div>
-                        {% endfor %}
-                    </div>
-
-                    <div class="mb-3">
-                        {{ formulario.nivel.label(class_="form-label") }}
-                        {{ formulario.nivel(class_="form-control") }}
-                        {% for erro in formulario.nivel.errors %}
                             <div class="text-danger">{{ erro }}</div>
                         {% endfor %}
                     </div>
@@ -46,7 +30,7 @@
 
                     <div class="d-flex gap-2">
                         {{ formulario.submit(class_="btn-custom", value=acao) }}
-                        <a class="btn-custom-inv" href="{{ url_for('hab_classe') }}">
+                        <a class="btn-custom-inv" href="{{ url_for('talento.talentos') }}">
                             Cancelar
                         </a>
                     </div>

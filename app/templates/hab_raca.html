@@ -12,7 +12,7 @@
             </div>
 
             {% if adm %}
-                <a class="btn-custom" href="{{ url_for('admin_nova_hab_raca') }}">
+                <a class="btn-custom" href="{{ url_for('hab_raca.admin_nova_hab_raca') }}">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar habilidade
                 </a>
             {% endif %}
@@ -42,15 +42,13 @@
                                 <td>{{ habilidade.descricao }}</td>
                                 {% if adm %}
                                     <td class="text-center">
-                                        <a href="{{ url_for('admin_editar_hab_raca', habilidade_id=habilidade.id) }}"
-                                           class="btn-custom-inv btn-sm"
-                                           title="Editar habilidade">
-                                            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('hab_raca.admin_editar_hab_raca', habilidade_id=habilidade.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_hab_raca', habilidade_id=habilidade.id) }}"
+                                              action="{{ url_for('hab_raca.admin_excluir_hab_raca', habilidade_id=habilidade.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir esta habilidade?');">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button type="submit" class="btn btn-sm btn-outline-danger" title="Excluir habilidade">
@@ -69,7 +67,7 @@
             <p class="text-center py-4 mb-0">Nenhuma habilidade de classe cadastrada.</p>
         {% endif %}
 
-        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') if adm else url_for('home') }}">
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
             Voltar
         </a>
     </div>

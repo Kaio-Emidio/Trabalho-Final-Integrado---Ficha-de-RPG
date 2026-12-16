@@ -8,51 +8,58 @@
         <div class="col-12">
             <div class="login-box">
 
-                <header class="text-center mb-5">
+                <header class="text-center">
                     <h1 class="h2 fw-bold">
                         Painel administrativo
                     </h1>
 
                     <p>
-                        Gerencie os usuários e as configurações do sistema.
+                        Olá, {{ nome }}! Aqui você pode visualizar as informações que fazem parte da história
+                        de Ogígia. <br>
+                        {% if adm %}
+                            Você ainda pode dar mais vida as histórias em Ogígia.
+                        {% endif %}
                     </p>
                 </header>
 
                 <div class="row g-2">
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_raca.html' %}
+                    </div>
 
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_hab_raca.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_classe.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_hab_classe.html' %}
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_defeito.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_talento.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_hab_deus.html' %}
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
+                        {% include 'wiki/enciclopedias/enciclo_oficio.html' %}
+                    </div>
+                    
                     {% if adm %}
                         <div class="col-12 col-md-6 col-xl-3">
                             {% include 'wiki/gerenciar_user.html' %}
                         </div>
                     {% endif %}
-
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_raca.html' %}
-                    </div>
-
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_hab_raca.html' %}
-                    </div>
-
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_classe.html' %}
-                    </div>
-
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_hab_classe.html' %}
-                    </div>
-                    
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_defeito.html' %}
-                    </div>
-
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_talento.html' %}
-                    </div>
-
-                    <div class="col-12 col-md-6 col-xl-3">
-                        {% include 'wiki/enciclo_hab_deus.html' %}
-                    </div>
                 </div>
 
             </div>

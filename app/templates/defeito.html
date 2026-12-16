@@ -9,13 +9,13 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1 class="h2 fw-bold mb-1">Enciclopédia de defeitos</h1>
-                <p class="mb-0">Classes cadastradas no sistema: {{ classes|length }}</p>
+                <p class="mb-0">Defeitos cadastrados no sistema: {{ defeitos|length }}</p>
             </div>
-                
-                <a class="btn-custom" href="{{ url_for('admin_novo_defeito') }}">
+            {% if adm %}
+                <a class="btn-custom" href="{{ url_for('defeito.admin_novo_defeito') }}">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar defeito
                 </a>
-           
+            {% endif %}
         </div>
 
         {% if defeitos %}
@@ -36,19 +36,19 @@
                             <tr>
                                 <th scope="row">{{ defeito.nome }}</th>
                                 <td>{{ defeito.descricao }}</td>
-                                <td>{{ defeito.personagens }}</td>
+                                <td>{{ defeito.personagens.nome if defeito.personagens else "—" }}</td>
                                 
 
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_defeito', defeito_id=defeito.id) }}">
+                                           href="{{ url_for('defeito.admin_editar_defeito', defeito_id=defeito.id) }}">
                                             Editar
                                         </a>
 
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_defeito', defeito_id=defeito.id) }}"
+                                              action="{{ url_for('defeito.admin_excluir_defeito', defeito_id=defeito.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir este defeito?');">
 
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -68,7 +68,7 @@
             <p class="text-center py-4 mb-0">Nenhum defeito cadastrado.</p>
         {% endif %}
 
-        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') if adm else url_for('home') }}">
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
             Voltar
         </a>
     </div>
