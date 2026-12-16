@@ -125,6 +125,14 @@ set +a
 
 No Windows, configure as variáveis individualmente usando o PowerShell conforme o exemplo acima. Nunca compartilhe a `SECRET_KEY` nem versione o arquivo `.env` com valores reais.
 
+Depois de atualizar as tabelas e configurar o banco, preencha os dados fixos e os registros de teste:
+
+```bash
+python -m app.seed
+```
+
+O comando pode ser executado novamente sem duplicar os registros existentes.
+
 ## Execução
 
 Com o ambiente virtual ativado e as variáveis configuradas:

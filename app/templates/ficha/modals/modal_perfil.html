@@ -1,15 +1,21 @@
-<div class="modal fade" id="configPerfil">
+<div class="modal fade" id="configPerfil" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content content-section">
             <div class="modal-header">
                 <h5 class="modal-title">Configurações do Perfil</h5>
-                <i class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal"></i>
+                <a href="#" class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal" role="button" aria-label="Fechar"></a>
             </div>
             <div class="modal-body">
-                <form action="" method="post" novalidate>
+                <form action="" method="post" id="formPerfil" novalidate>
+                    {{ modal_perfil.hidden_tag() }}
+                    <input type="hidden" name="form_origem" value="perfil">
+
                     <div class="row">
-                        <img class="w-25 mx-auto img-thumbnail mb-2" src="{{ url_for('static', filename='img/anonymous-user.png') }}" alt="Foto Personagem">
+                        <img class="w-25 mx-auto img-thumbnail mb-2"
+                             src="{{ url_for('static', filename='img/anonymous-user.png') }}"
+                             alt="Foto Personagem">
                     </div>
+
                     <div class="row">
                         <div class="mb-3">
                             {{ modal_perfil.nome.label(class_="form-label") }}
@@ -26,54 +32,56 @@
                             {% endfor %}
                         </div>
                     </div>
+
                     <div class="row">
                         <div class="col-sm">
                             <div class="mb-3">
                                 {{ modal_perfil.raca.label(class_="form-label") }}
-                                {{ modal_perfil.raca(class_="form-control") }}
+                                {{ modal_perfil.raca(class_="form-select") }}
                                 {% for error in modal_perfil.raca.errors %}
                                     <span class="text-danger">{{ error }}</span>
                                 {% endfor %}
                             </div>
                             <div class="mb-3">
                                 {{ modal_perfil.deus.label(class_="form-label") }}
-                                {{ modal_perfil.deus(class_="form-control") }}
+                                {{ modal_perfil.deus(class_="form-select") }}
                                 {% for error in modal_perfil.deus.errors %}
-                                <span class="text-danger">{{ error }}</span>
+                                    <span class="text-danger">{{ error }}</span>
                                 {% endfor %}
                             </div>
                         </div>
                         <div class="col-sm">
                             <div class="mb-3">
                                 {{ modal_perfil.classe.label(class_="form-label") }}
-                                {{ modal_perfil.classe(class_="form-control") }}
+                                {{ modal_perfil.classe(class_="form-select") }}
                                 {% for error in modal_perfil.classe.errors %}
                                     <span class="text-danger">{{ error }}</span>
                                 {% endfor %}
                             </div>
                             <div class="mb-3">
                                 {{ modal_perfil.oficio.label(class_="form-label") }}
-                                {{ modal_perfil.oficio(class_="form-control") }}
+                                {{ modal_perfil.oficio(class_="form-select") }}
                                 {% for error in modal_perfil.oficio.errors %}
                                     <span class="text-danger">{{ error }}</span>
                                 {% endfor %}
                             </div>
                         </div>
                     </div>
+
                     <div class="row">
                         <div class="col-sm">
                             <div class="mb-3">
                                 {{ modal_perfil.alinhamento.label(class_="form-label") }}
-                                {{ modal_perfil.alinhamento(class_="form-control") }}
+                                {{ modal_perfil.alinhamento(class_="form-select") }}
                                 {% for error in modal_perfil.alinhamento.errors %}
                                     <span class="text-danger">{{ error }}</span>
-                                    {% endfor %}
+                                {% endfor %}
                             </div>
                         </div>
                         <div class="col-sm">
                             <div class="mb-3">
                                 {{ modal_perfil.jogador.label(class_="form-label") }}
-                                {{ modal_perfil.jogador(class_="form-control") }}
+                                {{ modal_perfil.jogador(class_="form-control", readonly=True) }}
                                 {% for error in modal_perfil.jogador.errors %}
                                     <span class="text-danger">{{ error }}</span>
                                 {% endfor %}
@@ -83,9 +91,9 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-custom-inv" data-bs-dismiss="modal">Cancelar</button>
-                {{ modal_perfil.submit(class_="btn-custom") }}
+                <a href="#" class="btn-custom-inv" data-bs-dismiss="modal" role="button">Cancelar</a>
+                {{ modal_perfil.submit(class_="btn-custom", form="formPerfil") }}
             </div>
-        </div>    
+        </div>
     </div>
 </div>
