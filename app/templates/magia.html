@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enciclopédia de Magias{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="login-box">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Enciclopédia de magias</h1>
+                <p class="mb-0">Magias cadastradas no sistema: {{ magias|length }}</p>
+            </div>
+                {% if adm %}
+                    <a class="btn-custom" href="{{ url_for('magia.admin_nova_magia') }}">
+                        <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar magia
+                    </a>
+                {% endif %}           
+        </div>
+
+        {% if magias %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Magia</th>
+                            <th scope="col">Escola</th>
+                            <th scope="col">Círculo</th>
+                            <th scope="col">Tempo de Conjuramento</th>
+                            <th scope="col">Alcance</th>
+                            <th scope="col">Componentes</th>
+                            <th scope="col">Duração</th>
+                            <th scope="col">Descrição</th>
+                            {% if adm %}<th scope="col">Ações</th>{% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for magia in magias %}
+                            <tr>
+                                <th scope="row">{{ magia.nome }}</th>
+                                <td>{{ magia.escola }}</td>
+                                <td>{{ magia.circulo }}</td>
+                                <td>{{ magia.tempo_de_conjuracao }}</td>
+                                <td>{{ magia.alcance }}</td>
+                                <td>{{ magia.componentes }}</td>
+                                <td>{{ magia.duracao }}</td>
+                                <td>{{ magia.descricao }}</td>
+
+                                {% if adm %}
+                                    <td class="text-nowrap">
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('magia.admin_editar_magia', magia_id=magia.id) }}">
+                                            Editar
+                                        </a>
+
+                                        <form class="d-inline"
+                                              method="post"
+                                              action="{{ url_for('magia.admin_excluir_magia', magia_id=magia.id) }}"
+                                              onsubmit="return confirm('Tem certeza que deseja excluir esta magia?');">
+
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                Excluir
+                                            </button>
+                                        </form>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-center py-4 mb-0">Nenhuma magia cadastrada.</p>
+        {% endif %}
+
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
+            Voltar
+        </a>
+    </div>
+</div>
+{% endblock %}
