@@ -1,0 +1,40 @@
+<div class="pericias-panel">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+        <h4 class="mb-0">
+            <em>Perícias</em>
+        </h4>
+        <a href="#configPericia" data-bs-toggle="modal" title="Configurar Perícias">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </div>
+
+    <!-- Cabeçalho das colunas -->
+    <div class="d-flex align-items-center text-uppercase small mb-2 px-1 pericias-header">
+        <div class="flex-grow-1"><em>Nome</em></div>
+        <div class="pericia-col-atb text-center"><em>Atb</em></div>
+        <div class="pericia-col-mod text-center"><em>Mod</em></div>
+    </div>
+
+    <!-- Lista de perícias (substitua pelo loop das perícias reais do sistema) -->
+    <div class="pericias-list d-flex flex-column gap-2">
+        {% for i in range(10) %}
+        {% set proficiente = (i % 3 == 0) %}
+        <div class="pericia-row d-flex align-items-center justify-content-between gap-2 px-1">
+            <!-- Nome da perícia (suporta 1 ou 2 linhas como na referência) -->
+            <div class="pericia-nome flex-grow-1">
+                <span>Lidar com animais</span>
+            </div>
+
+            <!-- Badge do atributo (ex: DES, SAB, INT) -->
+            <span class="pericia-atb">SAB</span>
+
+            <!-- Caixa do modificador (ex: +10, +3, -1) -->
+            <div class="pericia-mod {{ 'pericia-mod--proficiente' if proficiente else '' }}">
+                +10
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include 'ficha/modals/modal_pericias.html' %}

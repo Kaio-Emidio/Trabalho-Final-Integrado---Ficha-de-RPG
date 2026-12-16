@@ -3,10 +3,14 @@ from flask_login import current_user, login_required
 from sqlalchemy.exc import SQLAlchemyError
 
 from app import db
+
 from app.forms.ficha_criacao_form import FichaCriacaoForm
+
 from app.forms.modals_ficha.modal_atributos_form import ModalAtributosForm
 from app.forms.modals_ficha.modal_camov_form import ModalCaMovForm
 from app.forms.modals_ficha.modal_perfil_form import ModalPerfilForm
+from app.forms.modals_ficha.modal_pericias_form import ModalPericiasForm
+
 from app.models import (
     Alinhamento,
     Atributo,
@@ -17,6 +21,7 @@ from app.models import (
     Personagem_Atributo,
     Raca,
 )
+
 from app.services.FichaService import FichaService
 
 ficha_bp = Blueprint("ficha", __name__)
@@ -139,6 +144,8 @@ def procurar_ficha(ficha_id):
     modal_perfil = ModalPerfilForm(obj=ficha)
     modal_atb = ModalAtributosForm()
     modal_camov = ModalCaMovForm()
+    modal_pericias = ModalPericiasForm()
+    
     _carregar_opcoes_perfil(modal_perfil)
     modal_perfil.classe.data = ficha.id_classe
     modal_perfil.raca.data = ficha.id_raca
@@ -147,15 +154,12 @@ def procurar_ficha(ficha_id):
     modal_perfil.alinhamento.data = ficha.id_alinhamento
 
     return render_template('ficha.html',
-                           logado=current_user.is_authenticated,
-                           nome=ficha.nome,
-                           ficha=ficha,
-                           atributos_cfg=ATRIBUTOS,
-                           atributos_ficha=_atributos_da_ficha(ficha),
-                           modal_perfil=modal_perfil,
-                           modal_atb=modal_atb,
-                           modal_camov=modal_camov)
-
+                           logado = logado,
+                           nome = 'Rogerinho',
+                           modal_perfil = modal_perfil,
+                           modal_atb = modal_atb,
+                           modal_camov = modal_camov,
+                           modal_pericias = modal_pericias)
 
 @ficha_bp.route("/ficha/criar", methods=["GET", "POST"])
 @login_required
