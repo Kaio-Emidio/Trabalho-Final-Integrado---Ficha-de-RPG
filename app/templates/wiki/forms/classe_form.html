@@ -44,6 +44,11 @@
                         {% endfor %}
                     </div>
 
+                    <div class="form-check mb-3">
+                        {{ formulario.conjurador(class_="form-check-input") }}
+                        {{ formulario.conjurador.label(class_="form-check-label") }}
+                    </div>
+
                     <div class="d-flex gap-2">
                         {{ formulario.submit(class_="btn-custom", value=acao) }}
                         <a class="btn-custom-inv" href="{{ url_for('raca.racas') }}">

@@ -1,91 +1,65 @@
-<div class="d-flex justify-content-between align-items-center mb-2">
-    <h4 class="mb-0">
-        <em>Atributos</em>
-    </h4>
-    {% if criando %}
-        <small class="text-secondary" style="font-size: 0.75rem;">Valor base padrão: 10 · clique em <em>Salv</em> para marcar proficiência</small>
-    {% else %}
-        <a href="#configAtributo" data-bs-toggle="modal">
+{% set atributos = [
+    {'slug': 'for', 'nome': 'For'},
+    {'slug': 'des', 'nome': 'Des'},
+    {'slug': 'con', 'nome': 'Con'},
+    {'slug': 'int', 'nome': 'Int'},
+    {'slug': 'sab', 'nome': 'Sab'},
+    {'slug': 'car', 'nome': 'Car'}
+] %}
+
+<div class="atributos-panel">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+        <h4 class="mb-0"><em>Atributos</em></h4>
+
+        <a href="#configAtributo"
+           data-bs-toggle="modal"
+           title="Configurar Atributos">
             <i class="fa-solid fa-gear"></i>
         </a>
-    {% endif %}
-</div>
-<div class="row">
-    {% for codigo, nome_atributo, sigla, separador in atributos_cfg %}
-        {% if criando %}
-            {% set campo_valor = form['valor_' ~ codigo] %}
-            {% set campo_prof = form['salv_prof_' ~ codigo] %}
-            {% set valor = campo_valor.data if campo_valor.data is not none else 10 %}
-            {% set mod = (valor - 10) // 2 %}
-        {% else %}
-            {% set dados = atributos_ficha[codigo] %}
-            {% set valor = dados.valor %}
-            {% set mod = dados.mod %}
-        {% endif %}
-        <div class="atributo col-6 col-md-4 col-lg-2 text-center {{ separador }}">
-            <div class="row gx-2">
-                <div class="col-6 gx-1 gy-1">
-                    <h6 class="nome py-2">
-                        {{ sigla }}
-                    </h6>
-                </div>
-                <div class="col-6 gx-1 gy-1">
-                    <h6 class="valor py-2">
-                        {% if criando %}
-                            {{ campo_valor(class_="campo-numero", min=1, max=30, data_valor=codigo, title=nome_atributo) }}
-                        {% else %}
-                            <span>{{ valor if valor is not none else '—' }}</span>
-                        {% endif %}
-                    </h6>
-                    {% if criando %}{% for erro in campo_valor.errors %}<span class="text-danger">{{ erro }}</span>{% endfor %}{% endif %}
-                </div>
-                <div class="col-6 gx-1 gy-1">
-                    <h6 class="modificador py-2">
-                        <span {% if criando %}data-mod="{{ codigo }}"{% endif %}>{{ '%+d' % mod if mod is not none else '—' }}</span>
-                    </h6>
-                    <p>Mod</p>
-                </div>
-                <div class="col-6 gx-1 gy-1">
-                    {% if criando %}
-                        <h6 class="salvaguarda-f salvaguarda-edit {{ 'marcada' if campo_prof.data }}">
-                            <label class="d-block py-2 m-0 w-100" title="Proficiência em salvaguarda de {{ nome_atributo }}">
-                                {{ campo_prof(class_="d-none") }}
-                                <span data-salv="{{ codigo }}">{{ '%+d' % mod }}</span>
-                            </label>
-                        </h6>
-                    {% else %}
-                        <h6 class="{{ 'salvaguarda-t' if dados.prof else 'salvaguarda-f' }} py-2">
-                            <span>{{ '%+d' % mod if mod is not none else '—' }}</span>
-                        </h6>
-                    {% endif %}
-                    <p>Salv</p>
+    </div>
+
+    <div class="row g-2 atributos-grid">
+        {% for atb in atributos %}
+            {% set dados = atributos_ficha[atb.slug] %}
+
+            <div class="col-6 col-md-4 col-lg-2 atributo-col
+                        {{ 'has-divisor' if not loop.last else '' }}">
+                <div class="atributo-card">
+
+                    <div class="atributo-topo">
+                        <span class="atributo-nome">{{ atb.nome }}</span>
+
+                        <span class="atributo-valor"
+                              id="{{ atb.slug }}-valor"
+                              title="Base: {{ dados.valor_base }} | Outro: {{ dados.outro_bonus }}">
+                            {{ "%+d"|format(dados.valor) if dados.valor < 10 else dados.valor }}
+                        </span>
+                    </div>
+
+                    <div class="atributo-subblocos">
+                        <div class="atributo-subbloco">
+                            <div class="atributo-box"
+                                 id="{{ atb.slug }}-modificador">
+                                {{ "%+d"|format(dados.mod) }}
+                            </div>
+                            <span class="atributo-legenda">Mod</span>
+                        </div>
+
+                        <div class="atributo-subbloco">
+                            <div class="atributo-box
+                                {{ 'atributo-box--proficiente' if dados.prof else '' }}"
+                                 id="{{ atb.slug }}-salvaguarda"
+                                 title="Modificador: {{ dados.mod }} | Proficiência: {{ dados.bonus_proficiencia }} | Outro: {{ dados.outro_bonus_salvaguarda }}">
+                                {{ "%+d"|format(dados.salv) }}
+                            </div>
+                            <span class="atributo-legenda">Salv</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    {% endfor %}
+        {% endfor %}
+    </div>
 </div>
 
-{% if criando %}
-<script>
-    // Mostra modificador e salvaguarda em tempo real, conforme o jogador digita o valor base.
-    (function () {
-        document.querySelectorAll('input[data-valor]').forEach(function (campo) {
-            var codigo = campo.dataset.valor;
-            var alvos = document.querySelectorAll('[data-mod="' + codigo + '"], [data-salv="' + codigo + '"]');
-
-            function atualizar() {
-                var valor = parseInt(campo.value, 10);
-                if (isNaN(valor)) valor = 10;
-                var mod = Math.floor((valor - 10) / 2);
-                var texto = (mod >= 0 ? '+' : '') + mod;
-                alvos.forEach(function (el) { el.textContent = texto; });
-            }
-
-            campo.addEventListener('input', atualizar);
-            atualizar();
-        });
-    })();
-</script>
-{% else %}
-    {% include 'ficha/modals/modal_atributos.html' %}
-{% endif %}
+{% include 'ficha/modals/modal_atributos.html' %}

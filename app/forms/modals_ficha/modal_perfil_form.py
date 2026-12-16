@@ -1,8 +1,16 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SelectField, SubmitField
-from wtforms.validators import DataRequired, Length
+from flask_wtf.file import FileAllowed, FileField
+from wtforms import StringField, SelectField, SubmitField, IntegerField
+from wtforms.validators import DataRequired, Length, NumberRange
 
 class ModalPerfilForm(FlaskForm):
+    nivel = IntegerField(
+        "Nível",
+        validators=[
+            DataRequired(message="Informe o nível do personagem."),
+            NumberRange(min=1, max=20, message="O nível deve estar entre 1 e 20."),
+        ],
+    )
     nome = StringField("Nome",
                        validators=[
                            DataRequired(message="Informe o nome do personagem."),
@@ -35,4 +43,9 @@ class ModalPerfilForm(FlaskForm):
                               choices=[],
                               validators=[DataRequired(message="Selecione um alinhamento.")])
     jogador = StringField("Jogador")
+    foto = FileField("Foto do personagem",
+                     validators=[
+                         FileAllowed(
+                             ["jpg", "jpeg", "png", "webp", "gif"],
+                             message="Envie uma imagem JPG, PNG, WEBP ou GIF.")])
     submit = SubmitField("Salvar")

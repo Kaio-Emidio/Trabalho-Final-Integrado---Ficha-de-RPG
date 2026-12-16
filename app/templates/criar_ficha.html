@@ -6,20 +6,33 @@
 <div class="content-section">
     <h1>Criar ficha de personagem</h1>
 
-    <form method="post" novalidate>
+    {% if form.errors %}
+        <div class="alert alert-danger alert-campos-obrigatorios" role="alert" aria-live="polite">
+            <strong>Não foi possível criar a ficha. Verifique estes campos:</strong>
+            <ul class="mb-0 mt-2">
+                {% for nome_campo, erros in form.errors.items() %}
+                    {% for erro in erros %}
+                        <li><strong>{{ form[nome_campo].label.text }}:</strong> {{ erro }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
         {{ form.csrf_token }}
 
         <div class="row">
             <div class="col-md-6 mb-3">
                 {{ form.nome.label(class_="form-label") }}
-                {{ form.nome(class_="form-control") }}
+                {{ form.nome(class_="form-control", required=true) }}
                 {% for error in form.nome.errors %}
                     <span class="text-danger">{{ error }}</span>
                 {% endfor %}
             </div>
             <div class="col-md-6 mb-3">
                 {{ form.alcunha.label(class_="form-label") }}
-                {{ form.alcunha(class_="form-control") }}
+                {{ form.alcunha(class_="form-control", required=true) }}
                 {% for error in form.alcunha.errors %}
                     <span class="text-danger">{{ error }}</span>
                 {% endfor %}
@@ -29,14 +42,14 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 {{ form.classe.label(class_="form-label") }}
-                {{ form.classe(class_="form-select") }}
+                {{ form.classe(class_="form-select", required=true) }}
                 {% for error in form.classe.errors %}
                     <span class="text-danger">{{ error }}</span>
                 {% endfor %}
             </div>
             <div class="col-md-6 mb-3">
                 {{ form.raca.label(class_="form-label") }}
-                {{ form.raca(class_="form-select") }}
+                {{ form.raca(class_="form-select", required=true) }}
                 {% for error in form.raca.errors %}
                     <span class="text-danger">{{ error }}</span>
                 {% endfor %}
@@ -46,14 +59,14 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 {{ form.deus.label(class_="form-label") }}
-                {{ form.deus(class_="form-select") }}
+                {{ form.deus(class_="form-select", required=true) }}
                 {% for error in form.deus.errors %}
                     <span class="text-danger">{{ error }}</span>
                 {% endfor %}
             </div>
             <div class="col-md-6 mb-3">
                 {{ form.oficio.label(class_="form-label") }}
-                {{ form.oficio(class_="form-select") }}
+                {{ form.oficio(class_="form-select", required=true) }}
                 {% for error in form.oficio.errors %}
                     <span class="text-danger">{{ error }}</span>
                 {% endfor %}
@@ -62,8 +75,68 @@
 
         <div class="mb-3">
             {{ form.alinhamento.label(class_="form-label") }}
-            {{ form.alinhamento(class_="form-select") }}
+            {{ form.alinhamento(class_="form-select", required=true) }}
             {% for error in form.alinhamento.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                {{ form.vida_atual.label(class_="form-label") }}
+                {{ form.vida_atual(class_="form-control", min="0", required=true) }}
+                {% for error in form.vida_atual.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-3 mb-3">
+                {{ form.vida_temporaria.label(class_="form-label") }}
+                {{ form.vida_temporaria(class_="form-control", min="0", required=true) }}
+                {% for error in form.vida_temporaria.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-3 mb-3">
+                {{ form.mana_atual.label(class_="form-label") }}
+                {{ form.mana_atual(class_="form-control", min="0", required=true) }}
+                {% for error in form.mana_atual.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-3 mb-3">
+                {{ form.dados_vida.label(class_="form-label") }}
+                {{ form.dados_vida(class_="form-control", min="0", required=true) }}
+                {% for error in form.dados_vida.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row">
+            {% for campo in [
+                form.valor_for,
+                form.valor_des,
+                form.valor_con,
+                form.valor_int,
+                form.valor_sab,
+                form.valor_car
+            ] %}
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">
+                        {{ ["Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"][loop.index0] }}
+                    </label>
+                    {{ campo(class_="form-control", min="1", max="30", required=true) }}
+                    {% for error in campo.errors %}
+                        <span class="text-danger">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.foto.label(class_="form-label") }}
+            {{ form.foto(class_="form-control", accept="image/png,image/jpeg,image/webp,image/gif", required=true) }}
+            {% for error in form.foto.errors %}
                 <span class="text-danger">{{ error }}</span>
             {% endfor %}
         </div>
