@@ -1,0 +1,31 @@
+<div class="modal fade" id="modalConfigMagias" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title">Valores de Conjuração</h5>
+                <a href="#" class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal" role="button" aria-label="Fechar"></a>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" id="formConfigMagias" novalidate>
+                    {% if form_conj is defined %}
+                        {{ form_conj.hidden_tag() }}
+                        <div class="mb-3">
+                            {{ form_conj.habilidade_chave.label(class_="form-label") }}
+                            {{ form_conj.habilidade_chave(class_="form-control") }}
+                        </div>
+                        <div>
+                            {{ form_conj.meio_conjurador(class_="form-check-input") }}
+                            {{ form_conj.meio_conjurador.label(class_="form-check-label") }}
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn-custom-inv" data-bs-dismiss="modal" role="button">Cancelar</a>
+                {% if form_conj is defined %}
+                    {{ form_conj.submit(class_="btn-custom", form="formConfigMagias") }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

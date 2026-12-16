@@ -1,0 +1,77 @@
+{% set p = personagem if personagem is defined and personagem else ficha %}
+
+<div class="bloco-central">
+    <!-- Abas no mesmo padrão do modal de atributos -->
+    <ul class="nav nav-tabs central-tabs mb-3" id="blocoCentralAbas" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="aba-inventario-tab" data-bs-toggle="tab"
+               href="#aba-inventario" role="tab" aria-controls="aba-inventario" aria-selected="true">
+                <h6>Inventário</h6>
+            </a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="aba-magias-tab" data-bs-toggle="tab"
+               href="#aba-magias" role="tab" aria-controls="aba-magias" aria-selected="false">
+                <h6>Magias</h6>
+            </a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="aba-habilidades-tab" data-bs-toggle="tab"
+               href="#aba-habilidades" role="tab" aria-controls="aba-habilidades" aria-selected="false">
+                <h6>Habilidades</h6>
+            </a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="aba-sobre-tab" data-bs-toggle="tab"
+               href="#aba-sobre" role="tab" aria-controls="aba-sobre" aria-selected="false">
+                <h6>Sobre</h6>
+            </a>
+        </li>
+    </ul>
+
+    <div class="tab-content central-tab-content" id="blocoCentralConteudo">
+        {% include "ficha/bloco_central/aba_inventario.html" %}
+        {% include "ficha/bloco_central/aba_magias.html" %}
+        {% include "ficha/bloco_central/aba_habilidades.html" %}
+        {% include "ficha/bloco_central/aba_sobre.html" %}
+    </div>
+</div>
+
+{% include "ficha/modals/modal_dinheiro.html" %}
+{% include "ficha/modals/modal_item.html" %}
+{% include "ficha/modals/modal_config_magias.html" %}
+{% include "ficha/modals/modal_habilidade_outra.html" %}
+{% include "ficha/modals/modal_sobre.html" %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".btn-novo-item, .btn-editar-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const idInput = document.getElementById("item-modal-id");
+            const nomeInput = document.getElementById("item-modal-nome");
+            const qtdInput = document.getElementById("item-modal-qtd");
+            const titulo = document.getElementById("modalItemTitulo");
+            const isNovo = btn.classList.contains("btn-novo-item");
+            if (titulo) titulo.textContent = isNovo ? "Adicionar Item" : "Editar Item";
+            if (idInput) idInput.value = btn.dataset.itemId || "";
+            if (nomeInput) nomeInput.value = btn.dataset.itemNome || "";
+            if (qtdInput) qtdInput.value = btn.dataset.itemQtd || "1";
+        });
+    });
+
+    document.querySelectorAll(".btn-nova-hab-outra, .btn-editar-hab-outra").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const idInput = document.getElementById("hab-outra-id");
+            const nomeInput = document.getElementById("hab-outra-nome");
+            const origemInput = document.getElementById("hab-outra-origem");
+            const nivelInput = document.getElementById("hab-outra-nivel");
+            const descInput = document.getElementById("hab-outra-descricao");
+            if (idInput) idInput.value = btn.dataset.habId || "";
+            if (nomeInput) nomeInput.value = btn.dataset.habNome || "";
+            if (origemInput) origemInput.value = btn.dataset.habOrigem || "Outros";
+            if (nivelInput) nivelInput.value = btn.dataset.habNivel || "1";
+            if (descInput) descInput.value = btn.dataset.habDescricao || "";
+        });
+    });
+});
+</script>

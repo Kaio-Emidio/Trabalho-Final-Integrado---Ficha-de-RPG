@@ -585,6 +585,7 @@ ul li {
   align-items: center;
   gap: 10px;
   padding-left: 0;
+  margin-left: 0px !important;
 }
 
 .form-check-input {
@@ -594,6 +595,7 @@ ul li {
   cursor: pointer;
   flex-shrink: 0;
   border: 1px solid var(--color-dourado);
+  margin-left: 0px !important;
 }
 
 .form-check-input:checked {
@@ -996,6 +998,309 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 }
 
 /* ===================================================
+   9.4 BLOCO CENTRAL (Abas, Inventário, Magias, Habilidades, Sobre)
+   =================================================== */
+.central-tabs {
+  border-bottom: 2px solid var(--color-dourado);
+  gap: 5px;
+}
+
+.central-tabs .nav-link {
+  background-color: var(--color-verde);
+  color: var(--color-bege) !important;
+  border: 1px solid var(--color-dourado);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+.central-tabs .nav-link:hover {
+  background-color: var(--color-dourado);
+  color: var(--color-verde) !important;
+}
+
+.central-tabs .nav-link.active {
+  background-color: var(--color-grafite);
+  color: var(--color-dourado) !important;
+  border-color: var(--color-dourado);
+  border-bottom: 2px solid var(--color-verde);
+}
+
+.central-tabs .nav-link h6 {
+  font-size: 0.8rem;
+}
+
+.central-tab-content {
+  padding-top: 6px;
+}
+
+.dinheiro-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* background-color: var(--color-grafite); */
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.dinheiro-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-dourado);
+  text-transform: uppercase;
+}
+
+.dinheiro-valor {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-branco);
+}
+
+.ficha-item-row,
+.ficha-expand-item {
+  background-color: var(--color-grafite);
+  border: 1px solid rgba(196, 154, 69, 0.55);
+  border-radius: 8px;
+}
+
+.ficha-item-nome {
+  font-family: 'Alegreya', serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--color-branco);
+}
+
+.ficha-item-qtd {
+  min-width: 34px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-verde);
+  border: 1px solid var(--color-dourado);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+
+.btn-add-item {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: var(--color-dourado);
+  border: 1.5px solid var(--color-dourado);
+  color: var(--color-verde);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-add-item:hover {
+  background-color: var(--color-vermelho);
+  border-color: var(--color-vermelho);
+  color: var(--color-branco);
+}
+
+.inventario-tabela {
+  --bs-table-bg: var(--color-grafite);
+  --bs-table-color: var(--color-branco);
+  --bs-table-border-color: rgba(196, 154, 69, 0.45);
+  border: 1px solid rgba(196, 154, 69, 0.55);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inventario-tabela thead th {
+  background-color: var(--color-verde);
+  color: var(--color-dourado);
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-bottom: 1.5px solid var(--color-dourado);
+}
+
+.inventario-tabela tbody td {
+  padding: 8px 12px;
+}
+
+.inventario-tabela .col-qtd {
+  width: 72px;
+}
+
+.inventario-tabela .col-acao {
+  width: 64px;
+}
+
+/* Cabeçalho de conjuração inspirado na print em formato de lista */
+.conjuracao-painel {
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.conjuracao-topo-titulo {
+  background-color: var(--color-verde);
+  border-bottom: 1px solid var(--color-dourado);
+  padding: 6px 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-dourado);
+}
+
+.conjuracao-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.conjuracao-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(196, 154, 69, 0.35);
+}
+
+.conjuracao-linha--ultima {
+  border-bottom: none;
+}
+
+.conjuracao-rotulo {
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-bege);
+}
+
+.conjuracao-dado {
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-verde);
+  border: 1px solid var(--color-dourado);
+  border-radius: 5px;
+  padding: 2px 9px;
+  flex-shrink: 0;
+}
+
+.ficha-expand-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--color-branco);
+  font-family: 'Alegreya', serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.ficha-expand-trigger:hover {
+  color: var(--color-dourado);
+}
+
+.ficha-meta-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ficha-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-bege);
+  background-color: var(--color-verde);
+  border: 1px solid var(--color-dourado);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+
+.ficha-detalhes-box,
+.sobre-bloco-texto {
+  background-color: var(--color-verde);
+  border: 1px solid rgba(196, 154, 69, 0.45);
+  border-radius: 6px;
+  color: var(--color-bege);
+}
+
+.ficha-descricao {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-bege);
+  white-space: pre-line;
+}
+
+.sobre-campo {
+  background-color: var(--color-grafite);
+  border: 1px solid rgba(196, 154, 69, 0.5);
+  border-radius: 6px;
+  padding: 6px 10px;
+  height: 100%;
+}
+
+.sobre-campo span {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  color: var(--color-dourado);
+  text-transform: uppercase;
+}
+
+.sobre-campo strong {
+  font-family: 'Alegreya', serif;
+  font-size: 0.95rem;
+  color: var(--color-branco);
+}
+
+.ficha-item-nome,
+.ficha-expand-trigger,
+.conjuracao-rotulo,
+.ficha-descricao,
+.sobre-campo strong {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.magia-meta-box {
+  background-color: var(--color-grafite);
+  border: 1px solid rgba(196, 154, 69, 0.45);
+  border-radius: 6px;
+  padding: 5px 8px;
+  height: 100%;
+}
+
+.magia-meta-box span {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  color: var(--color-dourado);
+  text-transform: uppercase;
+}
+
+.magia-meta-box strong {
+  font-family: 'Alegreya', serif;
+  font-size: 0.9rem;
+  color: var(--color-branco);
+}
+
+/* ===================================================
    10. RESPONSIVIDADE (Mobile & Tablets)
    =================================================== */
 @media (max-width: 992px) {
@@ -1070,6 +1375,84 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-right: none;
 }
 }
+
+/* =========================================
+   PADRONIZAÇÃO DOS MODAIS (COM !IMPORTANT)
+   ========================================= */
+.modal-content {
+    background-color: #16464d !important;
+    border: 2px solid #c5a059 !important;
+    border-radius: 10px !important;
+    color: #f5efe0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45) !important;
+}
+
+.modal-title {
+    color: #c5a059 !important;
+    font-weight: 700 !important;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg) !important;
+    opacity: 0.85 !important;
+}
+
+.modal-body,
+.modal-body p,
+.modal-body small {
+    color: #f5efe0 !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(197, 160, 89, 0.45) !important;
+}
+
+.modal-footer .btn-secondary {
+    background-color: #0e3036 !important;
+    border: 1px solid rgba(197, 160, 89, 0.55) !important;
+    color: #e8dfc8 !important;
+    font-weight: 600 !important;
+}
+
+.modal-footer .btn-secondary:hover {
+    border-color: #c5a059 !important;
+    color: #c5a059 !important;
+}
+
+.btn-danger-custom {
+    background-color: #8b322c !important;
+    border: 1px solid #c5a059 !important;
+    color: #f5efe0 !important;
+    font-weight: 700 !important;
+}
+
+.btn-danger-custom:hover {
+    background-color: #a83c35 !important;
+    border-color: #d4b06a !important;
+    color: #ffffff !important;
+}
+
+/* Botão da lixeira no card (combinando com o card escuro) */
+.btn-excluir-card {
+    background-color: #0e3036 !important;
+    border: 1px solid rgba(197, 160, 89, 0.55) !important;
+    color: #c5a059 !important;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-excluir-card:hover {
+    background-color: #8b322c !important;
+    border-color: #c5a059 !important;
+    color: #ffffff !important;
 /* =========================================
    PADRONIZAÇÃO DOS BLOCOS DA FICHA
    (Abas Centrais, Contadores, Sentidos, Proficiências e Ferramentas)

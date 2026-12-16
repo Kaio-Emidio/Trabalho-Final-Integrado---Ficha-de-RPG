@@ -35,12 +35,34 @@
                         <div class="row">
                             {% for personagem in personagens[:4] %}
                                 <div class="col-lg-3 col-sm-6">
-                                    <div class="card-item">
+                                    <div class="card-item position-relative">
                                         <img class="img-fluid"
                                              src="{{ url_for('static', filename='img/anonymous-user.png') }}"
                                              alt="">
-                                        <h4>{{ personagem.nome or 'Personagem sem nome' }}</h4>
-                                        <span>{{ personagem.alcunha or 'Sem alcunha' }}</span>
+                                        <h4>
+                                            <a class="text-decoration-none text-reset stretched-link"
+                                               href="{{ url_for('ficha.procurar_ficha', ficha_id=personagem.id) }}"
+                                               aria-label="Abrir ficha de {{ personagem.nome or 'personagem sem nome' }}">
+                                                {{ personagem.nome or 'Personagem sem nome' }}
+                                            </a>
+                                        </h4>
+
+                                        <!-- Alcunha na esquerda + Botão Excluir na direita -->
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>{{ personagem.alcunha or 'Sem alcunha' }}</span>
+
+                                            <button type="button"
+                                                    class="btn-excluir-card position-relative z-2"
+                                                    title="Excluir personagem"
+                                                    aria-label="Excluir {{ personagem.nome or 'personagem' }}"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalConfirmarExclusao"
+                                                    data-url="{{ url_for('ficha.excluir_ficha', ficha_id=personagem.id) }}"
+                                                    data-nome="{{ personagem.nome or 'Personagem sem nome' }}">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </div>
+
                                         <ul>
                                             <li><i class="fa-solid fa-star"></i> Nível {{ personagem.nivel or 1 }}</li>
                                             <li>Deus: {{ personagem.deus.nome if personagem.deus else 'Sem deus' }}</li>
@@ -56,12 +78,33 @@
                                         <div class="row mt-4">
                                             {% for personagem in personagens[4:] %}
                                                 <div class="col-lg-3 col-sm-6">
-                                                    <div class="card-item">
+                                                    <div class="card-item position-relative">
                                                         <img class="img-fluid"
                                                              src="{{ url_for('static', filename='img/anonymous-user.png') }}"
                                                              alt="">
-                                                        <h4>{{ personagem.nome or 'Personagem sem nome' }}</h4>
-                                                        <span>{{ personagem.alcunha or 'Sem alcunha' }}</span>
+                                                        <h4>
+                                                            <a class="text-decoration-none text-reset stretched-link"
+                                                               href="{{ url_for('ficha.procurar_ficha', ficha_id=personagem.id) }}"
+                                                               aria-label="Abrir ficha de {{ personagem.nome or 'personagem sem nome' }}">
+                                                                {{ personagem.nome or 'Personagem sem nome' }}
+                                                            </a>
+                                                        </h4>
+
+                                                        <div class="d-flex justify-content-between align-items-center">
+                                                            <span>{{ personagem.alcunha or 'Sem alcunha' }}</span>
+
+                                                            <button type="button"
+                                                                    class="btn-excluir-card position-relative z-2"
+                                                                    title="Excluir personagem"
+                                                                    aria-label="Excluir {{ personagem.nome or 'personagem' }}"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#modalConfirmarExclusao"
+                                                                    data-url="{{ url_for('ficha.excluir_ficha', ficha_id=personagem.id) }}"
+                                                                    data-nome="{{ personagem.nome or 'Personagem sem nome' }}">
+                                                                <i class="fa-solid fa-trash-can"></i>
+                                                            </button>
+                                                        </div>
+
                                                         <ul>
                                                             <li><i class="fa-solid fa-star"></i> Nível {{ personagem.nivel or 1 }}</li>
                                                             <li>Deus: {{ personagem.deus.nome if personagem.deus else 'Sem deus' }}</li>
@@ -81,5 +124,48 @@
             </div>
         </div>
         <!-- Fim Seção de Cards -->
+
+        <!-- Modal Padronizado de Confirmação de Exclusão -->
+        <div class="modal fade" id="modalConfirmarExclusao" tabindex="-1" aria-labelledby="tituloModalExclusao" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form id="formExcluirPersonagem" method="POST" action="">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="tituloModalExclusao">
+                                <i class="fa-solid fa-triangle-exclamation me-2"></i>Excluir Personagem
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="mb-1">Tem certeza que deseja excluir permanentemente a ficha de <strong id="nomePersonagemExcluir" style="color: #c5a059;"></strong>?</p>
+                            <small class="opacity-75">Essa ação não poderá ser desfeita.</small>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-danger-custom">
+                                <i class="fa-solid fa-trash-can me-1"></i> Excluir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modalExclusao = document.getElementById('modalConfirmarExclusao');
+            if (modalExclusao) {
+                modalExclusao.addEventListener('show.bs.modal', function (event) {
+                    const botao = event.relatedTarget;
+                    const url = botao.getAttribute('data-url');
+                    const nome = botao.getAttribute('data-nome');
+
+                    document.getElementById('formExcluirPersonagem').setAttribute('action', url);
+                    document.getElementById('nomePersonagemExcluir').textContent = nome;
+                });
+            }
+        });
+        </script>
     {% endif %}
-{% endblock %}          
+{% endblock %}
