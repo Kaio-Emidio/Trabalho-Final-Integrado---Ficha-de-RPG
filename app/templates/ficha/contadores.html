@@ -1,0 +1,86 @@
+<div class="contadores-panel">
+    <!-- Cabeçalho igual à referência (Título + Engrenagem + Lápis) -->
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+        <h5 class="mb-0"><em>Contadores</em></h5>
+        <div class="d-flex align-items-center gap-2">
+            <a href="#configContadores" data-bs-toggle="modal" title="Configurar Contadores">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+            
+        </div>
+    </div>
+
+    <!-- Lista no modelo da referência, com os nomes e valores exatos da planilha -->
+    <div class="d-flex flex-column gap-2" id="listaContadores">
+        <!-- Contador 1 (Planilha) -->
+        <div class="contador-item">
+            <div class="contador-nome small mb-1">Fôlego Inabalável</div>
+            <div class="contador-controle d-flex align-items-stretch">
+                <button type="button" class="btn-contador" onclick="alterarContador(this, -1)">−</button>
+                <div class="contador-valor flex-grow-1 text-center">
+                    <span class="contador-atual fw-bold">2</span>/<span class="contador-max opacity-75">2</span>
+                </div>
+                <button type="button" class="btn-contador" onclick="alterarContador(this, 1)">+</button>
+            </div>
+        </div>
+
+        <!-- Contador 2 (Planilha) -->
+        <div class="contador-item">
+            <div class="contador-nome small mb-1">Contador 2</div>
+            <div class="contador-controle d-flex align-items-stretch">
+                <button type="button" class="btn-contador" onclick="alterarContador(this, -1)">−</button>
+                <div class="contador-valor flex-grow-1 text-center">
+                    <span class="contador-atual fw-bold">0</span>/<span class="contador-max opacity-75">0</span>
+                </div>
+                <button type="button" class="btn-contador" onclick="alterarContador(this, 1)">+</button>
+            </div>
+        </div>
+
+        <!-- Contador 3 (Planilha) -->
+        <div class="contador-item">
+            <div class="contador-nome small mb-1">Contador 3</div>
+            <div class="contador-controle d-flex align-items-stretch">
+                <button type="button" class="btn-contador" onclick="alterarContador(this, -1)">−</button>
+                <div class="contador-valor flex-grow-1 text-center">
+                    <span class="contador-atual fw-bold">0</span>/<span class="contador-max opacity-75">0</span>
+                </div>
+                <button type="button" class="btn-contador" onclick="alterarContador(this, 1)">+</button>
+            </div>
+        </div>
+
+        <!-- Contador 4 (Planilha - recolhido no botão +1 Mais) -->
+        <div class="collapse" id="contadoresExtras">
+            <div class="d-flex flex-column gap-2 pt-1">
+                <div class="contador-item">
+                    <div class="contador-nome small mb-1">Contador 4</div>
+                    <div class="contador-controle d-flex align-items-stretch">
+                        <button type="button" class="btn-contador" onclick="alterarContador(this, -1)">−</button>
+                        <div class="contador-valor flex-grow-1 text-center">
+                            <span class="contador-atual fw-bold">0</span>/<span class="contador-max opacity-75">0</span>
+                        </div>
+                        <button type="button" class="btn-contador" onclick="alterarContador(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé "+1 Mais v" -->
+    <button class="btn-contador-mais w-100 mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#contadoresExtras" aria-expanded="false">
+        +1 Mais <i class="fa-solid fa-chevron-down ms-1 small"></i>
+    </button>
+</div>
+
+<script>
+function alterarContador(botao, delta) {
+    const controle = botao.closest('.contador-controle');
+    const spanAtual = controle.querySelector('.contador-atual');
+    const max = parseInt(controle.querySelector('.contador-max').textContent, 10);
+    let atual = parseInt(spanAtual.textContent, 10) + delta;
+    if (atual < 0) atual = 0;
+    if (atual > max) atual = max;
+    spanAtual.textContent = atual;
+}
+</script>
+
+{% include 'ficha/modals/modal_contadores.html' %}

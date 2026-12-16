@@ -3,20 +3,20 @@
    =================================================== */
 :root {
   /* Cores Sólidas */
-  --color-verde: #1C4E59;     
-  --color-dourado: #C49A45;   
-  --color-bege: #F9F6EE;      
-  --color-grafite: #22282A;   
-  --color-vermelho: #A04033;  
-  --color-branco: #FFFFFF;    
-  --color-erro: #FF8080;      
+  --color-verde: #1C4E59;
+  --color-dourado: #C49A45;
+  --color-bege: #F9F6EE;
+  --color-grafite: #22282A;
+  --color-vermelho: #A04033;
+  --color-branco: #FFFFFF;
+  --color-erro: #FF8080;
 
   /* Cores com Transparência (Efeitos e Sombras) */
   --sombra-verde-leve: rgba(28, 78, 89, 0.06);
   --sombra-verde-forte: rgba(28, 78, 89, 0.15);
   --sombra-preta: rgba(0, 0, 0, 0.15);
   --sombra-dourada-foco: rgba(196, 154, 69, 0.3);
-  
+
   /* Auxiliares */
   --color-transparente: transparent;
 
@@ -49,17 +49,17 @@ html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockq
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bege); 
+  background: var(--color-bege);
   border-radius: 8px;
 }
- 
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-dourado);
   border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-dourado); 
+  background: var(--color-dourado);
 }
 
 html {
@@ -88,7 +88,7 @@ a {
 a:hover { color: var(--color-vermelho); }
 
 em {
-  font-style: normal !important; 
+  font-style: normal !important;
   color: var(--color-dourado) !important;
 }
 
@@ -144,7 +144,6 @@ body .page-content {
 
 section { margin-top: 120px; }
 
-/* Antigo: .heading-section */
 .section-title h4 {
   font-family: 'Cinzel Decorative', serif;
   font-size: 34px;
@@ -226,7 +225,7 @@ section { margin-top: 120px; }
   font-size: 14px;
   text-transform: capitalize;
   transition: all 0.3s ease 0s;
-  padding: 13px 10px; 
+  padding: 13px 10px;
   border-radius: 18px;
   letter-spacing: .3px;
 }
@@ -297,7 +296,6 @@ button.navbar-toggler {
 /* ===================================================
    5. BOTÕES DE AÇÃO GLOBAIS
    =================================================== */
-/* Antigo: .main-button a */
 .btn-custom {
   background-color: var(--color-dourado);
   border: 1px solid var(--color-dourado);
@@ -336,7 +334,6 @@ button.navbar-toggler {
   color: var(--color-branco);
 }
 
-/* Antigo: .main-border-button a */
 .btn-outline-custom {
   border: 1px solid var(--color-dourado);
   color: var(--color-dourado);
@@ -352,7 +349,7 @@ button.navbar-toggler {
   color: var(--color-verde);
 }
 
-.close-btn{
+.close-btn {
   color: var(--color-branco);
   font-size: 20px;
   text-decoration: none;
@@ -363,70 +360,9 @@ button.navbar-toggler {
   color: var(--color-vermelho);
 }
 
-
-/* ===================================================
-   12. ABAS DOS MODAIS (BOOTSTRAP)
-   =================================================== */
-
-/* Navegação das abas */
-.modal .nav-tabs {
-    border-bottom: 2px solid var(--color-dourado);
-    gap: 5px;
-}
-
-/* Abas não selecionadas */
-.modal .nav-tabs .nav-link {
-    background-color: var(--color-verde);
-    color: var(--color-bege) !important;
-    border: 1px solid var(--color-dourado);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    font-family: 'Cinzel', serif;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-/* Efeito ao passar o mouse */
-.modal .nav-tabs .nav-link:hover {
-    background-color: var(--color-dourado);
-    color: var(--color-verde) !important;
-    border-color: var(--color-dourado);
-}
-
-/* Aba selecionada */
-.modal .nav-tabs .nav-link.active {
-    background-color: var(--color-grafite);
-    color: var(--color-dourado) !important;
-    border-color: var(--color-dourado);
-    border-bottom: 2px solid var(--color-verde);
-}
-
-/* Corpo do conteúdo das abas */
-.modal .tab-content {
-    background-color: var(--color-verde);
-    color: var(--color-bege);
-    border: 1px solid var(--color-dourado);
-    border-top: none;
-    border-radius: 0 0 10px 10px;
-    padding: 20px;
-}
-
-/* Títulos dentro das abas */
-.modal .tab-content h6 {
-    color: var(--color-dourado) !important;
-    margin-bottom: 12px;
-}
-
-/* Parágrafos dentro das abas */
-.modal .tab-content p {
-    color: var(--color-bege);
-}
-
-
 /* ===================================================
    6. BANNERS, PAINÉIS E CARDS GERAIS
    =================================================== */
-/* Antigo: .main-banner */
 .hero-section {
   background-color: var(--color-verde);
   background-image: url(../images/banner-bg.jpg);
@@ -450,7 +386,6 @@ button.navbar-toggler {
   color: var(--color-branco);
 }
 
-/* Antigo: .most-popular, .gaming-library, etc. */
 .content-section {
   background-color: var(--color-verde);
   border: 2px solid var(--color-dourado);
@@ -458,7 +393,6 @@ button.navbar-toggler {
   padding: 25px 22px;
 }
 
-/* Antigo: .most-popular .item, .gaming-library .item */
 .card-item {
   background-color: var(--color-grafite);
   border: 1px solid var(--color-dourado);
@@ -585,17 +519,17 @@ ul li {
   align-items: center;
   gap: 10px;
   padding-left: 0;
-  margin-left: 0px !important;
+  margin-left: 0 !important;
 }
 
 .form-check-input {
   margin: 0;
+  margin-left: 0 !important;
   width: 1.15em;
   height: 1.15em;
   cursor: pointer;
   flex-shrink: 0;
   border: 1px solid var(--color-dourado);
-  margin-left: 0px !important;
 }
 
 .form-check-input:checked {
@@ -686,18 +620,18 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 }
 
 .camov-linha {
-    gap: 8px;
+  gap: 8px;
 }
 
 .camov-linha h6 {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: break-word;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .camov-linha input {
-    flex-shrink: 0;
-    max-width: 56px;
+  flex-shrink: 0;
+  max-width: 56px;
 }
 
 /* ===================================================
@@ -770,7 +704,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-radius: 6px;
 }
 
-/* Destaque quando a perícia é proficiente (similar ao vermelho da referência) */
 .pericia-mod--proficiente {
   background-color: var(--color-vermelho);
   border-color: var(--color-dourado);
@@ -798,7 +731,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   min-width: 0;
 }
 
-/* 1 linha de 6 atributos (>= 992px): divisores verticais entre cada um */
 @media (min-width: 992px) {
   .atributo-col:not(:nth-child(6n))::after {
     content: "";
@@ -812,7 +744,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   }
 }
 
-/* 2 linhas de 3 atributos (768px a 991px): divisores entre as 3 de cada linha */
 @media (min-width: 768px) and (max-width: 991.98px) {
   .atributo-col:not(:nth-child(3n))::after {
     content: "";
@@ -826,7 +757,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   }
 }
 
-/* 3 linhas de 2 atributos (<= 767px): divisor vertical ao centro de cada par */
 @media (max-width: 767.98px) {
   .atributo-col:nth-child(odd)::after {
     content: "";
@@ -932,7 +862,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-radius: 6px;
 }
 
-/* Mesmo destaque de proficiência usado nas perícias */
 .atributo-box--proficiente {
   background-color: var(--color-vermelho);
   border-color: var(--color-dourado);
@@ -1000,7 +929,8 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 /* ===================================================
    9.4 BLOCO CENTRAL (Abas, Inventário, Magias, Habilidades, Sobre)
    =================================================== */
-.central-tabs {
+.central-tabs,
+.ficha-nav-tabs {
   border-bottom: 2px solid var(--color-dourado);
   gap: 5px;
 }
@@ -1032,6 +962,29 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   font-size: 0.8rem;
 }
 
+.ficha-nav-tabs .nav-link {
+  color: #e8dfc8;
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-bottom: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.15s ease;
+}
+
+.ficha-nav-tabs .nav-link:hover {
+  color: #c5a059;
+  border-color: #c5a059;
+}
+
+.ficha-nav-tabs .nav-link.active {
+  color: #16464d;
+  background-color: #c5a059;
+  border-color: #c5a059;
+}
+
 .central-tab-content {
   padding-top: 6px;
 }
@@ -1040,7 +993,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  /* background-color: var(--color-grafite); */
   border: 1.5px solid var(--color-dourado);
   border-radius: 6px;
   padding: 4px 10px;
@@ -1141,7 +1093,183 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   width: 64px;
 }
 
-/* Cabeçalho de conjuração inspirado na print em formato de lista */
+/* Tabelas internas (Combate / Inventário) */
+.ficha-table {
+  color: #f5efe0;
+  font-size: 0.88rem;
+}
+
+.ficha-table thead th {
+  color: #c5a059;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+  background: transparent;
+}
+
+.ficha-table tbody td {
+  color: #f5efe0;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.45rem 0.35rem;
+}
+
+/* Cartões internos, rótulos e badges */
+.ficha-item-card {
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: 6px;
+  color: #f5efe0;
+}
+
+.ficha-sublabel {
+  color: #c5a059;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ficha-badge,
+.ferramenta-mod {
+  background-color: #0e3036;
+  border: 1px solid #c5a059;
+  color: #f5efe0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ficha-badge--alerta {
+  background-color: #8b322c;
+  border-color: #c5a059;
+}
+
+/* Contadores (- / atual/máx / +) */
+.contador-nome {
+  color: #f5efe0;
+  font-weight: 500;
+}
+
+.contador-controle {
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 5px;
+  overflow: hidden;
+  height: 32px;
+}
+
+.btn-contador {
+  width: 34px;
+  background-color: rgba(197, 160, 89, 0.14);
+  border: none;
+  color: #c5a059;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-contador:hover {
+  background-color: rgba(197, 160, 89, 0.3);
+  color: #f5efe0;
+}
+
+.contador-valor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #f5efe0;
+  font-size: 0.9rem;
+  border-left: 1px solid rgba(197, 160, 89, 0.35);
+  border-right: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.btn-contador-mais {
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: 5px;
+  color: #e8dfc8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.btn-contador-mais:hover {
+  border-color: #c5a059;
+  color: #c5a059;
+}
+
+/* Proficiências */
+.prof-box {
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: 6px;
+  padding: 0.45rem;
+  min-height: 38px;
+}
+
+.prof-tag {
+  background-color: #16464d;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  color: #f5efe0;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Ferramentas */
+.ferramenta-row {
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  padding-bottom: 0.4rem;
+}
+
+.ferramenta-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ferramenta-nome {
+  color: #f5efe0;
+  font-weight: 500;
+}
+
+.ferramenta-atb-select {
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 4px;
+  color: #f5efe0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  outline: none;
+}
+
+.ferramenta-atb-select:focus {
+  border-color: #c5a059;
+}
+
+.ferramenta-atb-select option {
+  background-color: #16464d;
+  color: #f5efe0;
+}
+
+.ferramenta-mod {
+  min-width: 38px;
+  height: 30px;
+}
+
+/* Cabeçalho de conjuração em lista */
 .conjuracao-painel {
   background-color: var(--color-grafite);
   border: 1.5px solid var(--color-dourado);
@@ -1220,17 +1348,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   flex-shrink: 0;
 }
 
-.ficha-badge {
-  font-family: 'Cinzel', serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--color-bege);
-  background-color: var(--color-verde);
-  border: 1px solid var(--color-dourado);
-  border-radius: 5px;
-  padding: 2px 7px;
-}
-
 .ficha-detalhes-box,
 .sobre-bloco-texto {
   background-color: var(--color-verde);
@@ -1303,6 +1420,37 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 /* ===================================================
    10. RESPONSIVIDADE (Mobile & Tablets)
    =================================================== */
+@media (max-width: 991.98px) {
+  .inventario-tabela thead .col-qtd,
+  .inventario-tabela thead .col-acao,
+  .inventario-tabela tbody td.inv-col-desktop {
+    display: none;
+  }
+
+  .inv-linha-item {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .inv-controles {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .conjuracao-linha {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px;
+  }
+
+  .magia-item-topo {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+}
+
 @media (max-width: 992px) {
   .header-area {
     padding: 0px 15px;
@@ -1372,86 +1520,192 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
     border-right: 1px solid var(--color-dourado) !important;
   }
   .separador2 {
-  border-right: none;
-}
+    border-right: none;
+  }
 }
 
+/* ===================================================
+   11. MODAIS E ABAS DE MODAL
+   =================================================== */
+.modal .nav-tabs {
+  border-bottom: 2px solid var(--color-dourado);
+  gap: 5px;
+}
 
-/* =========================================
-   PADRONIZAÇÃO DOS MODAIS (COM !IMPORTANT)
-   ========================================= */
+.modal .nav-tabs .nav-link {
+  background-color: var(--color-verde);
+  color: var(--color-bege) !important;
+  border: 1px solid var(--color-dourado);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.modal .nav-tabs .nav-link:hover {
+  background-color: var(--color-dourado);
+  color: var(--color-verde) !important;
+  border-color: var(--color-dourado);
+}
+
+.modal .nav-tabs .nav-link.active {
+  background-color: var(--color-grafite);
+  color: var(--color-dourado) !important;
+  border-color: var(--color-dourado);
+  border-bottom: 2px solid var(--color-verde);
+}
+
+.modal .tab-content {
+  background-color: var(--color-verde);
+  color: var(--color-bege);
+  border: 1px solid var(--color-dourado);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 20px;
+}
+
+.modal .tab-content h6 {
+  color: var(--color-dourado) !important;
+  margin-bottom: 12px;
+}
+
+.modal .tab-content p {
+  color: var(--color-bege);
+}
+
 .modal-content {
-    background-color: #16464d !important;
-    border: 2px solid #c5a059 !important;
-    border-radius: 10px !important;
-    color: #f5efe0 !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75) !important;
+  background-color: #16464d !important;
+  border: 2px solid #c5a059 !important;
+  border-radius: 10px !important;
+  color: #f5efe0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75) !important;
 }
 
 .modal-header {
-    border-bottom: 1px solid rgba(197, 160, 89, 0.45) !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.45) !important;
+  padding: 0.9rem 1.2rem;
 }
 
 .modal-title {
-    color: #c5a059 !important;
-    font-weight: 700 !important;
+  color: #c5a059 !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
 }
 
 .modal-header .btn-close {
-    filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg) !important;
-    opacity: 0.85 !important;
+  filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg) !important;
+  opacity: 0.85 !important;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1 !important;
+}
+
+.modal-body {
+  padding: 1.1rem 1.2rem;
 }
 
 .modal-body,
 .modal-body p,
 .modal-body small {
-    color: #f5efe0 !important;
+  color: #f5efe0 !important;
+}
+
+.modal-body .form-label {
+  color: #c5a059;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  background-color: #0e3036;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  border-radius: 6px;
+  color: #f5efe0;
+  font-size: 0.9rem;
+}
+
+.modal-body .form-control::placeholder {
+  color: rgba(245, 239, 224, 0.45);
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  background-color: #0b262b;
+  border-color: #c5a059;
+  color: #f5efe0;
+  box-shadow: 0 0 0 0.2rem rgba(197, 160, 89, 0.25);
+}
+
+.modal-body .form-select option {
+  background-color: #16464d;
+  color: #f5efe0;
 }
 
 .modal-footer {
-    border-top: 1px solid rgba(197, 160, 89, 0.45) !important;
+  border-top: 1px solid rgba(197, 160, 89, 0.45) !important;
+  padding: 0.8rem 1.2rem;
 }
 
 .modal-footer .btn-secondary {
-    background-color: #0e3036 !important;
-    border: 1px solid rgba(197, 160, 89, 0.55) !important;
-    color: #e8dfc8 !important;
-    font-weight: 600 !important;
+  background-color: #0e3036 !important;
+  border: 1px solid rgba(197, 160, 89, 0.55) !important;
+  color: #e8dfc8 !important;
+  font-weight: 600 !important;
 }
 
 .modal-footer .btn-secondary:hover {
-    border-color: #c5a059 !important;
-    color: #c5a059 !important;
+  background-color: #0b262b !important;
+  border-color: #c5a059 !important;
+  color: #c5a059 !important;
+}
+
+.modal-footer .btn-primary {
+  background-color: #c5a059;
+  border: 1px solid #c5a059;
+  color: #16464d;
+  font-weight: 700;
+}
+
+.modal-footer .btn-primary:hover {
+  background-color: #d4b06a;
+  border-color: #d4b06a;
+  color: #0e3036;
 }
 
 .btn-danger-custom {
-    background-color: #8b322c !important;
-    border: 1px solid #c5a059 !important;
-    color: #f5efe0 !important;
-    font-weight: 700 !important;
+  background-color: #8b322c !important;
+  border: 1px solid #c5a059 !important;
+  color: #f5efe0 !important;
+  font-weight: 700 !important;
 }
 
 .btn-danger-custom:hover {
-    background-color: #a83c35 !important;
-    border-color: #d4b06a !important;
-    color: #ffffff !important;
+  background-color: #a83c35 !important;
+  border-color: #d4b06a !important;
+  color: #ffffff !important;
 }
 
-/* Botão da lixeira no card (combinando com o card escuro) */
 .btn-excluir-card {
-    background-color: #0e3036 !important;
-    border: 1px solid rgba(197, 160, 89, 0.55) !important;
-    color: #c5a059 !important;
-    border-radius: 5px;
-    padding: 3px 8px;
-    font-size: 0.8rem;
-    line-height: 1.2;
-    cursor: pointer;
-    transition: all 0.15s ease;
+  background-color: #0e3036 !important;
+  border: 1px solid rgba(197, 160, 89, 0.55) !important;
+  color: #c5a059 !important;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .btn-excluir-card:hover {
-    background-color: #8b322c !important;
-    border-color: #c5a059 !important;
-    color: #ffffff !important;
+  background-color: #8b322c !important;
+  border-color: #c5a059 !important;
+  color: #ffffff !important;
 }
