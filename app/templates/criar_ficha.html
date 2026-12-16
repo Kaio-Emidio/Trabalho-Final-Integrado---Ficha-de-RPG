@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar ficha{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <h1>Criar ficha de personagem</h1>
+
+    <form method="post" novalidate>
+        {{ form.csrf_token }}
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.nome.label(class_="form-label") }}
+                {{ form.nome(class_="form-control") }}
+                {% for error in form.nome.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.alcunha.label(class_="form-label") }}
+                {{ form.alcunha(class_="form-control") }}
+                {% for error in form.alcunha.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.classe.label(class_="form-label") }}
+                {{ form.classe(class_="form-select") }}
+                {% for error in form.classe.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.raca.label(class_="form-label") }}
+                {{ form.raca(class_="form-select") }}
+                {% for error in form.raca.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.deus.label(class_="form-label") }}
+                {{ form.deus(class_="form-select") }}
+                {% for error in form.deus.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.oficio.label(class_="form-label") }}
+                {{ form.oficio(class_="form-select") }}
+                {% for error in form.oficio.errors %}
+                    <span class="text-danger">{{ error }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.alinhamento.label(class_="form-label") }}
+            {{ form.alinhamento(class_="form-select") }}
+            {% for error in form.alinhamento.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class_="btn-custom", value="Criar ficha") }}
+    </form>
+</div>
+{% endblock %}

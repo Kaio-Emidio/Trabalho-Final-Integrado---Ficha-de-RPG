@@ -1,7 +1,13 @@
-<div class="row border-bottom mb-2 pb-1">
+{% set v_atual = form.vida_atual.data if criando else ficha.vida_atual %}
+{% set v_temp = form.vida_temporaria.data if criando else ficha.vida_temporaria %}
+{% set m_atual = form.mana_atual.data if criando else ficha.mana_atual %}
+{% set d_vida = form.dados_vida.data if criando else ficha.dados_vida %}
+<div class="row">
     <div class="col-sm">
         <h4>
-            <em>Vida e mana</em>
+            <em>
+                Vida e mana
+            </em>
         </h4>
     </div>
 </div>
@@ -15,7 +21,7 @@
                 <div class="barra_vida_mana d-flex flex-column justify-content-between p-1">
                     <div class="d-flex align-items-center flex-grow-1">
                         <div class="d-flex align-items-baseline w-100">
-                            <input id="vida_atual" type="text"
+                            <input id="vida_atual" name="vida_atual" type="text" value="{{ v_atual if v_atual is not none else '' }}"
                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                    class="border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                                    style="flex: 1; min-width: 0; outline: none;">
@@ -36,7 +42,7 @@
             <!-- Vida Temporária -->
             <div class="col-3">
                 <div class="barra_vida_mana d-flex align-items-center justify-content-center p-1">
-                    <input id="vida_temp" type="text"
+                    <input id="vida_temp" name="vida_temporaria" type="text" value="{{ v_temp if v_temp is not none else '' }}"
                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                            class="w-100 border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                            style="outline: none;">
@@ -57,7 +63,7 @@
                 <div class="barra_vida_mana d-flex flex-column justify-content-between p-1">
                     <div class="d-flex align-items-center flex-grow-1">
                         <div class="d-flex align-items-baseline w-100">
-                            <input id="mana_atual" type="text"
+                            <input id="mana_atual" name="mana_atual" type="text" value="{{ m_atual if m_atual is not none else '' }}"
                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                    class="border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                                    style="flex: 1; min-width: 0; outline: none;">
@@ -84,7 +90,7 @@
     <div class="col-3 col-xl-3 col-md-4 col-sm-3 col-xs-2 barra_vida_mana">
         <div class="d-flex align-items-center justify-content-center h-100">
             <div class="d-flex align-items-baseline gap-2">
-                <input id="dados_vida_atual" type="text"
+                <input id="dados_vida_atual" name="dados_vida" type="text" value="{{ d_vida if d_vida is not none else '' }}"
                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                        class="border-0 bg-transparent text-white text-center fs-4 lh-1 p-0"
                        style="width: 40px; outline: none;">
@@ -133,6 +139,10 @@
 
         barra_mana.style.width = porcentagem + '%';
     });
+
+    // Atualiza as barras com os valores iniciais
+    vidaAtual.dispatchEvent(new Event('blur'));
+    manaAtual.dispatchEvent(new Event('blur'));
 
     vidaAtual.addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
