@@ -35,7 +35,9 @@
                         <div class="row">
                             {% for personagem in personagens[:4] %}
                                 <div class="col-lg-3 col-sm-6">
-                                    <div class="card-item">
+                                    <a class="card-item d-block text-decoration-none"
+                                       href="{{ url_for('ficha.procurar_ficha', ficha_id=personagem.id) }}"
+                                       aria-label="Abrir ficha de {{ personagem.nome or 'personagem sem nome' }}">
                                         <img class="img-fluid"
                                              src="{{ url_for('static', filename='img/anonymous-user.png') }}"
                                              alt="">
@@ -45,7 +47,7 @@
                                             <li><i class="fa-solid fa-star"></i> Nível {{ personagem.nivel or 1 }}</li>
                                             <li>Deus: {{ personagem.deus.nome if personagem.deus else 'Sem deus' }}</li>
                                         </ul>
-                                    </div>
+                                    </a>
                                 </div>
                             {% endfor %}
 
@@ -56,7 +58,9 @@
                                         <div class="row mt-4">
                                             {% for personagem in personagens[4:] %}
                                                 <div class="col-lg-3 col-sm-6">
-                                                    <div class="card-item">
+                                                    <a class="card-item d-block text-decoration-none"
+                                                       href="{{ url_for('ficha.procurar_ficha', ficha_id=personagem.id) }}"
+                                                       aria-label="Abrir ficha de {{ personagem.nome or 'personagem sem nome' }}">
                                                         <img class="img-fluid"
                                                              src="{{ url_for('static', filename='img/anonymous-user.png') }}"
                                                              alt="">
@@ -66,7 +70,7 @@
                                                             <li><i class="fa-solid fa-star"></i> Nível {{ personagem.nivel or 1 }}</li>
                                                             <li>Deus: {{ personagem.deus.nome if personagem.deus else 'Sem deus' }}</li>
                                                         </ul>
-                                                    </div>
+                                                    </a>
                                                 </div>
                                             {% endfor %}
                                         </div>

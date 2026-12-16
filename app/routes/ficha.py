@@ -141,6 +141,7 @@ def procurar_ficha(ficha_id):
     if ficha.id_usuario != current_user.id:
         abort(403)
 
+    logado = current_user.is_authenticated
     modal_perfil = ModalPerfilForm(obj=ficha)
     modal_atb = ModalAtributosForm()
     modal_camov = ModalCaMovForm()
@@ -154,8 +155,12 @@ def procurar_ficha(ficha_id):
     modal_perfil.alinhamento.data = ficha.id_alinhamento
 
     return render_template('ficha.html',
-                           logado = logado,
-                           nome = 'Rogerinho',
+                           logado=logado,
+                           criando=False,
+                           ficha=ficha,
+                           nome=ficha.nome or 'Personagem sem nome',
+                           atributos_cfg=ATRIBUTOS,
+                           atributos_ficha=_atributos_da_ficha(ficha),
                            modal_perfil = modal_perfil,
                            modal_atb = modal_atb,
                            modal_camov = modal_camov,
