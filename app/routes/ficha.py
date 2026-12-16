@@ -22,6 +22,23 @@ from app.models import (
     Raca,
 )
 
+from app.forms.bloco_central_form import (
+    ConfigConjuracaoForm,
+    DinheiroForm,
+    HabilidadeOutraForm,
+    ItemInventarioForm,
+    SobrePersonagemForm,
+)
+
+NOMES_ATRIBUTOS_CHAVE = {
+    "FOR": "Força",
+    "DES": "Destreza",
+    "CON": "Constituição",
+    "INT": "Inteligência",
+    "SAB": "Sabedoria",
+    "CAR": "Carisma",
+}
+
 from app.services.FichaService import FichaService
 
 ficha_bp = Blueprint("ficha", __name__)
@@ -132,7 +149,7 @@ def _carregar_opcoes_perfil(formulario, com_placeholder=False):
             campo.choices = [(0, "Selecione...")] + campo.choices
 
 
-@ficha_bp.route("/ficha/<int:ficha_id>")
+@ficha_bp.route("/ficha/<int:ficha_id>", methods=["GET", "POST"])
 @login_required
 def procurar_ficha(ficha_id):
     ficha = db.session.get(Personagem, ficha_id)
@@ -141,11 +158,55 @@ def procurar_ficha(ficha_id):
     if ficha.id_usuario != current_user.id:
         abort(403)
 
+    atributos_ficha = _atributos_da_ficha(ficha)
+
     modal_perfil = ModalPerfilForm(obj=ficha)
     modal_atb = ModalAtributosForm()
     modal_camov = ModalCaMovForm()
-    modal_pericias = ModalPericiasForm()
-    
+
+    relacoes_pericias = getattr(ficha, "pericias", []) or []
+    modal_pericias = ModalPericiasForm(
+        pericias=[
+            {
+                "id_pericia": rel.id_pericia,
+                "proficiencia": rel.proficiencia,
+                "especializacao": rel.especializacao,
+                "bonus_outro": rel.bonus_outro,
+            }
+            for rel in relacoes_pericias
+        ]
+    )
+
+    form_item = ItemInventarioForm()
+    form_dinheiro = DinheiroForm(obj=ficha)
+    form_conj = ConfigConjuracaoForm(
+        habilidade_chave="SAB",
+        meio_conjurador=bool(ficha.meio_conjurador),
+    )
+    form_hab_outra = HabilidadeOutraForm()
+    form_sobre = SobrePersonagemForm(obj=ficha)
+
+    # Separa as habilidades por categoria (ajuste conforme os campos dos seus models)
+    todas_ferramentas_hab = getattr(ficha, "ferramentas_e_habilidades", []) or []
+    habilidades_por_categoria = {
+        "raciais": [h for h in todas_ferramentas_hab if getattr(h, "categoria", None) == "raciais"],
+        "divinas": [h for h in todas_ferramentas_hab if getattr(h, "categoria", None) == "divinas"],
+        "classe": [h for h in todas_ferramentas_hab if getattr(h, "categoria", None) == "classe"],
+        "talentos": getattr(ficha, "talentos", []) or [],
+        "defeitos": getattr(ficha, "defeitos", []) or [],
+        "outros": [h for h in todas_ferramentas_hab if getattr(h, "categoria", None) == "outros"],
+    }
+
+    hab_chave_codigo = form_conj.habilidade_chave.data or "SAB"
+    conj_info = {
+        "habilidade_chave_nome": NOMES_ATRIBUTOS_CHAVE.get(hab_chave_codigo, "Sabedoria"),
+        "bonus_ataque": "+4",
+        "cd": 12,
+        "maior_nivel": 1,
+        "mana_maxima": ficha.mana_atual if ficha.mana_atual is not None else 4,
+        "meio_conjurador": bool(ficha.meio_conjurador),
+    }
+
     _carregar_opcoes_perfil(modal_perfil)
     modal_perfil.classe.data = ficha.id_classe
     modal_perfil.raca.data = ficha.id_raca
@@ -153,14 +214,26 @@ def procurar_ficha(ficha_id):
     modal_perfil.oficio.data = ficha.id_oficio
     modal_perfil.alinhamento.data = ficha.id_alinhamento
 
-    return render_template('ficha.html',
-                           logado = logado,
-                           nome = 'Rogerinho',
-                           modal_perfil = modal_perfil,
-                           modal_atb = modal_atb,
-                           modal_camov = modal_camov,
-                           modal_pericias = modal_pericias)
-
+    return render_template(
+        "ficha.html",
+        logado=current_user.is_authenticated,
+        ficha=ficha,
+        personagem=ficha,
+        atributos_ficha=atributos_ficha,
+        nome="Rogerinho",
+        modal_perfil=modal_perfil,
+        modal_atb=modal_atb,
+        modal_camov=modal_camov,
+        modal_pericias=modal_pericias,
+        pericias_personagem=relacoes_pericias,
+        form_item=form_item,
+        form_dinheiro=form_dinheiro,
+        form_conj=form_conj,
+        form_hab_outra=form_hab_outra,
+        form_sobre=form_sobre,
+        habilidades_por_categoria=habilidades_por_categoria,
+        conj_info=conj_info,
+    )
 @ficha_bp.route("/ficha/criar", methods=["GET", "POST"])
 @login_required
 def criar_ficha():

@@ -6,7 +6,7 @@
 {% block content %}
 
     <!-- Perfil e Vida/Mana -->
-    <div class="row g-2 mb-2">
+    <div class="row g-1 mb-1">
         <div class="col-12 col-md-6">
             <div class="content-section h-100">
                 {% include 'ficha/perfil.html' %}
@@ -21,7 +21,7 @@
     </div>
 
     <!-- Atributos e CA/Mov -->
-    <div class="row g-2 mb-2">
+    <div class="row g-1 mb-1">
         <div class="col-12 col-md-9">
             <div class="content-section h-100">
                 {% include 'ficha/atributos.html' %}
@@ -36,21 +36,21 @@
     </div>
 
     <!-- Perícias e demais informações -->
-    <div class="row g-2">
+    <div class="row g-1">
         <div class="col-12 col-md-4 col-lg-3">
             <div class="content-section h-100">
                 {% include 'ficha/pericias.html' %}
             </div>
         </div>
 
-        <div class="col-12 col-md-4 col-lg-6">
+        <div class="col-12 col-md-8 col-lg-6">
             <div class="content-section h-100">
-                <p>Combate, inventário, magia, habilidades, sobre</p>
+                {% include 'ficha/bloco_central.html' %}
             </div>
         </div>
 
-        <div class="col-12 col-md-4 col-lg-3">
-            <div class="row g-2">
+        <div class="col-12 col-md-12 col-lg-3">
+            <div class="row g-1">
                 <div class="content-section h-100">
                     <p>Contadores</p>
                 </div>

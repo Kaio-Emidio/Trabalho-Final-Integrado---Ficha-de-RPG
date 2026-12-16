@@ -1,0 +1,30 @@
+<div class="modal fade" id="modalDinheiro" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Dinheiro</h5>
+                <a href="#" class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal" role="button" aria-label="Fechar"></a>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" id="formEditarDinheiro" novalidate>
+                    {% if form_dinheiro is defined %}
+                        {{ form_dinheiro.hidden_tag() }}
+                        <div>
+                            {{ form_dinheiro.dinheiro.label(class_="form-label") }}
+                            {{ form_dinheiro.dinheiro(class_="form-control", type="number") }}
+                            {% for error in form_dinheiro.dinheiro.errors %}
+                                <span class="text-danger">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn-custom-inv" data-bs-dismiss="modal" role="button">Cancelar</a>
+                {% if form_dinheiro is defined %}
+                    {{ form_dinheiro.submit(class_="btn-custom", form="formEditarDinheiro") }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

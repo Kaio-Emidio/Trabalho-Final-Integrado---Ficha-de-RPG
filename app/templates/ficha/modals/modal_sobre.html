@@ -1,0 +1,40 @@
+<div class="modal fade" id="modalSobre" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Sobre o Personagem</h5>
+                <a href="#" class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal" role="button" aria-label="Fechar"></a>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" id="formSobrePersonagem" novalidate>
+                    {% if form_sobre is defined %}
+                        {{ form_sobre.hidden_tag() }}
+                        <div class="row g-2 mb-3">
+                            <div class="col-4">{{ form_sobre.idade.label(class_="form-label") }}{{ form_sobre.idade(class_="form-control", type="number") }}</div>
+                            <div class="col-4">{{ form_sobre.altura.label(class_="form-label") }}{{ form_sobre.altura(class_="form-control", type="number", step="0.01") }}</div>
+                            <div class="col-4">{{ form_sobre.peso.label(class_="form-label") }}{{ form_sobre.peso(class_="form-control", type="number", step="0.01") }}</div>
+                            <div class="col-6">{{ form_sobre.genero.label(class_="form-label") }}{{ form_sobre.genero(class_="form-control") }}</div>
+                            <div class="col-6">{{ form_sobre.cabelo.label(class_="form-label") }}{{ form_sobre.cabelo(class_="form-control") }}</div>
+                            <div class="col-6">{{ form_sobre.olho.label(class_="form-label") }}{{ form_sobre.olho(class_="form-control") }}</div>
+                            <div class="col-6">{{ form_sobre.pele.label(class_="form-label") }}{{ form_sobre.pele(class_="form-control") }}</div>
+                            <div class="col-12">{{ form_sobre.aura.label(class_="form-label") }}{{ form_sobre.aura(class_="form-control") }}</div>
+                            <div class="col-12">{{ form_sobre.roupas.label(class_="form-label") }}{{ form_sobre.roupas(class_="form-control", rows="2") }}</div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6">{{ form_sobre.basinfo_tracos_personalidade.label(class_="form-label") }}{{ form_sobre.basinfo_tracos_personalidade(class_="form-control", rows="2") }}</div>
+                            <div class="col-12 col-md-6">{{ form_sobre.basinfo_ideais.label(class_="form-label") }}{{ form_sobre.basinfo_ideais(class_="form-control", rows="2") }}</div>
+                            <div class="col-12 col-md-6">{{ form_sobre.basinfo_ligacoes.label(class_="form-label") }}{{ form_sobre.basinfo_ligacoes(class_="form-control", rows="2") }}</div>
+                            <div class="col-12 col-md-6">{{ form_sobre.basinfo_defeitos.label(class_="form-label") }}{{ form_sobre.basinfo_defeitos(class_="form-control", rows="2") }}</div>
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn-custom-inv" data-bs-dismiss="modal" role="button">Cancelar</a>
+                {% if form_sobre is defined %}
+                    {{ form_sobre.submit(class_="btn-custom", form="formSobrePersonagem") }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

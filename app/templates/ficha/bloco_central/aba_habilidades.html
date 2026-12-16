@@ -1,0 +1,79 @@
+<div class="tab-pane fade" id="aba-habilidades" role="tabpanel"
+     aria-labelledby="aba-habilidades-tab">
+    {% set hab_map = habilidades_por_categoria if habilidades_por_categoria is defined and habilidades_por_categoria else {} %}
+    {% set categorias_habilidades = [
+        ('raciais', 'Raciais', hab_map.raciais if hab_map.raciais is defined and hab_map.raciais else [{'id': 1, 'nome': 'Visão no Escuro', 'origem': 'Raça', 'nivel': 1, 'descricao': 'Enxerga na penumbra e no escuro conforme as regras da raça.'}]),
+        ('divinas', 'Divinas', hab_map.divinas if hab_map.divinas is defined and hab_map.divinas else [{'id': 2, 'nome': 'Bênção do Patrono', 'origem': 'Divindade', 'nivel': 1, 'descricao': 'Recebe um favor ou marca concedida pela divindade escolhida.'}]),
+        ('classe', 'de Classe', hab_map.classe if hab_map.classe is defined and hab_map.classe else [{'id': 3, 'nome': 'Técnica Marcial', 'origem': 'Classe', 'nivel': 1, 'descricao': 'Habilidade característica adquirida pela classe do personagem.'}]),
+        ('talentos', 'Talentos', hab_map.talentos if hab_map.talentos is defined and hab_map.talentos else [{'id': 4, 'nome': 'Alerta', 'origem': 'Talento', 'nivel': 1, 'descricao': 'Melhora reflexos e percepção contra surpresas.'}]),
+        ('defeitos', 'Defeitos', hab_map.defeitos if hab_map.defeitos is defined and hab_map.defeitos else [{'id': 5, 'nome': 'Impulsividade', 'origem': 'Defeito', 'nivel': 1, 'descricao': 'Dificuldade de recuar diante de provocações diretas.'}]),
+        ('outros', 'Outros', hab_map.outros if hab_map.outros is defined and hab_map.outros else [{'id': 6, 'nome': 'Lembrança de Ofício', 'origem': 'Outros', 'nivel': 1, 'descricao': 'Anotação ou traço personalizado adicionado manualmente.'}])
+    ] %}
+
+    <div class="d-flex flex-column gap-3">
+        {% for cat_slug, cat_titulo, lista_hab in categorias_habilidades %}
+        <div class="categoria-bloco">
+            <div class="d-flex justify-content-between align-items-center pb-1 mb-2 border-bottom">
+                <h6 class="mb-0"><em>{{ cat_titulo }}</em></h6>
+                {% if cat_slug == 'outros' %}
+                <a href="#modalHabilidadeOutra"
+                   class="btn-icone-acao btn-nova-hab-outra"
+                   data-bs-toggle="modal"
+                   role="button"
+                   data-hab-id=""
+                   data-hab-nome=""
+                   data-hab-origem="Outros"
+                   data-hab-nivel="1"
+                   data-hab-descricao=""
+                   title="Adicionar habilidade em Outros">
+                    <i class="fa-solid fa-plus"></i>
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="d-flex flex-column gap-2">
+                {% for hab in lista_hab %}
+                {% set hab_det_id = 'hab-detalhes-' ~ cat_slug ~ '-' ~ loop.index %}
+                <div class="ficha-expand-item px-3 py-2">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <a href="#{{ hab_det_id }}"
+                           class="ficha-expand-trigger flex-grow-1 text-start d-flex justify-content-between align-items-center gap-2"
+                           data-bs-toggle="collapse"
+                           role="button"
+                           aria-expanded="false"
+                           aria-controls="{{ hab_det_id }}">
+                            <span class="ficha-item-nome">{{ hab.nome }}</span>
+                            <span class="ficha-meta-badges">
+                                <span class="ficha-badge">{{ hab.origem if hab.origem is defined and hab.origem else cat_titulo }}</span>
+                                <span class="ficha-badge">Nv. {{ hab.nivel if hab.nivel is defined and hab.nivel is not none else '-' }}</span>
+                            </span>
+                        </a>
+
+                        {% if cat_slug == 'outros' %}
+                        <a href="#modalHabilidadeOutra"
+                           class="btn-icone-acao btn-editar-hab-outra"
+                           data-bs-toggle="modal"
+                           role="button"
+                           data-hab-id="{{ hab.id if hab.id is defined else '' }}"
+                           data-hab-nome="{{ hab.nome }}"
+                           data-hab-origem="{{ hab.origem if hab.origem is defined and hab.origem else 'Outros' }}"
+                           data-hab-nivel="{{ hab.nivel if hab.nivel is defined and hab.nivel is not none else 1 }}"
+                           data-hab-descricao="{{ hab.descricao if hab.descricao is defined and hab.descricao else '' }}"
+                           title="Editar habilidade">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="collapse mt-2" id="{{ hab_det_id }}">
+                        <div class="ficha-detalhes-box p-2">
+                            <p class="ficha-descricao mb-0">{{ hab.descricao if hab.descricao is defined and hab.descricao else 'Sem descrição.' }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

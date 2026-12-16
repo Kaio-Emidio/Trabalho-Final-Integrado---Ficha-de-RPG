@@ -1,0 +1,64 @@
+<div class="tab-pane fade" id="aba-sobre" role="tabpanel"
+     aria-labelledby="aba-sobre-tab">
+    <div class="d-flex justify-content-between align-items-center pb-1 mb-2 border-bottom">
+        <h5 class="mb-0"><em>Sobre</em></h5>
+        <a href="#modalSobre"
+           class="btn-icone-acao"
+           data-bs-toggle="modal"
+           role="button"
+           title="Editar informações do personagem">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </div>
+
+    <div class="categoria-bloco mb-3">
+        <div class="pb-1 mb-2 border-bottom">
+            <h6 class="mb-0"><em>Aparência e Dados do Personagem</em></h6>
+        </div>
+        <div class="row g-2 sobre-grid">
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Idade</span><strong>{{ p.idade if p and p.idade is not none else '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Altura</span><strong>{{ p.altura if p and p.altura is not none else '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Peso</span><strong>{{ p.peso if p and p.peso is not none else '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Gênero</span><strong>{{ p.genero or '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Cabelos</span><strong>{{ p.cabelo or '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Olhos</span><strong>{{ p.olho or '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Pele</span><strong>{{ p.pele or '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Aura</span><strong>{{ p.aura or '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Tamanho</span><strong>{{ p.raca.tamanho if p and p.raca and p.raca.tamanho is defined else '-' }}</strong></div></div>
+            <div class="col-6 col-md-4"><div class="sobre-campo"><span>Tipo</span><strong>{{ p.tipo if p and p.tipo is defined and p.tipo else (p.raca.tipo if p and p.raca and p.raca.tipo is defined else '-') }}</strong></div></div>
+            <div class="col-12 col-md-8"><div class="sobre-campo"><span>Roupas</span><strong>{{ p.roupas or '-' }}</strong></div></div>
+        </div>
+    </div>
+
+    <div class="categoria-bloco">
+        <div class="pb-1 mb-2 border-bottom">
+            <h6 class="mb-0"><em>Personalidade</em></h6>
+        </div>
+        <div class="row g-2">
+            <div class="col-12 col-md-6">
+                <div class="sobre-bloco-texto p-2">
+                    <h6>Traços de Personalidade</h6>
+                    <p class="ficha-descricao mb-0">{{ p.basinfo_tracos_personalidade if p else '-' }}</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="sobre-bloco-texto p-2">
+                    <h6>Ideais</h6>
+                    <p class="ficha-descricao mb-0">{{ p.basinfo_ideais if p else '-' }}</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="sobre-bloco-texto p-2">
+                    <h6>Ligações</h6>
+                    <p class="ficha-descricao mb-0">{{ p.basinfo_ligacoes if p else '-' }}</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="sobre-bloco-texto p-2">
+                    <h6>Defeitos</h6>
+                    <p class="ficha-descricao mb-0">{{ p.basinfo_defeitos if p else '-' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

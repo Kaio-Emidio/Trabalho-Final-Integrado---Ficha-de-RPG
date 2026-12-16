@@ -1,0 +1,42 @@
+<div class="modal fade" id="modalHabilidadeOutra" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title">Habilidade (Outros)</h5>
+                <a href="#" class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal" role="button" aria-label="Fechar"></a>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" id="formHabilidadeOutra" novalidate>
+                    {% if form_hab_outra is defined %}
+                        {{ form_hab_outra.hidden_tag() }}
+                        {{ form_hab_outra.id_habilidade(id="hab-outra-id") }}
+                        <div class="mb-3">
+                            {{ form_hab_outra.nome.label(class_="form-label") }}
+                            {{ form_hab_outra.nome(class_="form-control", id="hab-outra-nome") }}
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-8">
+                                {{ form_hab_outra.origem.label(class_="form-label") }}
+                                {{ form_hab_outra.origem(class_="form-control", id="hab-outra-origem") }}
+                            </div>
+                            <div class="col-4">
+                                {{ form_hab_outra.nivel.label(class_="form-label") }}
+                                {{ form_hab_outra.nivel(class_="form-control", id="hab-outra-nivel", type="number") }}
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            {{ form_hab_outra.descricao.label(class_="form-label") }}
+                            {{ form_hab_outra.descricao(class_="form-control", id="hab-outra-descricao", rows="4") }}
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn-custom-inv" data-bs-dismiss="modal" role="button">Cancelar</a>
+                {% if form_hab_outra is defined %}
+                    {{ form_hab_outra.submit(class_="btn-custom", form="formHabilidadeOutra") }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
