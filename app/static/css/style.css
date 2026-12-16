@@ -455,7 +455,7 @@ button.navbar-toggler {
   background-color: var(--color-verde);
   border: 2px solid var(--color-dourado);
   border-radius: 20px;
-  padding: 25px;
+  padding: 25px 22px;
 }
 
 /* Antigo: .most-popular .item, .gaming-library .item */
@@ -648,19 +648,19 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-radius: 5px;
 }
 
-.atributo .modificador {
+.modificador {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-grafite);
 }
 
-.atributo .salvaguarda-f {
+.salvaguarda-f {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-grafite);
 }
 
-.atributo .salvaguarda-t {
+.salvaguarda-t {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-vermelho);
@@ -681,6 +681,318 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 .barra_vida_mana {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
+}
+
+.camov-linha {
+    gap: 8px;
+}
+
+.camov-linha h6 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.camov-linha input {
+    flex-shrink: 0;
+    max-width: 56px;
+}
+
+/* ===================================================
+   9.1 PERÍCIAS (Estilo Roll20 adaptado à paleta)
+   =================================================== */
+.pericias-header {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  font-weight: 200;
+}
+
+.pericia-col-atb {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+.pericia-col-mod {
+  width: 46px;
+  flex-shrink: 0;
+}
+
+.pericia-col-prof {
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.pericia-row {
+  min-height: 34px;
+}
+
+.pericia-nome {
+  font-family: 'Alegreya', serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.15;
+  color: var(--color-branco);
+  overflow-wrap: break-word;
+}
+
+.pericia-atb {
+  width: 44px;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-bege);
+  background-color: var(--color-grafite);
+  border: 1px solid var(--color-dourado);
+  border-radius: 5px;
+  padding: 4px 2px;
+}
+
+.pericia-mod {
+  width: 46px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+}
+
+/* Destaque quando a perícia é proficiente (similar ao vermelho da referência) */
+.pericia-mod--proficiente {
+  background-color: var(--color-vermelho);
+  border-color: var(--color-dourado);
+  color: var(--color-branco);
+}
+
+.border-bottom {
+  border-color: var(--color-dourado) !important;
+}
+
+.border-secondary {
+  border-color: var(--color-bege) !important;
+}
+
+/* ===================================================
+   9.2 ATRIBUTOS (Estilo Roll20 adaptado à paleta)
+   =================================================== */
+.atributos-grid {
+  --bs-gutter-x: 0.35rem;
+  --bs-gutter-y: 0.7rem;
+}
+
+.atributo-col {
+  position: relative;
+  min-width: 0;
+}
+
+/* 1 linha de 6 atributos (>= 992px): divisores verticais entre cada um */
+@media (min-width: 992px) {
+  .atributo-col:not(:nth-child(6n))::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 0;
+    width: 1px;
+    background-color: var(--color-dourado);
+    opacity: 0.45;
+  }
+}
+
+/* 2 linhas de 3 atributos (768px a 991px): divisores entre as 3 de cada linha */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .atributo-col:not(:nth-child(3n))::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 0;
+    width: 1px;
+    background-color: var(--color-dourado);
+    opacity: 0.45;
+  }
+}
+
+/* 3 linhas de 2 atributos (<= 767px): divisor vertical ao centro de cada par */
+@media (max-width: 767.98px) {
+  .atributo-col:nth-child(odd)::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 0;
+    width: 1px;
+    background-color: var(--color-dourado);
+    opacity: 0.45;
+  }
+
+  .atributo-card {
+    gap: 6px;
+    padding: 2px;
+  }
+
+  .atributo-subblocos {
+    width: 50% !important;
+  }
+
+  .atributo-box {
+    max-width: 40px;
+    height: 32px;
+    font-size: 0.84rem;
+  }
+}
+
+.atributo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.atributo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.atributo-nome {
+  font-family: 'Cinzel', serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.atributo-valor {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+}
+
+.atributo-subblocos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.atributo-subbloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.atributo-box {
+  width: 100%;
+  max-width: 44px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+}
+
+/* Mesmo destaque de proficiência usado nas perícias */
+.atributo-box--proficiente {
+  background-color: var(--color-vermelho);
+  border-color: var(--color-dourado);
+  color: var(--color-branco);
+}
+
+.atributo-legenda {
+  font-family: 'Alegreya', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-bege);
+  opacity: 0.9;
+}
+
+/* ===================================================
+   9.3 CA E MOVIMENTO
+   =================================================== */
+.camov-label {
+  color: var(--color-branco);
+  letter-spacing: 0.03em;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.camov-input {
+  width: 56px;
+  height: 48px;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  color: var(--color-branco);
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.camov-input--mov {
+  font-size: 0.92rem;
+}
+
+.camov-linha--ultima {
+  border-bottom: none !important;
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+  .camov-linha {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .camov-label {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* ===================================================
@@ -757,4 +1069,318 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   .separador2 {
   border-right: none;
 }
+}
+/* =========================================
+   PADRONIZAÇÃO DOS BLOCOS DA FICHA
+   (Abas Centrais, Contadores, Sentidos, Proficiências e Ferramentas)
+   ========================================= */
+
+/* --- Navegação das Abas Centrais --- */
+.ficha-nav-tabs {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    gap: 0.25rem;
+}
+
+.ficha-nav-tabs .nav-link {
+    color: #e8dfc8;
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    border-bottom: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.15s ease;
+}
+
+.ficha-nav-tabs .nav-link:hover {
+    color: #c5a059;
+    border-color: #c5a059;
+}
+
+.ficha-nav-tabs .nav-link.active {
+    color: #16464d;
+    background-color: #c5a059;
+    border-color: #c5a059;
+}
+
+/* --- Tabelas Internas (Combate / Inventário) --- */
+.ficha-table {
+    color: #f5efe0;
+    font-size: 0.88rem;
+}
+
+.ficha-table thead th {
+    color: #c5a059;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    background: transparent;
+}
+
+.ficha-table tbody td {
+    color: #f5efe0;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.45rem 0.35rem;
+}
+
+/* --- Cartões Internos, Rótulos e Badges (Padrão Perícias) --- */
+.ficha-item-card {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 6px;
+    color: #f5efe0;
+}
+
+.ficha-sublabel {
+    color: #c5a059;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ficha-badge,
+.ferramenta-mod {
+    background-color: #0e3036;
+    border: 1px solid #c5a059;
+    color: #f5efe0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ficha-badge--alerta {
+    background-color: #8b322c;
+    border-color: #c5a059;
+}
+
+/* --- Contadores (- / atual/máx / +) --- */
+.contador-nome {
+    color: #f5efe0;
+    font-weight: 500;
+}
+
+.contador-controle {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 5px;
+    overflow: hidden;
+    height: 32px;
+}
+
+.btn-contador {
+    width: 34px;
+    background-color: rgba(197, 160, 89, 0.14);
+    border: none;
+    color: #c5a059;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-contador:hover {
+    background-color: rgba(197, 160, 89, 0.3);
+    color: #f5efe0;
+}
+
+.contador-valor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #f5efe0;
+    font-size: 0.9rem;
+    border-left: 1px solid rgba(197, 160, 89, 0.35);
+    border-right: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.btn-contador-mais {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 5px;
+    color: #e8dfc8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.5rem;
+    transition: all 0.15s ease;
+}
+
+.btn-contador-mais:hover {
+    border-color: #c5a059;
+    color: #c5a059;
+}
+
+/* --- Proficiências (Caixas + Tags) --- */
+.prof-box {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 6px;
+    padding: 0.45rem;
+    min-height: 38px;
+}
+
+.prof-tag {
+    background-color: #16464d;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    color: #f5efe0;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* --- Ferramentas (Mesmo alinhamento das Perícias) --- */
+.ferramenta-row {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    padding-bottom: 0.4rem;
+}
+
+.ferramenta-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ferramenta-nome {
+    color: #f5efe0;
+    font-weight: 500;
+}
+
+.ferramenta-atb-select {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 4px;
+    color: #f5efe0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+    outline: none;
+}
+
+.ferramenta-atb-select:focus {
+    border-color: #c5a059;
+}
+
+.ferramenta-atb-select option {
+    background-color: #16464d;
+    color: #f5efe0;
+}
+
+.ferramenta-mod {
+    min-width: 38px;
+    height: 30px;
+}
+
+/* =========================================
+   PADRONIZAÇÃO DOS MODAIS DA FICHA
+   (Mesmo estilo visual dos bloquinhos)
+   ========================================= */
+.modal-content {
+    background-color: #16464d;
+    border: 2px solid #c5a059;
+    border-radius: 10px;
+    color: #f5efe0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    padding: 0.9rem 1.2rem;
+}
+
+.modal-title {
+    color: #c5a059;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg);
+    opacity: 0.85;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    padding: 1.1rem 1.2rem;
+}
+
+.modal-body .form-label {
+    color: #c5a059;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    border-radius: 6px;
+    color: #f5efe0;
+    font-size: 0.9rem;
+}
+
+.modal-body .form-control::placeholder {
+    color: rgba(245, 239, 224, 0.45);
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    background-color: #0b262b;
+    border-color: #c5a059;
+    color: #f5efe0;
+    box-shadow: 0 0 0 0.2rem rgba(197, 160, 89, 0.25);
+}
+
+.modal-body .form-select option {
+    background-color: #16464d;
+    color: #f5efe0;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(197, 160, 89, 0.45);
+    padding: 0.8rem 1.2rem;
+}
+
+/* Botões do Modal (Fechar e Salvar) */
+.modal-footer .btn-secondary {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    color: #e8dfc8;
+    font-weight: 600;
+}
+
+.modal-footer .btn-secondary:hover {
+    background-color: #0b262b;
+    border-color: #c5a059;
+    color: #c5a059;
+}
+
+.modal-footer .btn-primary {
+    background-color: #c5a059;
+    border: 1px solid #c5a059;
+    color: #16464d;
+    font-weight: 700;
+}
+
+.modal-footer .btn-primary:hover {
+    background-color: #d4b06a;
+    border-color: #d4b06a;
+    color: #0e3036;
 }
