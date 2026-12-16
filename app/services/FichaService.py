@@ -2,10 +2,9 @@ from app.models import Personagem
 from app import db 
 
 class FichaService:
+    @staticmethod
     def salvar(ficha):
         try:
-            ficha = Personagem()
-            formulario.populate_obj(ficha)
             db.session.add(ficha)
             db.session.commit()
             return True

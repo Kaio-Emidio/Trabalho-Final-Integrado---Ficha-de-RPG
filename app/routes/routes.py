@@ -1,7 +1,8 @@
-from app import app
+from app import app, db
 from flask import render_template
 from flask_login import current_user, login_required
 from app.services.UsuarioService import UsuarioService
+from app.models.personagem import Personagem
 from app.models.usuario import Usuario
 from app.models.raca import Raca
 
@@ -14,9 +15,18 @@ from app.models.raca import Raca
 def home():
     logado = current_user.is_authenticated
     adm = logado and current_user.role == Usuario.ROLES['ADM']
+    personagens = []
+    if logado:
+        personagens = db.session.scalars(
+            db.select(Personagem)
+            .where(Personagem.id_usuario == current_user.id)
+            .order_by(Personagem.id.desc())
+        ).all()
+
     return render_template('index.html',
                            logado = logado,
-                           adm=adm)
+                           adm=adm,
+                           personagens=personagens)
 
 
 @app.route("/wiki")

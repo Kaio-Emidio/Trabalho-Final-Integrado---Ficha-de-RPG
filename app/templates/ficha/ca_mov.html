@@ -3,9 +3,11 @@
     <h5 class="mb-0">
         <em>CA/Mov</em>
     </h5>
-    <a href="#configCaMov" data-bs-toggle="modal">
-        <i class="fa-solid fa-gear"></i>
-    </a>
+    {% if not criando %}
+        <a href="#configCaMov" data-bs-toggle="modal">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    {% endif %}
 </div>
 
 <!-- Linha: Classe de Armadura -->
@@ -44,4 +46,6 @@
        ">
 </div>
 
-{% include 'ficha/modals/modal_camov.html' %}
+{% if not criando %}
+    {% include 'ficha/modals/modal_camov.html' %}
+{% endif %}
