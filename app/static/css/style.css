@@ -455,7 +455,7 @@ button.navbar-toggler {
   background-color: var(--color-verde);
   border: 2px solid var(--color-dourado);
   border-radius: 20px;
-  padding: 25px;
+  padding: 25px 22px;
 }
 
 /* Antigo: .most-popular .item, .gaming-library .item */
@@ -836,7 +836,7 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   }
 
   .atributo-subblocos {
-    gap: 4px;
+    width: 50% !important;
   }
 
   .atributo-box {

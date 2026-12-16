@@ -7,6 +7,7 @@ from app.forms.cadastro_form import CadastroForm
 from app.forms.modals_ficha.modal_perfil_form import ModalPerfilForm
 from app.forms.modals_ficha.modal_atributos_form import ModalAtributosForm
 from app.forms.modals_ficha.modal_camov_form import ModalCaMovForm
+from app.forms.modals_ficha.modal_pericias_form import ModalPericiasForm
 from app.forms.admin_usuario_form import AdminUsuarioForm
 from app.forms.raca_form import RacaForm
 from app.forms.classe_form import ClasseForm
@@ -655,12 +656,14 @@ def ficha_personagem(id):
     modal_perfil = ModalPerfilForm()
     modal_atb = ModalAtributosForm()
     modal_camov = ModalCaMovForm()
+    modal_pericias = ModalPericiasForm()
     return render_template('ficha.html',
                            logado = logado,
                            nome = 'Rogerinho',
                            modal_perfil = modal_perfil,
                            modal_atb = modal_atb,
-                           modal_camov = modal_camov)
+                           modal_camov = modal_camov,
+                           modal_pericias = modal_pericias)
 
 
 
