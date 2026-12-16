@@ -159,7 +159,7 @@ def procurar_ficha(ficha_id):
         abort(403)
 
     atributos_ficha = _atributos_da_ficha(ficha)
-
+    logado = current_user.is_authenticated
     modal_perfil = ModalPerfilForm(obj=ficha)
     modal_atb = ModalAtributosForm()
     modal_camov = ModalCaMovForm()
@@ -216,9 +216,8 @@ def procurar_ficha(ficha_id):
 
     return render_template(
         "ficha.html",
-        logado=current_user.is_authenticated,
+        logado=logado,
         ficha=ficha,
-        personagem=ficha,
         atributos_ficha=atributos_ficha,
         nome="Rogerinho",
         modal_perfil=modal_perfil,
@@ -234,6 +233,7 @@ def procurar_ficha(ficha_id):
         habilidades_por_categoria=habilidades_por_categoria,
         conj_info=conj_info,
     )
+
 @ficha_bp.route("/ficha/criar", methods=["GET", "POST"])
 @login_required
 def criar_ficha():
@@ -289,3 +289,37 @@ def criar_ficha():
         atributos_cfg=ATRIBUTOS,
         jogador_nome=current_user.username,
     )
+
+@ficha_bp.route("/ficha/<int:ficha_id>/excluir", methods=["POST"])
+@login_required
+def excluir_ficha(ficha_id):
+    personagem = Personagem.query.get_or_404(ficha_id)
+
+    dono_id = (
+        getattr(personagem, "usuario_id", None)
+        or getattr(personagem, "user_id", None)
+        or getattr(personagem, "id_usuario", None)
+    )
+    if dono_id is not None and dono_id != current_user.id:
+        abort(403)
+
+    try:
+        # Remove automaticamente todos os registros dependentes de Personagem
+        mapper = db.inspect(Personagem)
+        for rel in mapper.relationships:
+            if rel.direction.name == "ONETOMANY":
+                filhos = getattr(personagem, rel.key)
+                if filhos:
+                    for item in list(filhos):
+                        db.session.delete(item)
+
+        db.session.flush()
+        db.session.delete(personagem)
+        db.session.commit()
+        flash("Personagem excluído com sucesso!", "success")
+    except SQLAlchemyError as e:
+        db.session.rollback()
+        print("ERRO AO EXCLUIR PERSONAGEM:", e)
+        flash("Erro ao excluir o personagem.", "danger")
+
+    return redirect(url_for("home"))

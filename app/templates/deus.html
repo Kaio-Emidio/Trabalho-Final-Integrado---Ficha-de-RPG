@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enciclopédia de Deuses{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="login-box">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Enciclopédia de deuses</h1>
+                <p class="mb-0">Deuses cadastradas no sistema: {{ deuses|length }}</p>
+            </div>
+                {% if adm %}
+                    <a class="btn-custom" href="{{ url_for('deus.admin_novo_deus') }}">
+                        <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar deus
+                    </a>
+                {% endif %}           
+        </div>
+
+        {% if deuses %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Deus</th>
+                            <th scope="col">Habilidade</th>
+                            {% if adm %}<th scope="col">Ações</th>{% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for deus in deuses %}
+                            <tr>
+                                <th scope="row">{{ deus.nome }}</th>
+                                <td>
+                                    {% if deus.habilidades %}
+                                        {{ deus.habilidades|map(attribute='nome')|join(', ') }}
+                                    {% else %}
+                                        Nenhuma habilidade cadastrada
+                                    {% endif %}
+                                </td>
+
+                                {% if adm %}
+                                    <td class="text-nowrap">
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('deus.admin_editar_deus', deus_id=deus.id) }}">
+                                            Editar
+                                        </a>
+
+                                        <form class="d-inline"
+                                              method="post"
+                                              action="{{ url_for('deus.admin_excluir_deus', deus_id=deus.id) }}"
+                                              onsubmit="return confirm('Tem certeza que deseja excluir este deus?');">
+
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                Excluir
+                                            </button>
+                                        </form>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-center py-4 mb-0">Nenhum deus cadastrado.</p>
+        {% endif %}
+
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
+            Voltar
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1375,3 +1375,83 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-right: none;
 }
 }
+
+
+/* =========================================
+   PADRONIZAÇÃO DOS MODAIS (COM !IMPORTANT)
+   ========================================= */
+.modal-content {
+    background-color: #16464d !important;
+    border: 2px solid #c5a059 !important;
+    border-radius: 10px !important;
+    color: #f5efe0 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45) !important;
+}
+
+.modal-title {
+    color: #c5a059 !important;
+    font-weight: 700 !important;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg) !important;
+    opacity: 0.85 !important;
+}
+
+.modal-body,
+.modal-body p,
+.modal-body small {
+    color: #f5efe0 !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(197, 160, 89, 0.45) !important;
+}
+
+.modal-footer .btn-secondary {
+    background-color: #0e3036 !important;
+    border: 1px solid rgba(197, 160, 89, 0.55) !important;
+    color: #e8dfc8 !important;
+    font-weight: 600 !important;
+}
+
+.modal-footer .btn-secondary:hover {
+    border-color: #c5a059 !important;
+    color: #c5a059 !important;
+}
+
+.btn-danger-custom {
+    background-color: #8b322c !important;
+    border: 1px solid #c5a059 !important;
+    color: #f5efe0 !important;
+    font-weight: 700 !important;
+}
+
+.btn-danger-custom:hover {
+    background-color: #a83c35 !important;
+    border-color: #d4b06a !important;
+    color: #ffffff !important;
+}
+
+/* Botão da lixeira no card (combinando com o card escuro) */
+.btn-excluir-card {
+    background-color: #0e3036 !important;
+    border: 1px solid rgba(197, 160, 89, 0.55) !important;
+    color: #c5a059 !important;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-excluir-card:hover {
+    background-color: #8b322c !important;
+    border-color: #c5a059 !important;
+    color: #ffffff !important;
+}
