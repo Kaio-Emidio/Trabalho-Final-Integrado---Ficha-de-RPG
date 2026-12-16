@@ -1376,7 +1376,6 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 }
 }
 
-
 /* =========================================
    PADRONIZAÇÃO DOS MODAIS (COM !IMPORTANT)
    ========================================= */
@@ -1454,4 +1453,317 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
     background-color: #8b322c !important;
     border-color: #c5a059 !important;
     color: #ffffff !important;
+/* =========================================
+   PADRONIZAÇÃO DOS BLOCOS DA FICHA
+   (Abas Centrais, Contadores, Sentidos, Proficiências e Ferramentas)
+   ========================================= */
+
+/* --- Navegação das Abas Centrais --- */
+.ficha-nav-tabs {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    gap: 0.25rem;
+}
+
+.ficha-nav-tabs .nav-link {
+    color: #e8dfc8;
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    border-bottom: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.15s ease;
+}
+
+.ficha-nav-tabs .nav-link:hover {
+    color: #c5a059;
+    border-color: #c5a059;
+}
+
+.ficha-nav-tabs .nav-link.active {
+    color: #16464d;
+    background-color: #c5a059;
+    border-color: #c5a059;
+}
+
+/* --- Tabelas Internas (Combate / Inventário) --- */
+.ficha-table {
+    color: #f5efe0;
+    font-size: 0.88rem;
+}
+
+.ficha-table thead th {
+    color: #c5a059;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    background: transparent;
+}
+
+.ficha-table tbody td {
+    color: #f5efe0;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.45rem 0.35rem;
+}
+
+/* --- Cartões Internos, Rótulos e Badges (Padrão Perícias) --- */
+.ficha-item-card {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 6px;
+    color: #f5efe0;
+}
+
+.ficha-sublabel {
+    color: #c5a059;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ficha-badge,
+.ferramenta-mod {
+    background-color: #0e3036;
+    border: 1px solid #c5a059;
+    color: #f5efe0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ficha-badge--alerta {
+    background-color: #8b322c;
+    border-color: #c5a059;
+}
+
+/* --- Contadores (- / atual/máx / +) --- */
+.contador-nome {
+    color: #f5efe0;
+    font-weight: 500;
+}
+
+.contador-controle {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 5px;
+    overflow: hidden;
+    height: 32px;
+}
+
+.btn-contador {
+    width: 34px;
+    background-color: rgba(197, 160, 89, 0.14);
+    border: none;
+    color: #c5a059;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-contador:hover {
+    background-color: rgba(197, 160, 89, 0.3);
+    color: #f5efe0;
+}
+
+.contador-valor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #f5efe0;
+    font-size: 0.9rem;
+    border-left: 1px solid rgba(197, 160, 89, 0.35);
+    border-right: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.btn-contador-mais {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 5px;
+    color: #e8dfc8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.5rem;
+    transition: all 0.15s ease;
+}
+
+.btn-contador-mais:hover {
+    border-color: #c5a059;
+    color: #c5a059;
+}
+
+/* --- Proficiências (Caixas + Tags) --- */
+.prof-box {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 6px;
+    padding: 0.45rem;
+    min-height: 38px;
+}
+
+.prof-tag {
+    background-color: #16464d;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    color: #f5efe0;
+    font-size: 0.78rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* --- Ferramentas (Mesmo alinhamento das Perícias) --- */
+.ferramenta-row {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    padding-bottom: 0.4rem;
+}
+
+.ferramenta-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ferramenta-nome {
+    color: #f5efe0;
+    font-weight: 500;
+}
+
+.ferramenta-atb-select {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-radius: 4px;
+    color: #f5efe0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+    outline: none;
+}
+
+.ferramenta-atb-select:focus {
+    border-color: #c5a059;
+}
+
+.ferramenta-atb-select option {
+    background-color: #16464d;
+    color: #f5efe0;
+}
+
+.ferramenta-mod {
+    min-width: 38px;
+    height: 30px;
+}
+
+/* =========================================
+   PADRONIZAÇÃO DOS MODAIS DA FICHA
+   (Mesmo estilo visual dos bloquinhos)
+   ========================================= */
+.modal-content {
+    background-color: #16464d;
+    border: 2px solid #c5a059;
+    border-radius: 10px;
+    color: #f5efe0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    padding: 0.9rem 1.2rem;
+}
+
+.modal-title {
+    color: #c5a059;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg);
+    opacity: 0.85;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    padding: 1.1rem 1.2rem;
+}
+
+.modal-body .form-label {
+    color: #c5a059;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    border-radius: 6px;
+    color: #f5efe0;
+    font-size: 0.9rem;
+}
+
+.modal-body .form-control::placeholder {
+    color: rgba(245, 239, 224, 0.45);
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    background-color: #0b262b;
+    border-color: #c5a059;
+    color: #f5efe0;
+    box-shadow: 0 0 0 0.2rem rgba(197, 160, 89, 0.25);
+}
+
+.modal-body .form-select option {
+    background-color: #16464d;
+    color: #f5efe0;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(197, 160, 89, 0.45);
+    padding: 0.8rem 1.2rem;
+}
+
+/* Botões do Modal (Fechar e Salvar) */
+.modal-footer .btn-secondary {
+    background-color: #0e3036;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    color: #e8dfc8;
+    font-weight: 600;
+}
+
+.modal-footer .btn-secondary:hover {
+    background-color: #0b262b;
+    border-color: #c5a059;
+    color: #c5a059;
+}
+
+.modal-footer .btn-primary {
+    background-color: #c5a059;
+    border: 1px solid #c5a059;
+    color: #16464d;
+    font-weight: 700;
+}
+
+.modal-footer .btn-primary:hover {
+    background-color: #d4b06a;
+    border-color: #d4b06a;
+    color: #0e3036;
 }

@@ -53,15 +53,16 @@
             <div class="row g-1">
                 <div class="content-section h-100">
                     <p>Contadores</p>
+
                 </div>
-                <div class="content-section h-100">
-                    <p>Sentidos</p>
+                <div class="content-section">
+                    {% include 'ficha/sentidos.html' %}
                 </div>
-                <div class="content-section h-100">
-                    <p>Proeficiencias (Armas, armaduras, idiomas, outro)</p>
+                <div class="content-section">
+                    {% include 'ficha/proficiencias.html' %}
                 </div>
-                <div class="content-section h-100">
-                    <p>Ferramentas e Habilidades Customizadas</p>
+                <div class="content-section flex-grow-1">
+                    {% include 'ficha/ferramentas.html' %}
                 </div>
             </div>
         </div>

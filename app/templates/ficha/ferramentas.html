@@ -1,0 +1,28 @@
+<div class="ferramentas-panel">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+        <h5 class="mb-0"><em>Ferramentas & Outros</em></h5>
+        <a href="#configFerramentas" data-bs-toggle="modal" title="Configurar Ferramentas">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+        <!-- Item real da planilha -->
+        <div class="ferramenta-row d-flex align-items-center justify-content-between gap-2">
+            <div class="ferramenta-nome flex-grow-1 small text-truncate" title="Utensílios de cozinha">
+                Ut. cozinha
+            </div>
+            <select class="ferramenta-atb-select" aria-label="Atributo">
+                <option value="SAB" selected>SAB</option>
+                <option value="FOR">FOR</option>
+                <option value="DES">DES</option>
+                <option value="CON">CON</option>
+                <option value="INT">INT</option>
+                <option value="CAR">CAR</option>
+            </select>
+            <div class="ferramenta-mod text-center">+4</div>
+        </div>
+    </div>
+</div>
+
+{% include 'ficha/modals/modal_ferramentas.html' %}
