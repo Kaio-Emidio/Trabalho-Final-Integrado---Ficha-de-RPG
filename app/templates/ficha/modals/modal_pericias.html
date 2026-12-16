@@ -1,0 +1,66 @@
+<div class="modal fade" id="configPericia">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content content-section">
+            <div class="modal-header">
+                <h5 class="modal-title">Configurações de Perícias</h5>
+                <i class="fa-solid fa-xmark close-btn" data-bs-dismiss="modal"></i>
+            </div>
+            <div class="modal-body">
+                <form action="" method="post" novalidate>
+                    {{ modal_pericias.hidden_tag() }}
+
+                    <div class="row g-3">
+                        {% for item_form in modal_pericias.pericias %}
+                            {% set p_info = lista_pericias[loop.index0] if lista_pericias is defined else None %}
+                            <div class="col-12 col-md-6 {{ 'separador-coluna' if loop.index is odd else '' }}">
+                                <div class="pb-2 mb-2 border-bottom border-secondary">
+                                    {{ item_form.id_pericia() }}
+
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="mb-0">
+                                            {{ p_info.nome if p_info else 'Perícia ' ~ loop.index }}
+                                        </h6>
+                                        {% if p_info and p_info.atributo %}
+                                            <span class="pericia-atb">{{ p_info.atributo }}</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="row align-items-end g-2">
+                                        <div class="col-6">
+                                            <div class="form-check mb-1">
+                                                {{ item_form.proficiencia(class_="form-check-input") }}
+                                                {{ item_form.proficiencia.label(class_="form-check-label") }}
+                                            </div>
+                                            <div class="form-check">
+                                                {{ item_form.especializacao(class_="form-check-input") }}
+                                                {{ item_form.especializacao.label(class_="form-check-label") }}
+                                            </div>
+                                            {% for error in item_form.proficiencia.errors %}
+                                                <span class="text-danger">{{ error }}</span>
+                                            {% endfor %}
+                                            {% for error in item_form.especializacao.errors %}
+                                                <span class="text-danger">{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="col-6">
+                                            {{ item_form.bonus_outro.label(class_="form-label") }}
+                                            {{ item_form.bonus_outro(class_="form-control") }}
+                                            {% for error in item_form.bonus_outro.errors %}
+                                                <span class="text-danger">{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-custom-inv" data-bs-dismiss="modal">Cancelar</button>
+                {{ modal_pericias.submit(class_="btn-custom") }}
+            </div>
+        </div>
+    </div>
+</div>

@@ -455,7 +455,7 @@ button.navbar-toggler {
   background-color: var(--color-verde);
   border: 2px solid var(--color-dourado);
   border-radius: 20px;
-  padding: 25px;
+  padding: 25px 22px;
 }
 
 /* Antigo: .most-popular .item, .gaming-library .item */
@@ -648,19 +648,19 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
   border-radius: 5px;
 }
 
-.atributo .modificador {
+.modificador {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-grafite);
 }
 
-.atributo .salvaguarda-f {
+.salvaguarda-f {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-grafite);
 }
 
-.atributo .salvaguarda-t {
+.salvaguarda-t {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
   background-color: var(--color-vermelho);
@@ -681,6 +681,318 @@ footer p a:hover, footer a:hover { color: var(--color-vermelho); }
 .barra_vida_mana {
   border: 2px solid var(--color-dourado);
   border-radius: 5px;
+}
+
+.camov-linha {
+    gap: 8px;
+}
+
+.camov-linha h6 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.camov-linha input {
+    flex-shrink: 0;
+    max-width: 56px;
+}
+
+/* ===================================================
+   9.1 PERÍCIAS (Estilo Roll20 adaptado à paleta)
+   =================================================== */
+.pericias-header {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  font-weight: 200;
+}
+
+.pericia-col-atb {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+.pericia-col-mod {
+  width: 46px;
+  flex-shrink: 0;
+}
+
+.pericia-col-prof {
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.pericia-row {
+  min-height: 34px;
+}
+
+.pericia-nome {
+  font-family: 'Alegreya', serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.15;
+  color: var(--color-branco);
+  overflow-wrap: break-word;
+}
+
+.pericia-atb {
+  width: 44px;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-bege);
+  background-color: var(--color-grafite);
+  border: 1px solid var(--color-dourado);
+  border-radius: 5px;
+  padding: 4px 2px;
+}
+
+.pericia-mod {
+  width: 46px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+}
+
+/* Destaque quando a perícia é proficiente (similar ao vermelho da referência) */
+.pericia-mod--proficiente {
+  background-color: var(--color-vermelho);
+  border-color: var(--color-dourado);
+  color: var(--color-branco);
+}
+
+.border-bottom {
+  border-color: var(--color-dourado) !important;
+}
+
+.border-secondary {
+  border-color: var(--color-bege) !important;
+}
+
+/* ===================================================
+   9.2 ATRIBUTOS (Estilo Roll20 adaptado à paleta)
+   =================================================== */
+.atributos-grid {
+  --bs-gutter-x: 0.35rem;
+  --bs-gutter-y: 0.7rem;
+}
+
+.atributo-col {
+  position: relative;
+  min-width: 0;
+}
+
+/* 1 linha de 6 atributos (>= 992px): divisores verticais entre cada um */
+@media (min-width: 992px) {
+  .atributo-col:not(:nth-child(6n))::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 0;
+    width: 1px;
+    background-color: var(--color-dourado);
+    opacity: 0.45;
+  }
+}
+
+/* 2 linhas de 3 atributos (768px a 991px): divisores entre as 3 de cada linha */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .atributo-col:not(:nth-child(3n))::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 0;
+    width: 1px;
+    background-color: var(--color-dourado);
+    opacity: 0.45;
+  }
+}
+
+/* 3 linhas de 2 atributos (<= 767px): divisor vertical ao centro de cada par */
+@media (max-width: 767.98px) {
+  .atributo-col:nth-child(odd)::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 0;
+    width: 1px;
+    background-color: var(--color-dourado);
+    opacity: 0.45;
+  }
+
+  .atributo-card {
+    gap: 6px;
+    padding: 2px;
+  }
+
+  .atributo-subblocos {
+    width: 50% !important;
+  }
+
+  .atributo-box {
+    max-width: 40px;
+    height: 32px;
+    font-size: 0.84rem;
+  }
+}
+
+.atributo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.atributo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.atributo-nome {
+  font-family: 'Cinzel', serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.atributo-valor {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+}
+
+.atributo-subblocos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.atributo-subbloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.atributo-box {
+  width: 100%;
+  max-width: 44px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-branco);
+  background-color: var(--color-grafite);
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 6px;
+}
+
+/* Mesmo destaque de proficiência usado nas perícias */
+.atributo-box--proficiente {
+  background-color: var(--color-vermelho);
+  border-color: var(--color-dourado);
+  color: var(--color-branco);
+}
+
+.atributo-legenda {
+  font-family: 'Alegreya', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-bege);
+  opacity: 0.9;
+}
+
+/* ===================================================
+   9.3 CA E MOVIMENTO
+   =================================================== */
+.camov-label {
+  color: var(--color-branco);
+  letter-spacing: 0.03em;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.camov-input {
+  width: 56px;
+  height: 48px;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  color: var(--color-branco);
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.camov-input--mov {
+  font-size: 0.92rem;
+}
+
+.camov-linha--ultima {
+  border-bottom: none !important;
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+  .camov-linha {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .camov-label {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* ===================================================

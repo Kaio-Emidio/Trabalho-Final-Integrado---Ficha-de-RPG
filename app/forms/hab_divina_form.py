@@ -2,7 +2,6 @@ from flask_wtf import FlaskForm
 from wtforms import IntegerField, StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Length, NumberRange
 
-
 class HabDeusForm(FlaskForm):
     deus = StringField(
         'Deus',
@@ -29,4 +28,5 @@ class HabDeusForm(FlaskForm):
         'Descrição',
         validators=[DataRequired(message='Informe a descrição da habilidade.')]
     )
+
     submit = SubmitField('Salvar')
