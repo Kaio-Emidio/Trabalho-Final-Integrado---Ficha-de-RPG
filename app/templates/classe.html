@@ -11,11 +11,11 @@
                 <h1 class="h2 fw-bold mb-1">Enciclopédia de classes</h1>
                 <p class="mb-0">Classes cadastradas no sistema: {{ classes|length }}</p>
             </div>
-                
-                <a class="btn-custom" href="{{ url_for('admin_nova_classe') }}">
-                    <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar classe
-                </a>
-           
+                {% if adm %}
+                    <a class="btn-custom" href="{{ url_for('admin_nova_classe') }}">
+                        <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar classe
+                    </a>
+                {% endif %}           
         </div>
 
         {% if classes %}
@@ -68,7 +68,7 @@
             <p class="text-center py-4 mb-0">Nenhuma classe cadastrada.</p>
         {% endif %}
 
-        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') if adm else url_for('home') }}">
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
             Voltar
         </a>
     </div>

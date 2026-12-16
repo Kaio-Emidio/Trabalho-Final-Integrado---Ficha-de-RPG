@@ -42,10 +42,8 @@
                                 <td>{{ habilidade.descricao }}</td>
                                 {% if adm %}
                                     <td class="text-center">
-                                        <a href="{{ url_for('admin_editar_hab_classe', habilidade_id=habilidade.id) }}"
-                                           class="btn-custom-inv btn-sm"
-                                           title="Editar habilidade">
-                                            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('admin_editar_hab_classe', habilidade_id=habilidade.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
@@ -69,7 +67,7 @@
             <p class="text-center py-4 mb-0">Nenhuma habilidade de classe cadastrada.</p>
         {% endif %}
 
-        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') if adm else url_for('home') }}">
+        <a class="btn-custom-inv d-inline-block mt-3" href="{{ url_for('wiki') }}">
             Voltar
         </a>
     </div>

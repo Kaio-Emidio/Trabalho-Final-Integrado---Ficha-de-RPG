@@ -1,13 +1,15 @@
 from flask_wtf import FlaskForm
-from wtforms import SelectField, StringField, IntegerField, TextAreaField, SubmitField
+from wtforms import IntegerField, StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Length, NumberRange
 
 
 class HabDeusForm(FlaskForm):
-    id_raca = SelectField(
-        'Raça',
-        coerce=int,
-        validators=[DataRequired(message='Selecione uma raça.')]
+    deus = StringField(
+        'Deus',
+        validators=[
+            DataRequired(message='Informe o deus da habilidade.'),
+            Length(max=65, message='O nome do deus deve ter no máximo 65 caracteres.')
+        ]
     )
     nome = StringField(
         'Nome',
@@ -16,16 +18,15 @@ class HabDeusForm(FlaskForm):
             Length(max=65, message='O nome deve ter no máximo 65 caracteres.')
         ]
     )
+    nivel = IntegerField(
+        'Nível',
+        validators=[
+            DataRequired(message='Informe o nível da habilidade.'),
+            NumberRange(min=1, message='O nível deve ser maior que zero.')
+        ]
+    )
     descricao = TextAreaField(
         'Descrição',
         validators=[DataRequired(message='Informe a descrição da habilidade.')]
     )
-    raca = StringField(
-        'Raça',
-        validators=[
-            DataRequired(message='Informe a raça da habilidade.'),
-            Length(max=65, message='A raça deve ter no máximo 65 caracteres.')
-        ]
-    )
-    
     submit = SubmitField('Salvar')
