@@ -295,25 +295,10 @@ def criar_ficha():
 def excluir_ficha(ficha_id):
     personagem = Personagem.query.get_or_404(ficha_id)
 
-    dono_id = (
-        getattr(personagem, "usuario_id", None)
-        or getattr(personagem, "user_id", None)
-        or getattr(personagem, "id_usuario", None)
-    )
-    if dono_id is not None and dono_id != current_user.id:
+    if personagem.id_usuario != current_user.id:
         abort(403)
 
     try:
-        # Remove automaticamente todos os registros dependentes de Personagem
-        mapper = db.inspect(Personagem)
-        for rel in mapper.relationships:
-            if rel.direction.name == "ONETOMANY":
-                filhos = getattr(personagem, rel.key)
-                if filhos:
-                    for item in list(filhos):
-                        db.session.delete(item)
-
-        db.session.flush()
         db.session.delete(personagem)
         db.session.commit()
         flash("Personagem excluído com sucesso!", "success")

@@ -19,4 +19,5 @@ class Usuario(UserMixin, db.Model):
                       nullable=False)
     role = db.Column(db.String(16), nullable=False, default=ROLES['USER'])
     personagens = db.relationship('Personagem',
+                                  cascade='all, delete-orphan',
                                   back_populates='jogador')

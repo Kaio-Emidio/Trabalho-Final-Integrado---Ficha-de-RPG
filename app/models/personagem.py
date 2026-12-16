@@ -71,6 +71,8 @@ class Personagem(db.Model):
     defeitos = db.relationship('Defeito',
                                back_populates='personagens')
     contadores = db.relationship('Contador',
+                                 cascade='all, delete-orphan',
                                  back_populates='personagem')
     itens = db.relationship('Item',
+                            cascade='all, delete-orphan',
                             back_populates='personagem')
