@@ -1,0 +1,39 @@
+<div class="proficiencias-panel">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+        <h5 class="mb-0"><em>Proficiências</em></h5>
+        <a href="#configProficiencias" data-bs-toggle="modal" title="Configurar Proficiências">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </div>
+
+    <div class="d-flex flex-column gap-2 small">
+        <!-- Armaduras -->
+        <div>
+            <span class="d-block ficha-sublabel mb-1">Armaduras</span>
+            <div class="prof-box d-flex flex-wrap gap-1">
+                <span class="prof-tag">Armaduras leves</span>
+                <span class="prof-tag">Armaduras médias</span>
+                <span class="prof-tag">Armaduras pesadas</span>
+            </div>
+        </div>
+
+        <!-- Armas -->
+        <div>
+            <span class="d-block ficha-sublabel mb-1">Armas</span>
+            <div class="prof-box d-flex flex-wrap gap-1">
+                <span class="prof-tag">Armas marciais</span>
+                <span class="prof-tag">Armas simples</span>
+            </div>
+        </div>
+
+        <!-- Idiomas -->
+        <div>
+            <span class="d-block ficha-sublabel mb-1">Linguagens</span>
+            <div class="prof-box d-flex flex-wrap gap-1">
+                <span class="prof-tag">Comum</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'ficha/modals/modal_proficiencias.html' %}
