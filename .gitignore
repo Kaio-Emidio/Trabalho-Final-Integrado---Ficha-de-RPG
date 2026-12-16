@@ -4,6 +4,7 @@
 ### Flask ###
 !instance/.gitignore
 instance/
+app/static/uploads/fichas/
 .webassets-cache
 .env
 

@@ -51,11 +51,7 @@ def admin_excluir_usuario(usuario_id):
     if usuario.id == current_user.id:
         flash("Você não pode excluir a própria conta de administrador.", "error")
         return redirect(url_for('wiki'))
-    if usuario.personagens:
-        flash("Não é possível excluir este usuário enquanto ele tiver personagens vinculados.",
-              "error")
-        return redirect(url_for('wiki'))
-
+    
     try:
         sucesso = UsuarioService.remover(usuario)
     except SQLAlchemyError:

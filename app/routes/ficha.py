@@ -568,12 +568,7 @@ def criar_ficha():
 def excluir_ficha(ficha_id):
     personagem = Personagem.query.get_or_404(ficha_id)
 
-    dono_id = (
-        getattr(personagem, "usuario_id", None)
-        or getattr(personagem, "user_id", None)
-        or getattr(personagem, "id_usuario", None)
-    )
-    if dono_id is not None and dono_id != current_user.id:
+    if personagem.id_usuario != current_user.id:
         abort(403)
 
     try:

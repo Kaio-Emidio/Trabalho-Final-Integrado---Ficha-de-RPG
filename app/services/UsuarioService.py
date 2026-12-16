@@ -31,11 +31,14 @@ class UsuarioService:
             return False
             
     def remover(usuario):
-        if usuario:
+        if not usuario:
+            return False
+        try:
             db.session.delete(usuario)
             db.session.commit()
             return True
-        else:
+        except Exception as e:
+            print(f"Erro ao remover usuário: {e}")
             db.session.rollback()
             return False
             
