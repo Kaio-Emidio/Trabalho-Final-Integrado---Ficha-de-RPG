@@ -10,7 +10,7 @@
             <h1 class="mb-2 text-center">Login</h1>
             <p class="text-center mb-4">Acesse sua conta para continuar</p>
 
-            <form action="{{ url_for('login') }}" method="post" novalidate>
+            <form action="{{ url_for('autenticacao.login') }}" method="post" novalidate>
                 {{ form.hidden_tag() }}
 
                 <div class="mb-3">
@@ -41,7 +41,7 @@
             </form>
             
             <div class="text-center mt-3">
-                <p>Não possui uma conta? <a href="{{ url_for('cadastrar') }}">Cadastre-se aqui</a></p>
+                <p>Não possui uma conta? <a href="{{ url_for('autenticacao.cadastrar') }}">Cadastre-se aqui</a></p>
             </div>
         </div>
     </div>
