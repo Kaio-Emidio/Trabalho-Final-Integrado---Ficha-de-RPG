@@ -11,7 +11,7 @@
                 <p class="mb-0">Habilitações cadastradas no sistema: {{ habilidades_deus|length }}</p>
             </div>
             {% if adm %}
-                <a class="btn-custom" href="{{ url_for('admin_novo_hab_deus') }}">
+                <a class="btn-custom" href="{{ url_for('hab_deus.admin_novo_hab_deus') }}">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar habilidade divina
                 </a>
             {% endif %}
@@ -39,12 +39,12 @@
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_hab_deus', hab_deus_id=habdeus.id) }}">
+                                           href="{{ url_for('hab_deus.admin_editar_hab_deus', hab_deus_id=habdeus.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_hab_deus', hab_deus_id=habdeus.id) }}"
+                                              action="{{ url_for('hab_deus.admin_excluir_hab_deus', hab_deus_id=habdeus.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir esta habilidade divina?');">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button class="btn btn-sm btn-outline-danger" type="submit">

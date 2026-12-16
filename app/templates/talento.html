@@ -11,7 +11,7 @@
                 <p class="mb-0">Talentos cadastrados no sistema: {{ talentos|length }}</p>
             </div>
             {% if adm %}
-                <a class="btn-custom" href="{{ url_for('admin_novo_talento') }}">
+                <a class="btn-custom" href="{{ url_for('talento.admin_novo_talento') }}">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Adicionar talento
                 </a>
             {% endif %}
@@ -35,12 +35,12 @@
                                 {% if adm %}
                                     <td class="text-nowrap">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ url_for('admin_editar_talento', talento_id=talento.id) }}">
+                                           href="{{ url_for('talento.admin_editar_talento', talento_id=talento.id) }}">
                                             Editar
                                         </a>
                                         <form class="d-inline"
                                               method="post"
-                                              action="{{ url_for('admin_excluir_talento', talento_id=talento.id) }}"
+                                              action="{{ url_for('talento.admin_excluir_talento', talento_id=talento.id) }}"
                                               onsubmit="return confirm('Tem certeza que deseja excluir este talento?');">
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button class="btn btn-sm btn-outline-danger" type="submit">
